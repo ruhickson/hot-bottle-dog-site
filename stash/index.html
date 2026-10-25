@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An Irish games studio, developing mobile and PC. In development: BallouT, a snooker-themed mobile puzzle game with daily challenges, launching on iPhone and Android in December 2026. The Enterprise Centre, a short liminal horror adventure created as part of a Halloween Game Jam. Glenmafeen, a murder-mystery, wine-tasting, monastic adventure in 12th century Ireland, releasing late 2027. Falling Angel, a constantly accelerating roguelike FPS with guns, demons, and lots and lots of speed, releasing in 2028."
+    />
+    <meta name="theme-color" content="#0A5230" />
+    <title>Hot Bottle Dog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Cinzel:wght@500;700&family=Metal+Mania&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top">
+        <img class="logo" src="../hbd.png" alt="" width="172" height="151" />
+        Hot Bottle Dog
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#ballout">BallouT</a>
+        <a href="#enterprise-centre">The Enterprise Centre</a>
+        <a href="#glenmafeen">Glenmafeen</a>
+        <a href="#falling-angel">Falling Angel</a>
+        <a href="#updates">Updates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="brand">
+        <div class="hero-visual">
+          <div class="felt" aria-hidden="true"></div>
+          <div class="felt-grain" aria-hidden="true"></div>
+          <svg class="board" viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Crossword-style rails -->
+            <g class="rails" stroke="#6B4226" stroke-width="10" stroke-linecap="square" fill="none">
+              <path d="M90 160 H280 V320 H160 V480 H320 V640 H90" />
+              <path d="M400 120 V300 H560 V460 H430 V620 H630" />
+              <path d="M200 700 H520 V780" />
+            </g>
+            <g class="holes" fill="#0A0A0A">
+              <circle cx="160" cy="480" r="22" />
+              <circle cx="560" cy="460" r="22" />
+              <circle cx="430" cy="620" r="18" />
+            </g>
+            <g class="exit" fill="none" stroke="#D4A84B" stroke-width="6">
+              <circle cx="520" cy="780" r="28" />
+              <circle cx="520" cy="780" r="14" fill="#148A4E" stroke="none" />
+            </g>
+          </svg>
+          <div class="hero-veil" aria-hidden="true"></div>
+          <div class="hero-balls" id="hero-balls" aria-hidden="true">
+            <div class="phys-ball" style="--ball:#FFD54A;--ink:#1A120C">2</div>
+            <div class="phys-ball" style="--ball:#D62828;--ink:#1A120C">1</div>
+            <div class="phys-ball" style="--ball:#2F6FE0;--ink:#1A120C">5</div>
+            <div class="phys-ball" style="--ball:#1A1A1A;--ink:#1A120C">7</div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="locale"></p>
+          <h1 id="brand">Hot Bottle Dog</h1>
+          <p class="lede">
+            An Irish games studio currently building puzzle, horror, adventure, and FPS games
+          </p>
+          <div class="cta-row">
+            <a class="cta" href="#ballout">Meet BallouT</a>
+            <a class="cta cta-quiet" href="mailto:woof@hotbottledog.com">Say hello</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature" id="ballout" aria-labelledby="ballout-title">
+        <div class="feature-inner">
+          <p class="eyebrow">In development</p>
+          <article class="game game-split">
+            <div class="game-copy">
+              <h2 id="ballout-title">BallouT</h2>
+              <p class="feature-lede">
+                A mobile puzzle game designed to massage your frontal lobe. Solve
+                increasingly challenging puzzles, customise the theme to your
+                favourite style, come back for daily challenges and points, and
+                create your own tables to share with friends.
+              </p>
+              <p class="feature-note">Launching on iPhone and Android in December 2026.</p>
+            </div>
+            <img
+              class="game-demo"
+              src="../balloutdemo.gif"
+              width="480"
+              height="480"
+              alt="BallouT gameplay: numbered balls rolling across a green puzzle grid"
+            />
+          </article>
+          <article class="game" id="enterprise-centre" aria-labelledby="enterprise-centre-title">
+            <h2 id="enterprise-centre-title">The Enterprise Centre</h2>
+            <p class="feature-lede">
+              A short liminal horror adventure created as part of a Halloween Game Jam.
+              Do as your Dad tells you and don't wander around the Enterprise Centre.
+              This area is dangerous for little kids.
+            </p>
+          </article>
+          <article class="game" id="glenmafeen" aria-labelledby="glenmafeen-title">
+            <h2 id="glenmafeen-title">Glenmafeen</h2>
+            <img
+              class="game-hero"
+              src="../gmf.png"
+              alt="A river valley in the hills, the setting for Glenmafeen"
+            />
+            <p class="feature-lede">
+              A murder-mystery, wine-tasting, monastic adventure in 12th century
+              Ireland.
+            </p>
+            <p class="feature-note">Releasing late 2027.</p>
+          </article>
+          <article class="game" id="falling-angel" aria-labelledby="falling-angel-title">
+            <h2 id="falling-angel-title" aria-label="Falling Angel"><span class="fa-letters" aria-hidden="true"><span>F</span><span>a</span><span>l</span><span>l</span><span>i</span><span>n</span><span>g</span> <span>A</span><span>n</span><span>g</span><span>e</span><span>l</span></span></h2>
+            <p class="feature-lede">
+              A constantly accelerating roguelike FPS with guns, demons, and
+              lots and lots of speed. Releasing in 2028.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="updates" id="updates" aria-labelledby="updates-title">
+        <div class="updates-inner">
+          <div class="updates-head">
+            <div>
+              <p class="eyebrow">Bluesky</p>
+              <h2 id="updates-title">Studio updates</h2>
+            </div>
+            <a
+              class="bsky-follow"
+              href="https://bsky.app/profile/hotbottledog.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow @hotbottledog.com
+            </a>
+          </div>
+          <div
+            class="bsky-feed"
+            id="bsky-feed"
+            data-handle="hotbottledog.com"
+            aria-live="polite"
+          >
+            <p class="bsky-status">Loading posts…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>
+            Press, funding, or just curious. We’d love to hear from you.
+          </p>
+          <a class="mail" href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Hot Bottle Dog. Made in Ireland</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

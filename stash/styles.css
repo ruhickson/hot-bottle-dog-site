@@ -23,13 +23,13 @@
 
 @font-face {
   font-family: "Celtic Gaelige";
-  src: url("celtic_gaelige.ttf") format("truetype");
+  src: url("../celtic_gaelige.ttf") format("truetype");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Sono";
-  src: url("Sono-SemiBold.ttf") format("truetype");
+  src: url("../Sono-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
