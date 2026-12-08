@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BallouT — A velvet snooker-club logic puzzle game by Hot Bottle Dog. 104 handcrafted tables, Daily Triple Run, built-in Level Editor, and Soundest eyes-closed accessibility."
+    />
+    <meta name="theme-color" content="#0d2b1d" />
+    <title>BallouT — Hot Bottle Dog</title>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
+    <style>
+      @font-face {
+        font-family: "PostModernCaveman";
+        src: url("PostModernCaveman.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --bg-deep: #091d14;
+        --baize: #123b28;
+        --baize-light: #195238;
+        --mahogany: #2c1710;
+        --brass: #d4af37;
+        --brass-soft: #f0d77b;
+        --cream: #f7f2e4;
+        --muted: #c2d4c8;
+        --purple: #9b5de5;
+        --border: rgba(212, 175, 55, 0.35);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, var(--baize-light) 0%, var(--bg-deep) 68%);
+        color: var(--cream);
+        font-family: "PostModernCaveman", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding: 2rem 1.25rem 3.5rem;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0.75rem;
+        background: var(--brass);
+        color: #111;
+        padding: 0.5rem 0.9rem;
+        border-radius: 6px;
+        font-weight: normal;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        left: 0.75rem;
+        z-index: 100;
+      }
+
+      .wrap {
+        max-width: 52rem;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        padding: 2rem 1.25rem 2.25rem;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(18, 59, 40, 0.92), rgba(9, 29, 20, 0.95));
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 6.5vw, 4rem);
+        font-weight: normal;
+        letter-spacing: 0.04em;
+        color: var(--cream);
+      }
+
+      .tagline {
+        max-width: 36rem;
+        margin: 0.85rem auto 1.5rem;
+        font-size: 1.15rem;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        justify-content: center;
+        margin-top: 1.25rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.45rem;
+        border-radius: 10px;
+        font-weight: normal;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid var(--brass-soft);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, var(--brass-soft), var(--brass));
+        color: #161108;
+      }
+
+      .btn-discord {
+        background: #5865f2;
+        color: #ffffff;
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--cream);
+      }
+
+      .demo-stage {
+        margin: 1.75rem auto 0;
+        max-width: 34rem;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid var(--border);
+        background: #000;
+      }
+
+      .demo-stage img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      footer {
+        margin-top: 2.5rem;
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      footer a {
+        color: var(--brass-soft);
+        text-underline-offset: 3px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="wrap">
+      <main id="main">
+        <header>
+          <h1>BallouT</h1>
+          <p class="tagline">
+            A velvet snooker-club logic puzzle game. Roll numbered balls across clever
+            baize-and-brass grids where nothing stops until it hits a wall, a gadget, or the
+            pocket.
+          </p>
+
+          <div class="cta-row">
+            <!-- TODO: Swap #demo-link to your live itch.io Demo URL today, and add Steam Store link on Jan 15, 2027 -->
+            <a
+              class="btn btn-primary"
+              href="https://hotbottledog.itch.io/ballout"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Play Free Demo (itch.io)
+            </a>
+            <a
+              class="btn btn-discord"
+              href="https://discord.gg/nhcf9vz2Gq"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join the Discord Clubhouse
+            </a>
+            <a class="btn btn-ghost" href="mailto:woof@hotbottledog.com?subject=BallouT%20Press%20%2F%20Inquiry">
+              Press &amp; Creator Contact
+            </a>
+          </div>
+
+          <div class="demo-stage">
+            <img
+              src="../balloutdemo.gif"
+              alt="Animated gameplay preview of BallouT showing numbered balls rolling across a snooker-club puzzle grid."
+            />
+          </div>
+        </header>
+      </main>
+
+      <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="../">Hot Bottle Dog</a>
+          <a href="https://discord.gg/nhcf9vz2Gq" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="../privacy/">Privacy Policy</a>
+          <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
+        </nav>
+        <p>&copy; 2026 Hot Bottle Dog. Coming to Steam (PC &amp; Steam Deck) in 2027.</p>
+      </footer>
+    </div>
+  </body>
+</html>
