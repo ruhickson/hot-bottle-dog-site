@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0d2b1d" />
-  <title>BallouT 2027 Strategy &amp; Social Playbook — Hot Bottle Dog</title>
+  <title>BallouT 2027 Strategy Hub — Hot Bottle Dog</title>
   <link rel="icon" href="../../favicon.ico" sizes="any" />
   <link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32" />
   <style>
@@ -478,6 +478,22 @@
             aria-selected="false"
             aria-controls="tab-social"
           >Social Media Playbook</button>
+          <button
+            id="btn-tab-nintendo"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-nintendo"
+          >Nintendo Strategy</button>
+          <button
+            id="btn-tab-funding"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-funding"
+          >Funding &amp; Events</button>
         </div>
       </div>
 
@@ -498,6 +514,20 @@
         <a href="#sm-cadence">5. Weekly Cadence</a>
         <a href="#sm-posts">6. First 10 Posts</a>
         <a href="#sm-guardrails">7. Guardrails</a>
+      </div>
+
+      <div id="nav-nintendo" class="quick-nav hidden">
+        <a href="#nin-pipeline">1. Dev Kit Pipeline</a>
+        <a href="#nin-compare">2. Switch 1 vs. Switch 2</a>
+        <a href="#nin-odds">3. Approval Odds</a>
+        <a href="#nin-godot">4. Godot Porting</a>
+      </div>
+
+      <div id="nav-funding" class="quick-nav hidden">
+        <a href="#fun-grants">1. Non-EI Grants &amp; Funds</a>
+        <a href="#fun-free">2. Free Conference Tactics</a>
+        <a href="#fun-events">3. 2027 Dublin Travel Budget</a>
+        <a href="#fun-totals">4. Total Pre-Launch Budget</a>
       </div>
     </nav>
 
@@ -1140,6 +1170,332 @@
       </section>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- TAB 3: NINTENDO STRATEGY                                  -->
+    <!-- ========================================================= -->
+    <div id="tab-nintendo" class="hidden" role="tabpanel" aria-labelledby="btn-tab-nintendo">
+      <header class="hero">
+        <div class="eyebrow">Hot Bottle Dog &middot; Console Expansion</div>
+        <h1>BallouT &mdash; Nintendo Switch &amp; Switch 2 Strategy</h1>
+        <div class="meta-pills">
+          <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
+          <span class="pill"><strong>Branch:</strong> Nintendo of Europe (Ireland)</span>
+          <span class="pill"><strong>Target Window:</strong> 2028 (Phase 3)</span>
+          <span class="pill"><strong>Projected Rank:</strong> #2 Revenue Store After Steam</span>
+        </div>
+        <p class="meta-sub">
+          How to navigate Nintendo Developer Portal onboarding, Switch 1 vs. Switch 2 dev kit allocation, and Godot's 2027 free console export pipeline.
+        </p>
+      </header>
+
+      <section id="nin-pipeline" class="card">
+        <h2>1. Official Dev Kit Pipeline</h2>
+        <p>You cannot buy a Nintendo Switch 2 dev kit off the shelf &mdash; access is strictly NDA-gated and selectively allocated through Nintendo's official developer pipeline:</p>
+        <ol>
+          <li><strong>Register on the Nintendo Developer Portal</strong> (<code>https://developer.nintendo.com/</code>) &mdash; Free for individuals and registered companies. Sign the base NDA now so Hot Bottle Dog's account is verified early.</li>
+          <li><strong>Request Switch / Switch 2 Access Inside the Portal:</strong> Base registration does <em>not</em> automatically grant Switch 2 hardware access. Switch 2 dev environments and dev kits are separately vetted, with tighter allocations and periodic queues/pauses depending on rollout phases.</li>
+          <li><strong>Order Official Hardware Once Approved:</strong> Approved studios purchase official dev hardware directly through Nintendo's developer store.</li>
+        </ol>
+        <div class="callout callout-warn">
+          <strong>Hard Rule:</strong> Never buy gray-market or eBay dev kits. They breach Nintendo's NDA, cannot authenticate with official SDK updates or certification servers, and can permanently ban your developer account.
+        </div>
+      </section>
+
+      <section id="nin-compare" class="card">
+        <h2>2. Switch 1 vs. Switch 2 Allocation Reality</h2>
+        <p>Nintendo has been noticeably selective with Switch 2 dev kits &mdash; frequently steering indie and mid-size teams to build for <strong>Switch 1</strong> and rely on <strong>Switch 2 backward compatibility</strong> unless a game specifically leverages Switch 2 hardware.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Pros for BallouT</th>
+                <th>Best Pitch Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Option A &mdash; Switch 1 Build + Switch 2 Backward Compatibility</strong></td>
+                <td>Faster dev kit approval; reaches <strong>both</strong> the massive Switch 1 install base and Switch 2 players simultaneously; BallouT's 2D snooker-club rendering runs effortlessly on Switch 1.</td>
+                <td>Q2&ndash;Q3 2027</td>
+              </tr>
+              <tr>
+                <td><strong>Option B &mdash; Native Switch 2 Pitch</strong></td>
+                <td>Gives Nintendo of Europe a concrete hardware reason to allocate a Switch 2 kit: <strong>Joy-Con 2 mouse controls for the built-in Level Editor</strong>, crisp native handheld/docked resolution, and <strong>BallouT: Soundest</strong> eyes-closed accessibility showcase.</td>
+                <td>Aug&ndash;Sep 2027 (after Steam 1.0 reviews)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="nin-odds" class="card">
+        <h2>3. How to Maximize Approval Odds</h2>
+        <ul id="nintendo-checklist" class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-task="nin-1" />
+              <span><strong>Sign up for the Nintendo Developer Portal now (Dec 2026):</strong> Free, gets NDA and studio verification out of the way early.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="nin-2" />
+              <span><strong>Time your pitch for real receipts (Spring&ndash;Summer 2027):</strong> Apply once you have a live <strong>Public Steam Demo + Next Fest traction</strong> or <strong>July 2027 Steam 1.0 reviews (90%+ Positive)</strong>.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="nin-3" />
+              <span><strong>Get a warm intro to Nintendo of Europe:</strong> Use <strong>Imirt</strong>, <strong>F&Iacute;S Games Summit (Galway, Apr 9, 2027)</strong>, and <strong>Develop:Brighton (Jul 13&ndash;15, 2027)</strong> to meet NoE indie outreach in person and demo BallouT running natively on a <strong>Steam Deck</strong> (1280&times;800 + gamepad controls already proves console readiness).</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="nin-4" />
+              <span><strong>Fallback &mdash; Porting Partner:</strong> If Switch 2 dev kits are still backlogged in 2027&ndash;2028, partner with an approved porting studio that already holds Switch 1 &amp; Switch 2 dev kits and Nintendo certification clearance.</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section id="nin-godot" class="card">
+        <h2>4. Godot Console Porting Advantage (2027&ndash;2028)</h2>
+        <div class="callout callout-purple">
+          <strong>Major Godot Ecosystem Tailwind:</strong> <strong>W4 Games donated its commercial console porting technology suite to the Godot Foundation</strong>, which is transitioning those console export templates toward <strong>free access for approved console developers across 2027</strong> (with Nintendo Switch / Switch 2 in that pipeline, while W4 Games continues offering commercial engineering support if needed earlier).
+        </div>
+        <ul>
+          <li>You still need official Nintendo developer approval to download Nintendo's proprietary SDK and unlock the export templates.</li>
+          <li>Keeping BallouT's gamepad glyphs, 1280&times;800 UI layout, and platform abstraction clean during Steam Deck work means minimal refactoring when porting to Switch / Switch 2 in 2028.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: NON-EI FUNDING & DUBLIN EVENTS BUDGET              -->
+    <!-- ========================================================= -->
+    <div id="tab-funding" class="hidden" role="tabpanel" aria-labelledby="btn-tab-funding">
+      <header class="hero">
+        <div class="eyebrow">Hot Bottle Dog (Dublin) &middot; Zero-EI Grants &amp; Shoestring Travel</div>
+        <h1>BallouT &mdash; Funding, Grants &amp; Pre-Launch Conference Budget</h1>
+        <div class="meta-pills">
+          <span class="pill"><strong>Window:</strong> Dec 2026 &rarr; Jul 2027 Release</span>
+          <span class="pill"><strong>Home Base:</strong> Dublin, Ireland</span>
+          <span class="pill"><strong>Constraint:</strong> Zero Enterprise Ireland (12 Months)</span>
+          <span class="pill"><strong>Recommended Travel Tier:</strong> ~&euro;280&ndash;&euro;445</span>
+        </div>
+        <p class="meta-sub">
+          Non-EI Irish &amp; international funding paths, how to get into conferences for &euro;0, and minimum-cost travel/accommodation estimates from Dublin.
+        </p>
+      </header>
+
+      <section id="fun-grants" class="card">
+        <h2>1. Non-EI Funding &amp; Grant Roadmap</h2>
+        <div class="callout callout-warn">
+          <strong>Enterprise Ireland &amp; LEO Guardrail:</strong> All <strong>Enterprise Ireland (EI)</strong> grants/stipends are strictly excluded for 12 months (~Dec 2027). Also <strong>verify Local Enterprise Office (LEO) eligibility in writing before applying</strong>, since Irish LEOs operate under an EI-funded Service Level Agreement &mdash; this plan budgets <strong>&euro;0</strong> from both EI and LEO.
+        </div>
+
+        <h3>Tier 1 &mdash; Actionable Before Launch <span class="tag">Dec 2026 &ndash; Jul 2027</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Type &amp; Amount</th>
+                <th>Fit for BallouT</th>
+                <th>Action &amp; Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-launch">
+                <td><strong>Screen Ireland / Imirt &mdash; Irish Games Fund (Release Strand)</strong></td>
+                <td>Non-dilutive public grant <em>(Screen Ireland / Dept. of Culture &mdash; NOT EI)</em>; amount TBC</td>
+                <td><strong>#1 direct fit for BallouT.</strong> Built for launch-ready Irish games; handcrafted tables &amp; assets comply cleanly with Screen Ireland's no-gen-AI creative asset guardrails.</td>
+                <td>Email <strong>Imirt</strong> now to confirm Q1&ndash;Q2 2027 opening dates &amp; company/accounts eligibility.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Imirt Membership Perks &amp; Delegations</strong></td>
+                <td>Free comp ticket raffles, 20% discounts (e.g., PGC), subsidised <em>Games From Ireland</em> showcases</td>
+                <td>Highest-leverage way to slash conference tickets to &euro;0.</td>
+                <td>Stay active in Imirt newsletter &amp; Discord for PGC / F&Iacute;S / NEXUS comp draws.</td>
+              </tr>
+              <tr>
+                <td><strong>Draknek New Voices Puzzle Grant</strong></td>
+                <td>~$15,000 non-repayable grant + 1 yr mentorship <em>(Draknek &amp; Friends)</em></td>
+                <td><strong>Genre bulls-eye</strong> (puzzle-specific). <em>Check eligibility:</em> targets underrepresented, disabled, neurodivergent, or marginalized creators.</td>
+                <td>Watch next cycle announcement on <code>thinkygames.com</code> / <code>draknek.org</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Screen Ireland Bursary Awards</strong></td>
+                <td>Up to 70% of costs (max &euro;5,000) <em>(NOT EI)</em></td>
+                <td>Does <em>not</em> cover general conferences alone, <em>but</em> covers structured international workshops/masterclasses (~3 yrs screen/games experience).</td>
+                <td>Monthly deadlines (final Friday of each month) if pairing travel with a structured course.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tier 2 &mdash; Publishers, Non-Equity Funds &amp; Post-Launch Scale <span class="tag">2027&ndash;2028</span></h3>
+        <ul>
+          <li><strong>Astra Logical</strong> <em>(formerly Astra Fund)</em> &mdash; Dedicated <strong>thinky / puzzle indie publisher</strong>; best genre-matched partner if you want marketing, localization, or Switch porting advance rather than going 100% solo.</li>
+          <li><strong>Outersloth</strong> <em>(Innersloth's rolling indie fund)</em> &mdash; $50k&ndash;$2M project financing where you keep IP &amp; publishing control (50/50 pre-recoup &rarr; 15/85 post-recoup). Oversized for BallouT's lean solo budget, but viable for multi-platform scale or <em>Glenmafeen</em> / <em>Falling Angel</em>.</li>
+          <li><strong>Irish Games Fund &mdash; Prototype (&euro;12k) &amp; Development (up to &euro;50k)</strong> &mdash; Screen Ireland non-dilutive strands best matched to <em>Glenmafeen</em> or <em>Falling Angel</em> after BallouT ships.</li>
+          <li><strong>Creative Europe MEDIA (<code>DEVVGIM</code>, up to &euro;200k)</strong> &mdash; Skip for BallouT (requires "narrative throughout" + prior commercial release since Jan 2024). Use BallouT's July 2027 launch as your commercial track record to pitch <strong>Glenmafeen</strong> in the <strong>2028 call</strong>.</li>
+          <li><strong>Section 481A Digital Games Tax Credit (32% Refundable)</strong> &mdash; Revenue / Dept. of Culture (NOT EI, extended to Dec 31, 2031, now covers 3 yrs post-release DLC), but requires <strong>&euro;100,000 minimum spend</strong> &mdash; keep for future scaled projects.</li>
+        </ul>
+      </section>
+
+      <section id="fun-free" class="card">
+        <h2>2. How to Attend Conferences Free (or Nearly Free)</h2>
+        <ul>
+          <li><strong>Free Expo Passes:</strong> <strong>Develop:Brighton</strong> offers a <strong>100% free 2-day Expo Pass</strong> (full expo floor + Brighton pub/beachside indie networking, where 80% of real indie deals happen).</li>
+          <li><strong>Free-to-Enter Showcases Awarding Passes:</strong> Enter the <strong>Develop:Brighton Indie Showcase</strong> (~April 2027 &mdash; free to enter; Top 10 finalists get a <strong>free 3-day full pass + free expo booth</strong>), apply to <strong>F&Iacute;S Galway's demo/pitch call</strong> via Ard&aacute;n, and enter both <strong>PGC London's Free Indie Ticket Draw</strong> and <strong>Imirt's comp raffle</strong>.</li>
+          <li><strong>Zero-Travel Digital Showcases (&euro;0):</strong> <strong>Games for Blind Gamers 6</strong> (Feb 5 &ndash; Mar 8), <strong>Cerebral Puzzle Showcase</strong> (Spring), <strong>Thinky Direct</strong> (Spring), and <strong>Steam Next Fest</strong> (Jun 14&ndash;21) drive 10&times; more Steam wishlists than any physical booth at <strong>&euro;0</strong> travel cost.</li>
+          <li><strong>"Lobby-Con" Strategy:</strong> Book 1-on-1 coffee/pub meetings near conference hotels (press, Imirt contacts, Nintendo of Europe, Astra Logical) without buying a &euro;400+ B2B badge.</li>
+        </ul>
+      </section>
+
+      <section id="fun-events" class="card">
+        <h2>3. 2027 Pre-Launch Events &amp; Bare-Bones Dublin Budget</h2>
+        <p class="checklist-hint">Minimum-cost estimates departing Dublin: Ryanair/Citylink booked 6&ndash;10 weeks ahead, under-seat backpack only, hostel dorms.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event &amp; 2027 Dates</th>
+                <th>Verdict</th>
+                <th>Ticket Strategy</th>
+                <th>Travel (Dublin Return)</th>
+                <th>Min Accomm.</th>
+                <th>Food / Local</th>
+                <th>Est. Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Dublin Local Events</strong><br /><em>Imirt socials, DubLUDO, GameCraft</em></td>
+                <td><strong>MUST-DO</strong></td>
+                <td>&euro;0</td>
+                <td>&euro;0&ndash;&euro;6 (Bus/Luas)</td>
+                <td>&euro;0</td>
+                <td>&euro;0&ndash;&euro;15</td>
+                <td><strong>&euro;0&ndash;&euro;20</strong></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Digital Showcases</strong><br /><em>Blind Gamers 6, Cerebral Puzzle, Thinky Direct, Next Fest</em></td>
+                <td><strong>MUST-DO</strong></td>
+                <td>&euro;0</td>
+                <td>&euro;0</td>
+                <td>&euro;0</td>
+                <td>&euro;0</td>
+                <td><strong>&euro;0</strong></td>
+              </tr>
+              <tr class="row-launch">
+                <td><strong>F&Iacute;S Games Summit</strong><br /><em>Fri, Apr 9, 2027 &mdash; Radisson RED, Galway</em></td>
+                <td><strong>MUST-DO</strong><br /><em>(Best ROI)</em></td>
+                <td>&euro;0&ndash;&euro;40 <em>(Early Bird / Ard&aacute;n demo call)</em></td>
+                <td>&euro;22&ndash;&euro;28 <em>(Citylink/GoBus return)</em></td>
+                <td><strong>&euro;0</strong> <em>(day trip)</em> or <strong>&euro;35&ndash;&euro;55</strong> <em>(1-night hostel &mdash; recommended)</em></td>
+                <td>&euro;20&ndash;&euro;35</td>
+                <td><strong>&euro;45&ndash;&euro;90</strong> <em>(day)</em><br /><strong>&euro;95&ndash;&euro;155</strong> <em>(1 night)</em></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Develop:Brighton</strong><br /><em>Tue&ndash;Thu, Jul 13&ndash;15, 2027 &mdash; Brighton, UK</em></td>
+                <td><strong>STRONG YES</strong><br /><em>(Launch Jul 20!)</em></td>
+                <td><strong>&euro;0</strong> <em>(Free 2-day Expo Pass; apply Apr to free Indie Showcase for 3-day pass + booth)</em></td>
+                <td>&euro;45&ndash;&euro;85 <em>(Ryanair DUB&harr;LGW)</em> + &euro;22&ndash;&euro;30 <em>(Gatwick&harr;Brighton train)</em></td>
+                <td>&euro;65&ndash;&euro;100 <em>(2 nights hostel dorm, book Mar&ndash;Apr)</em></td>
+                <td>&euro;50&ndash;&euro;75</td>
+                <td><strong>&euro;185&ndash;&euro;290</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pocket Gamer Connects London</strong><br /><em>Jan 18&ndash;19, 2027 &mdash; London</em></td>
+                <td><strong>ONLY IF FREE PASS</strong></td>
+                <td><strong>&euro;0</strong> <em>(only via PGC Indie Draw or Imirt comp; paid is &pound;108+VAT &asymp; &euro;155+)</em></td>
+                <td>&euro;35&ndash;&euro;65 <em>(Jan Ryanair)</em> + &euro;20&ndash;&euro;30 <em>(coach)</em></td>
+                <td>&euro;45&ndash;&euro;95 <em>(1&ndash;2 nights London hostel)</em></td>
+                <td>&euro;40&ndash;&euro;60</td>
+                <td><strong>&euro;140&ndash;&euro;250</strong> <em>(free pass only; skip if paid)</em></td>
+              </tr>
+              <tr class="row-muted">
+                <td><strong>London Games Festival</strong><br /><em>Apr 12&ndash;19, 2027 (Expo Apr 15&ndash;17)</em></td>
+                <td><strong>SKIP</strong></td>
+                <td>Official Selection charges ~&pound;499+VAT if chosen &mdash; poor ROI vs. Steam art</td>
+                <td>&euro;45&ndash;&euro;80 + &euro;25 coach</td>
+                <td>&euro;55&ndash;&euro;100</td>
+                <td>&euro;40&ndash;&euro;60</td>
+                <td><strong>Skip</strong> <em>(unless booked NoE / Astra / Apple meetings)</em></td>
+              </tr>
+              <tr class="row-muted">
+                <td><strong>A MAZE. / Berlin</strong><br /><em>May 5&ndash;8, 2027 &mdash; Berlin</em></td>
+                <td><strong>SKIP</strong></td>
+                <td>&euro;90&ndash;&euro;150+</td>
+                <td>&euro;80&ndash;&euro;140 <em>(Ryanair DUB&harr;BER)</em></td>
+                <td>&euro;120&ndash;&euro;180 <em>(3 nights)</em></td>
+                <td>&euro;90&ndash;&euro;120</td>
+                <td><strong>Skip</strong> <em>(clashes with May 10 Next Fest Demo lock)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-purple">
+          <strong>Launch-Date Sync Tip:</strong> Develop:Brighton runs <strong>July 13&ndash;15, 2027</strong>. If you go, lock BallouT's PC 1.0 launch to <strong>Tuesday, July 20, 2027</strong> (instead of July 15) so you do final Brighton press/Nintendo/creator meetings and return home to Dublin 5 calm days before launch day.
+        </div>
+      </section>
+
+      <section id="fun-totals" class="card">
+        <h2>4. Total Pre-Launch Cash Budget (Dec 2026 &ndash; Jul 2027)</h2>
+        <h3>Conference &amp; Travel Tiers (From Dublin)</h3>
+        <ul>
+          <li><strong>Tier A &mdash; Ultra-Lean (~&euro;100&ndash;&euro;155):</strong> F&Iacute;S Galway (1 night hostel) + Dublin local Imirt events + all &euro;0 digital showcases.</li>
+          <li><strong>Tier B &mdash; Recommended "Smart Indie" (~&euro;280&ndash;&euro;445):</strong> F&Iacute;S Galway (Apr 9, 1 night) + Develop:Brighton (Jul 13&ndash;15, Free Expo Pass / Indie Showcase shot, 2 nights).</li>
+          <li><strong>Tier C &mdash; Stretch (~&euro;420&ndash;&euro;695):</strong> Tier B + PGC London (Jan 18&ndash;19) <em>strictly if you win a free Imirt/PGC pass</em>.</li>
+        </ul>
+
+        <h3>Full Pre-Release Cash Outlay (Travel + Essential Launch Costs)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th>Lean Estimate (EUR)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Steam Direct App Fee</strong></td>
+                <td>~&euro;95 ($100)</td>
+                <td>Recoupable after $1,000 Steam gross revenue</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Professional Steam Capsule Art</strong></td>
+                <td>&euro;300&ndash;&euro;600</td>
+                <td>Highest-ROI spend in the entire budget &mdash; never cut this to buy a conference ticket!</td>
+              </tr>
+              <tr>
+                <td><strong>Conference &amp; Travel (Tier B Recommended)</strong></td>
+                <td>&euro;280&ndash;&euro;445</td>
+                <td>F&Iacute;S Galway + Develop:Brighton (free expo pass)</td>
+              </tr>
+              <tr>
+                <td><strong>Store / Domain / Localization Misc</strong></td>
+                <td>&euro;50&ndash;&euro;150</td>
+                <td>Netlify &amp; Supabase free tiers; ZH-CN / JA store-page localization pass</td>
+              </tr>
+              <tr class="row-launch">
+                <td><strong>Total Pre-Launch Cash Needed</strong></td>
+                <td><strong>~&euro;725&ndash;&euro;1,290</strong></td>
+                <td>Before any Screen Ireland Release Strand grant offset</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <footer class="doc-footer">
       Hot Bottle Dog &middot; BallouT 2027 Playbooks &middot; <a href="../">Back to BallouT</a>
     </footer>
@@ -1159,11 +1515,21 @@
           btn: document.getElementById('btn-tab-social'),
           panel: document.getElementById('tab-social'),
           nav: document.getElementById('nav-social')
+        },
+        nintendo: {
+          btn: document.getElementById('btn-tab-nintendo'),
+          panel: document.getElementById('tab-nintendo'),
+          nav: document.getElementById('nav-nintendo')
+        },
+        funding: {
+          btn: document.getElementById('btn-tab-funding'),
+          panel: document.getElementById('tab-funding'),
+          nav: document.getElementById('nav-funding')
         }
       };
 
       function selectTab(name, updateHash) {
-        const active = name === 'social' ? 'social' : 'business';
+        const active = tabs[name] ? name : 'business';
         Object.keys(tabs).forEach(function (key) {
           const isSelected = key === active;
           tabs[key].btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -1180,13 +1546,18 @@
         }
       }
 
-      tabs.business.btn.addEventListener('click', function () { selectTab('business', true); });
-      tabs.social.btn.addEventListener('click', function () { selectTab('social', true); });
+      Object.keys(tabs).forEach(function (key) {
+        tabs[key].btn.addEventListener('click', function () { selectTab(key, true); });
+      });
 
       function syncFromHash() {
         const h = (location.hash || '').replace('#', '');
         if (h === 'social' || h.startsWith('sm-')) {
           selectTab('social', false);
+        } else if (h === 'nintendo' || h.startsWith('nin-')) {
+          selectTab('nintendo', false);
+        } else if (h === 'funding' || h.startsWith('fun-')) {
+          selectTab('funding', false);
         } else if (h === 'business' || h.startsWith('biz-')) {
           selectTab('business', false);
         }
