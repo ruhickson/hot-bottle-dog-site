@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0d2b1d" />
-  <title>BallouT 2027 Strategy — Hot Bottle Dog</title>
+  <title>BallouT 2027 Strategy &amp; Social Playbook — Hot Bottle Dog</title>
   <link rel="icon" href="../../favicon.ico" sizes="any" />
   <link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32" />
   <style>
@@ -52,112 +52,8 @@
       padding: 1.5rem 1rem 4rem;
     }
 
-    /* Gate screen */
-    .gate-wrap {
-      min-height: calc(100vh - 5rem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gate-card {
-      width: 100%;
-      max-width: 26rem;
-      padding: 2.25rem 1.75rem 2rem;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(18, 59, 40, 0.94), rgba(9, 29, 20, 0.96));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      text-align: center;
-    }
-
-    .gate-card h1 {
-      margin: 0 0 0.35rem;
-      font-family: "PostModernCaveman", "Segoe UI", system-ui, sans-serif;
-      font-weight: normal;
-      font-size: 2.2rem;
-      letter-spacing: 0.03em;
-      color: var(--cream);
-    }
-
-    .gate-sub {
-      margin: 0 0 1.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .gate-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      text-align: left;
-    }
-
-    .gate-input {
-      width: 100%;
-      padding: 0.8rem 0.95rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(5, 16, 11, 0.78);
-      color: var(--cream);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .gate-input:focus {
-      border-color: var(--brass-soft);
-      box-shadow: 0 0 0 3px rgba(240, 215, 123, 0.2);
-    }
-
-    .gate-remember {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .gate-btn {
-      padding: 0.85rem 1.25rem;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, var(--brass-soft), var(--brass));
-      color: #161108;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-
-    .gate-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .gate-error {
-      min-height: 1.25rem;
-      margin: 0;
-      font-size: 0.9rem;
-      color: #ff9e9e;
-      text-align: center;
-    }
-
-    .gate-back {
-      display: inline-block;
-      margin-top: 0.85rem;
-      font-size: 0.88rem;
-      color: var(--brass-soft);
-      text-decoration: none;
-    }
-
-    .gate-back:hover {
-      text-decoration: underline;
-    }
-
-    /* Unlocked document */
     .doc-shell {
-      max-width: 62rem;
+      max-width: 64rem;
       margin: 0 auto;
     }
 
@@ -166,17 +62,23 @@
       top: 0.65rem;
       z-index: 20;
       display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(9, 29, 20, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.65rem 1rem;
-      margin-bottom: 1.25rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(9, 29, 20, 0.92);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     .back-link {
@@ -190,11 +92,46 @@
       text-decoration: underline;
     }
 
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(5, 16, 11, 0.65);
+    }
+
+    .tab-btn {
+      padding: 0.45rem 0.95rem;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(180deg, var(--brass-soft), var(--brass));
+      color: #161108;
+      border-color: var(--brass-soft);
+    }
+
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      font-size: 0.9rem;
+      gap: 0.55rem 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.87rem;
     }
 
     .quick-nav a {
@@ -204,20 +141,6 @@
 
     .quick-nav a:hover {
       color: var(--brass-soft);
-    }
-
-    .btn-lock {
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--cream);
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-lock:hover {
-      background: rgba(212, 175, 55, 0.18);
     }
 
     .hero {
@@ -298,7 +221,7 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
-      scroll-margin-top: 4.5rem;
+      scroll-margin-top: 7.2rem;
     }
 
     h2 {
@@ -319,7 +242,8 @@
       gap: 0.55rem;
     }
 
-    .phase:first-of-type h3 {
+    .phase:first-of-type h3,
+    .pillar:first-of-type h3 {
       margin-top: 0.25rem;
     }
 
@@ -332,6 +256,12 @@
       background: rgba(212, 175, 55, 0.18);
       border: 1px solid var(--border);
       color: var(--brass-soft);
+    }
+
+    .tag-purple {
+      background: rgba(155, 93, 229, 0.2);
+      border-color: rgba(155, 93, 229, 0.45);
+      color: #d9beff;
     }
 
     ul, ol {
@@ -380,8 +310,26 @@
     .callout-purple {
       border-left-color: var(--purple);
       background: rgba(155, 93, 229, 0.12);
-      margin-top: 1.25rem;
-      margin-bottom: 0;
+      margin-top: 1.1rem;
+    }
+
+    .hook-quote {
+      padding: 0.65rem 0.95rem;
+      margin: 0.45rem 0;
+      border-radius: 8px;
+      border-left: 3px solid var(--brass);
+      background: rgba(5, 16, 11, 0.52);
+      color: var(--cream);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .bio-box {
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(5, 16, 11, 0.58);
+      margin-top: 0.85rem;
     }
 
     .table-wrap {
@@ -426,6 +374,10 @@
 
     .row-launch {
       background: rgba(155, 93, 229, 0.16);
+    }
+
+    .row-muted {
+      opacity: 0.78;
     }
 
     .hooks-list li {
@@ -493,8 +445,8 @@
         color: #111;
         padding: 0;
       }
-      .top-bar, .gate-wrap { display: none !important; }
-      .card, .hero {
+      .top-bar { display: none !important; }
+      .card, .hero, .bio-box, .hook-quote {
         background: #fff;
         border: 1px solid #ccc;
         box-shadow: none;
@@ -505,87 +457,743 @@
   </style>
 </head>
 <body>
-  <div id="gate" class="gate-wrap">
-    <div class="gate-card">
-      <h1>BallouT Strategy</h1>
-      <p class="gate-sub">Private 2027 playbook &mdash; enter password to read.</p>
-      <form id="gate-form" class="gate-form" autocomplete="on">
-        <input
-          id="pw-input"
-          class="gate-input"
-          type="password"
-          placeholder="Password"
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          autocomplete="current-password"
-          required
-          autofocus
-        />
-        <label class="gate-remember">
-          <input id="remember-box" type="checkbox" checked />
-          <span>Keep unlocked on this device</span>
-        </label>
-        <button class="gate-btn" type="submit">Unlock Playbook</button>
-        <p id="gate-error" class="gate-error" role="alert"></p>
-      </form>
-      <a class="gate-back" href="../">&larr; Back to BallouT</a>
-    </div>
-  </div>
+  <main class="doc-shell">
+    <nav class="top-bar" aria-label="Playbook navigation">
+      <div class="top-row">
+        <a class="back-link" href="../">&larr; Back to BallouT</a>
+        <div class="tab-bar" role="tablist" aria-label="Strategy documents">
+          <button
+            id="btn-tab-business"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-business"
+          >2027 Business Strategy</button>
+          <button
+            id="btn-tab-social"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-social"
+          >Social Media Playbook</button>
+        </div>
+      </div>
 
-  <main id="content" class="doc-shell hidden"></main>
+      <div id="nav-business" class="quick-nav">
+        <a href="#biz-bet">1. Strategic Bet</a>
+        <a href="#biz-calendar">2. 2027 Calendar</a>
+        <a href="#biz-financials">3. Financials &amp; KPIs</a>
+        <a href="#biz-hooks">4. 5 Hooks</a>
+        <a href="#biz-stores">5. GOG &amp; Multi-Store</a>
+        <a href="#biz-sprint">6. 14-Day Sprint</a>
+      </div>
+
+      <div id="nav-social" class="quick-nav hidden">
+        <a href="#sm-voice">1. Brand Voice</a>
+        <a href="#sm-platforms">2. Platforms</a>
+        <a href="#sm-pillars">3. 5 Pillars</a>
+        <a href="#sm-jam">4. Blind Gamers Jam</a>
+        <a href="#sm-cadence">5. Weekly Cadence</a>
+        <a href="#sm-posts">6. First 10 Posts</a>
+        <a href="#sm-guardrails">7. Guardrails</a>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 2027 BUSINESS STRATEGY                             -->
+    <!-- ========================================================= -->
+    <div id="tab-business" role="tabpanel" aria-labelledby="btn-tab-business">
+      <header class="hero">
+        <div class="eyebrow">Hot Bottle Dog (Ireland) &middot; Internal Playbook</div>
+        <h1>BallouT &mdash; 2027 Business Strategy &amp; Launch Playbook</h1>
+        <div class="meta-pills">
+          <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
+          <span class="pill"><strong>PC 1.0 Launch:</strong> Mid-July 2027 (Jul 15 or 20)</span>
+          <span class="pill"><strong>Price:</strong> &euro;9.77 SRP (&euro;8.77 Launch Week)</span>
+          <span class="pill"><strong>Stores:</strong> Steam + GOG + itch.io + Humble Widget</span>
+          <span class="pill"><strong>Mobile + Free Update:</strong> Q4 2027</span>
+        </div>
+        <div id="countdown-strip" class="countdown-strip"></div>
+        <p class="meta-sub">
+          <strong>Supersedes:</strong> <code>docs/launch-strategy.md</code> &amp; <code>docs/six-week-strategy.md</code> (Aug 2026 mobile-first plans) &middot;
+          <strong>Companion to:</strong> <code>docs/steam-release-plan.md</code>, <code>docs/steam-demo-curation.md</code>, <code>docs/steam-store-page-kit.md</code>
+        </p>
+      </header>
+
+      <section id="biz-bet" class="card">
+        <h2>1. Strategic Bet: Steam-First Premium &rarr; Mobile Fast-Follow</h2>
+
+        <div class="phase">
+          <h3>Phase 1 &mdash; Steam / PC &amp; Steam Deck Premium <span class="tag">July 2027</span></h3>
+          <ul>
+            <li>Launch all-in with <strong>4 full 52-card decks (208 handcrafted tables)</strong> out of the gate &mdash; <strong>Starter (1&ndash;52)</strong>, <strong>Moderate (53&ndash;104)</strong>, <strong>Hard (105&ndash;156)</strong>, and <strong>Ultra (157&ndash;208)</strong> &mdash; alongside all 4 visual themes, Daily Triple Run, built-in Level Editor + Steam Workshop, Steam Cloud, Achievements, and <em>BallouT: Soundest</em> accessibility.</li>
+            <li><strong>Value-First Positioning &amp; Pricing (Sub-&euro;10):</strong>
+              <ul>
+                <li><strong>&euro;9.77 SRP</strong> (keeps the signature <code>777</code> snooker motif cleanly under &euro;10; ~$9.99 USD / &pound;8.49 GBP via Valve regional pricing) with a <strong>10% Launch Week Discount (&euro;8.77)</strong>.</li>
+                <li><em>Why sub-&euro;10 for 208 tables:</em> Positioned intentionally for impulse appeal, gifting, high wishlist conversion, and <em>"insane value for money"</em> review momentum rather than squeezing maximum margin per unit &mdash; building long-term audience goodwill for Hot Bottle Dog's wider portfolio.</li>
+                <li><em>Pre-Order Platform Note:</em> Valve restricts native Steam Pre-Purchase to established AAA/large publishers (and Steam's algorithm favors wishlist-to-launch-day conversion spikes into <em>Popular Upcoming</em> / <em>New &amp; Trending</em>). Keep Steam focused 100% on <strong>Wishlists + 10% Launch Week Discount</strong>. If you want an early-bird pre-order, run it off-Steam (e.g., <strong>itch.io Early-Bird / Supporter Pre-Order</strong> at &euro;8.77 delivering a Steam key on launch day), noting that off-Steam keys do not count toward Steam's Week-1 revenue rank or Steam review score.</li>
+              </ul>
+            </li>
+            <li><strong>208-Level Authoring Plan (10 Levels/Week):</strong>
+              <ul>
+                <li><strong>Target pace:</strong> <strong>10 levels/week</strong> (~10.4 active weeks total to build Hard + Ultra).</li>
+                <li><strong>Schedule:</strong> Starting Dec 8, 2026, <strong>Hard (105&ndash;156)</strong> finishes by <strong>mid-January 2027</strong>. Even with a full <strong>32-day pause for Games for Blind Gamers 6 (Feb 5 &ndash; Mar 8)</strong>, ~30 Ultra levels are done before the jam and <strong>all 208 levels finish by late March 2027</strong> (~3 full months before the June 24 QA lock; without a jam pause, late February).</li>
+                <li><strong>Priority Guardrail:</strong> Never let weekly level quotas slip the <strong>Jan 15 Steam Coming Soon page</strong> or <strong>Mar 15 Public Steam Demo</strong> &mdash; those are your primary wishlist compounding engines.</li>
+                <li><strong>Quality &amp; Cheese-Proofing Cadence:</strong> Freeze new mechanics for 1.0 (combine your existing 15+ gadgets in fresh synergies). Drop each finished <strong>13-level suit (&hearts;, &clubs;, &diams;, &spades;)</strong> into Discord <code>#playtesting</code> every ~1.5 weeks to catch unintended skips, verify Par / Silver (<code>1&rarr;2&rarr;3</code>) / Royal Purple (<code>3&rarr;2&rarr;1</code>) solutions, and validate <em>Soundest</em> audio readability on dense Hard/Ultra boards as you go.</li>
+                <li><strong>Post-208 Surplus Channel (Apr&ndash;Jul 2027):</strong> Cap the 1.0 campaign at 208 clean, battle-tested tables so QA and localization stay tight. Channel any continuing 10/week level momentum into <strong>(a)</strong> a dedicated non-campaign <strong>Daily Triple bonus pool</strong>, <strong>(b)</strong> Day-1 &amp; weekly official <strong>Steam Workshop "Club Challenges"</strong>, or <strong>(c)</strong> early R&amp;D for a future mechanic-twist expansion.</li>
+              </ul>
+            </li>
+            <li><strong>Why Steam first (+ DRM-free PC companions):</strong> Zero-CAC algorithmic discovery (Next Fest, Cerebral Puzzle Showcase, Thinky Games, Steam Workshop, Steam Deck lists), aligns with the <code>steam</code> branch overhaul, and creates the commercial sales track record required for future Irish Games Fund / Creative Europe grants for <em>Glenmafeen</em>. Alongside or immediately following Steam 1.0, ship clean <strong>DRM-free PC/Mac/Linux builds on GOG, itch.io (full paid release), and direct via Humble Widget</strong> on <code>hotbottledog.com/ballout/</code> &mdash; while keeping pre-launch CTAs 95% focused on Steam Wishlists.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 2 &mdash; Mobile Fast-Follow, Secondary PC/Mac Stores &amp; Free Steam Update <span class="tag">Q4 2027</span></h3>
+          <ul>
+            <li>Ship <strong>iOS &amp; Android</strong> using Steam social proof as <strong>Free-to-Try (Levels 1&ndash;20 + Daily Triple free; single &euro;5.99 Full Club unlock for all 208 tables, zero ads)</strong>, and add the <strong>Mac App Store</strong> while your Apple Developer account &amp; universal macOS build are already active. Avoid solo ad-mediated F2P unless signing a mobile UA partner.</li>
+            <li>Pitch subscription/curated catalogs (<strong>Apple Arcade</strong>, <strong>Google Play Pass</strong>, and <strong>Netflix Games</strong>) once Steam review scores prove the IP.</li>
+            <li>Optionally expand PC distribution to <strong>Epic Games Store</strong> once 1.0 is rock-solid and EOS achievement parity is wired.</li>
+            <li>Ship a <strong>Free Steam "Club Championship" Update</strong> (featured community Workshop pack, extra Daily Triple pool, or bonus lounge cosmetics) to trigger a <strong>Steam Update Visibility Round</strong> alongside the Autumn/Winter Sales.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 3 &mdash; Long Tail, Consoles &amp; Portfolio Expansion <span class="tag">2028</span></h3>
+          <ul>
+            <li><strong>Nintendo eShop (Switch / Switch 2)</strong> port (projected #2 store after Steam for a sub-&euro;10 handcrafted puzzle game; evaluate W4 Games or a porting partner), <strong>Humble Store / Humble Bundles &amp; Fanatical</strong> second-wave key/bundle promos (6&ndash;12 months post-launch), optional <strong>Mechanic-Twist Expansion DLC (&euro;3.99)</strong> <em>only</em> if paired with genuinely new gadgets + a new visual theme (adding value Workshop alone cannot replicate), seasonal Workshop contests, and leveraging BallouT's goodwill into <em>Glenmafeen</em> and <em>Falling Angel</em>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="biz-calendar" class="card">
+        <h2>2. Critical 2027 Calendar (Hard Industry Dates)</h2>
+        <div class="callout callout-warn">
+          <strong>Valve cancelled Steam Next Fest February 2027.</strong> The next Steam Next Fest is <strong>June 14&ndash;21, 2027</strong>, immediately followed by the <strong>Steam Summer Sale (June 24 &ndash; July 8, 2027)</strong>.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Milestone</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dec 8&ndash;22, 2026</strong></td>
+                <td>Day-1 Sprint</td>
+                <td>Start Steamworks partner setup ($100 fee), commission pro capsule art, publish Privacy Policy on <code>hotbottledog.com</code>, enable Supabase analytics, <strong>publish your ready itch.io/Web Demo</strong>, and kick off <strong>Hard Pack</strong> at 10 levels/week.</td>
+              </tr>
+              <tr>
+                <td><strong>Jan 5, 2027</strong></td>
+                <td>Big Indie Pitch (Mobile) deadline</td>
+                <td>Decide whether to enter PGC London (Jan 18&ndash;19) or focus 100% of cash/time on Steam capsule art &amp; F&Iacute;S Galway.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Jan 15, 2027</strong></td>
+                <td><strong>Steam "Coming Soon" Page LIVE</strong></td>
+                <td>Launch with pro capsule art, 35&ndash;45s trailer, 6+ screenshots, localized store text (include ZH-CN &amp; JA); link directly from itch.io demo &amp; Discord. <strong>Hard Pack (105&ndash;156)</strong> wraps around this week!</td>
+              </tr>
+              <tr>
+                <td><strong>Feb 5 &ndash; Mar 8, 2027</strong></td>
+                <td><strong>Games for Blind Gamers 6 Jam</strong></td>
+                <td>Month-long itch.io accessibility jam (check Rule #2 with hosts &mdash; see note below). Pause level authoring if needed to build/validate full blind-accessible audio UX with blind testers, then roll those breakthroughs into BallouT's Steam Demo.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Feb &ndash; Mar 2027</strong></td>
+                <td>GodotSteam + <strong>Public Steam Demo</strong> + <strong>208 Lock</strong></td>
+                <td>Integrate Steam Cloud, Achievements, and <strong>Steam Workshop</strong>. Launch separate-AppID <strong>18-level accessible Steam Demo</strong> (with <strong>1&ndash;2 optional Hard bonus tables</strong> at the end as Next Fest streamer bait) by <strong>March 15, 2027</strong>. Finish <strong>Ultra Pack (157&ndash;208)</strong> by <strong>late March 2027</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Q1 / Early Q2 2027</strong></td>
+                <td>Showcases + <strong>GOG Curation Pitch</strong></td>
+                <td>Apply to <strong>Cerebral Puzzle Showcase</strong>, <strong>Thinky Direct</strong>, <strong>Wholesome/Cozy showcases</strong>, <strong>Irish Games Fund (Release strand)</strong>, and submit <strong>BallouT to GOG's developer curation portal</strong> (pitching 208 tables, velvet snooker polish, DRM-free build, and <em>Soundest</em> accessibility).</td>
+              </tr>
+              <tr>
+                <td><strong>Apr 9, 2027</strong></td>
+                <td><strong>F&Iacute;S Games Summit (Galway)</strong></td>
+                <td>Demo BallouT live on Steam Deck + laptop; network with Irish press, Imirt, and bundle partners.</td>
+              </tr>
+              <tr>
+                <td><strong>Apr 25, 2027</strong></td>
+                <td><strong>Next Fest Registration Deadline</strong></td>
+                <td>Hard Valve cutoff for June 2027 Next Fest.</td>
+              </tr>
+              <tr>
+                <td><strong>May 10, 2027</strong></td>
+                <td><strong>Next Fest Press Preview Demo</strong></td>
+                <td>Hard Valve deadline + Creator Outreach Wave #1 (50&ndash;75 puzzle/Deck/accessibility creators). Freeze all <strong>208 level titles</strong> for single-pass ZH-CN/JA localization.</td>
+              </tr>
+              <tr>
+                <td><strong>May 24, 2027</strong></td>
+                <td><strong>Next Fest Final Demo Lock</strong></td>
+                <td>Hard Valve review deadline; lock all <strong>208 playtested campaign levels</strong>, finalize 1.0 launch trailer &amp; 200+ review-key contact list.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Jun 14&ndash;21, 2027</strong></td>
+                <td><strong>STEAM NEXT FEST</strong></td>
+                <td>Daily Steam livestreams, Discord Daily Triple contest, Creator Wave #2, optional off-Steam (itch.io) Early-Bird pre-order; push to <strong>7,000&ndash;12,000+ wishlists</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Jun 24 &ndash; Jul 8, 2027</strong></td>
+                <td>Steam Summer Sale Blackout</td>
+                <td>Do NOT launch during sale. Lock 1.0 RC (Steam + clean DRM-free build for GOG/itch.io with offline JSON/share-code level import/export), submit Steam Deck Verified, send 200+ review keys (2 weeks early).</td>
+              </tr>
+              <tr class="row-launch">
+                <td><strong>Jul 15 or Jul 20, 2027</strong></td>
+                <td><strong>PC 1.0 LAUNCH (Steam + GOG + itch.io)</strong></td>
+                <td><strong>&euro;9.77 SRP with 10% Launch Week Discount (&euro;8.77)</strong> across Steam (primary), <strong>GOG</strong>, <strong>itch.io (full DRM-free paid build)</strong>, and <strong>Humble Widget</strong> on <code>hotbottledog.com/ballout/</code> (strict price parity); Day-1 Steam bundles with indie puzzle peers; push for <strong>50+ Steam reviews (90%+ Positive) in Week 1</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Aug &ndash; Sep 2027</strong></td>
+                <td>Post-Launch Momentum</td>
+                <td>Steam Deck Verified badge, Workshop "Club Architect" contest (using surplus levels as official weekly drops), pitch <strong>Apple Arcade, Google Play Pass, Netflix Games</strong>, &amp; <strong>Nintendo Switch</strong> porting partners.</td>
+              </tr>
+              <tr>
+                <td><strong>Oct &ndash; Dec 2027</strong></td>
+                <td>Mobile, Mac/EGS &amp; Visibility Round</td>
+                <td>Ship <strong>iOS/Android (&euro;5.99 Full Unlock)</strong> + <strong>Mac App Store</strong> + optional <strong>Epic Games Store</strong> (EOS achievements) + <strong>Free Steam "Club Championship" Update</strong> (Visibility Round) + Steam/GOG Autumn &amp; Winter Sales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="biz-financials" class="card">
+        <h2>3. Financial Model &amp; KPI Targets</h2>
+        <p>At <strong>&euro;9.77 SRP</strong> (<strong>&euro;8.77</strong> Launch Week @ 10% off; ~&euro;7.80 blended realized price across regional pricing &amp; seasonal discounts &rarr; <strong>~&euro;4.80 net/unit</strong> after ~12% avg VAT &amp; Valve 30% cut):</p>
+
+        <div class="callout">
+          <strong>Positioning Note:</strong> Shipping all 208 levels under &euro;10 intentionally prioritizes conversion velocity, gifting, and <em>"Overwhelmingly Positive"</em> word-of-mouth over maximum per-unit margin. Because Hard &amp; Ultra ship in the 1.0 base game, Year 1 post-launch revenue below reflects <strong>Mobile + Holiday/Visibility Round tail</strong> (no separate Hard/Ultra DLC).
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Pre-Launch Wishlists</th>
+                <th>Yr 1 Steam Units</th>
+                <th>Steam Base Net</th>
+                <th>Mobile &amp; Post-Launch Net</th>
+                <th>Total Yr 1 Net (Pre-Tax)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Floor / Proof</strong></td>
+                <td>2,000&ndash;3,500</td>
+                <td>3,000</td>
+                <td>&euro;14k</td>
+                <td>&euro;3k</td>
+                <td><strong>~&euro;17k</strong></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Solid Indie Win</strong></td>
+                <td>7,000&ndash;12,000</td>
+                <td>15,000</td>
+                <td>&euro;72k</td>
+                <td>&euro;18k</td>
+                <td><strong>~&euro;90k</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Breakout Thinky Hit</strong></td>
+                <td>25,000&ndash;40,000+</td>
+                <td>50,000</td>
+                <td>&euro;240k</td>
+                <td>&euro;60k</td>
+                <td><strong>~&euro;300k</strong> <em>(&euro;500k+ w/ Switch/Apple Arcade)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Weekly KPI Checkpoints</h3>
+        <ul>
+          <li><strong>Closed Test (Dec&ndash;Jan):</strong> Level 1&ndash;5 clear rate &ge; 75%; Daily Triple attempted &ge; 50%; Discord <code>#playtesting</code> clearing each new 13-level Hard suit.</li>
+          <li><strong>Pre-Next Fest (Jan&ndash;May):</strong> 150&ndash;300+ wishlists/week organic baseline; <strong>5,000+ wishlists</strong> entering June 14.</li>
+          <li><strong>Public Steam Demo (Mar&ndash;Jun):</strong> Median playtime <strong>&ge; 30&ndash;45 minutes</strong>; Demo Steam reviews &ge; 90% Positive.</li>
+          <li><strong>Launch Week (Jul 2027):</strong> <strong>7,000&ndash;12,000+ wishlists</strong>; <strong>&ge; 50 Steam reviews</strong> at &ge; 90% Positive in Week 1.</li>
+        </ul>
+      </section>
+
+      <section id="biz-hooks" class="card">
+        <h2>4. BallouT's 5 Positioning Hooks</h2>
+        <ol class="hooks-list">
+          <li><strong>Velvet Snooker Club Identity</strong> &mdash; Warm baize, brass, mahogany, 52-card decks, and expressive balls (<em>Ace&ndash;Octo</em>) vs. cold minimalist grid puzzlers.</li>
+          <li><strong>5-Star Mastery ("Royal Purple Club")</strong> &mdash; Accessible clears, obsessive replayability (<code>1&rarr;2&rarr;3</code> Silver, <code>3&rarr;2&rarr;1</code> Royal Purple under par).</li>
+          <li><strong>Daily Triple Run on PC &amp; Steam Deck</strong> &mdash; Bite-sized 5-minute daily ritual + Wordle-style share card.</li>
+          <li><strong>208 Handcrafted Tables + Steam Workshop &mdash; Under &euro;10</strong> &mdash; 4 full 52-card decks (<strong>Starter, Moderate, Hard, Ultra</strong>) + built-in Level Editor &amp; infinite community puzzles at an impulse-friendly <strong>&euro;9.77</strong> price point.</li>
+          <li><strong>BallouT: Soundest (Eyes-Closed Accessibility)</strong> &mdash; Full audio narration, spatial cues, and voice commands &mdash; a genuine press &amp; awards story.</li>
+        </ol>
+      </section>
+
+      <section id="biz-stores" class="card">
+        <h2>5. Multi-Store Distribution Strategy (GOG &amp; Beyond)</h2>
+
+        <h3>GOG Launch Readiness Checklist <span class="tag">DRM-Free</span></h3>
+        <ul>
+          <li><strong>Curated submission (Q1&ndash;Q2 2027):</strong> GOG curates every title. Pitch once your Steam Coming Soon page and playable demo are live, emphasizing the 208 handcrafted tables, velvet snooker-club craft, and <em>BallouT: Soundest</em>.</li>
+          <li><strong>Clean DRM-free build:</strong> Keep all <code>GodotSteam</code> calls isolated behind a platform abstraction (using the existing <code>custom_features="steam"</code> export flag) so the GOG/itch.io build runs with zero Steam runtime dependency.</li>
+          <li><strong>Level Editor parity without Steam Workshop:</strong> Ensure <strong>in-game plain-text JSON / share-code import &amp; export</strong> works cleanly offline so GOG &amp; itch.io players can still trade tables via Discord <code>#custom-levels</code> (optionally evaluate <strong>mod.io</strong> post-launch if cross-store in-game browsing becomes worth the upkeep).</li>
+          <li><strong>GOG Galaxy SDK (optional):</strong> Confirm during GOG onboarding whether cloud saves/achievements via Galaxy SDK are required or optional for launch.</li>
+        </ul>
+
+        <h3>Storefront Priority Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Storefront / Channel</th>
+                <th>Timing</th>
+                <th>Why / Tradeoffs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-launch">
+                <td><strong>Core</strong></td>
+                <td><strong>Steam (PC, Mac, Linux / Steam Deck)</strong></td>
+                <td>Jul 2027</td>
+                <td>Primary discovery engine (Next Fest, Workshop, Deck Verified, bundles). 95% of pre-launch CTAs point here.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Launch / Fast-Follow</strong></td>
+                <td><strong>GOG</strong></td>
+                <td>Jul 2027</td>
+                <td>Strong fit for polished, DRM-free thinky puzzle games &amp; accessibility stories. Curated &mdash; submit Q1&ndash;Q2 2027.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Launch / Fast-Follow</strong></td>
+                <td><strong>itch.io (Full Paid Release)</strong></td>
+                <td>Jul 2027</td>
+                <td>Zero extra build work once the DRM-free GOG build exists; strong <em>Thinky Games</em> &amp; <em>Blind Gaming</em> overlap; ~10% rev share.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Launch / Fast-Follow</strong></td>
+                <td><strong>Direct via Humble Widget</strong></td>
+                <td>Jul 2027</td>
+                <td>Embed on <code>hotbottledog.com/ballout/</code> for high-margin direct sales (handles EU VAT + DRM-free / Steam key delivery).</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2 (Q4 2027)</strong></td>
+                <td><strong>iOS App Store &amp; Google Play</strong></td>
+                <td>Q4 2027</td>
+                <td>Free-to-Try (Levels 1&ndash;20 + Daily Triple) with &euro;5.99 Full Club unlock, zero ads.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2 (Q4 2027)</strong></td>
+                <td><strong>Mac App Store</strong></td>
+                <td>Q4 2027</td>
+                <td>Low marginal effort once Apple Developer account is active for iOS and universal macOS export is already built.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2 (Q4 2027)</strong></td>
+                <td><strong>Epic Games Store (EGS)</strong></td>
+                <td>Q4 2027+</td>
+                <td>Open self-publishing ($100 fee, favorable indie rev share), <em>but</em> weak organic puzzle discovery &amp; requires EOS achievement parity &mdash; defer until 1.0 is stable.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2&ndash;3 Pitches</strong></td>
+                <td><strong>Apple Arcade, Google Play Pass, Netflix Games</strong></td>
+                <td>Aug 2027+</td>
+                <td>Pitch curated/subscription deals once Steam launch reviews validate the IP.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Phase 3 (2028)</strong></td>
+                <td><strong>Nintendo eShop (Switch / Switch 2)</strong></td>
+                <td>2028</td>
+                <td>Projected <strong>#2 revenue store</strong> after Steam for a sub-&euro;10 puzzle game (requires Godot console porting via W4 Games or porting partner).</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3 Tail</strong></td>
+                <td><strong>Humble Store / Bundles &amp; Fanatical</strong></td>
+                <td>Q1&ndash;Q3 2028</td>
+                <td>High-leverage second-wave revenue &amp; audience spike 6&ndash;12 months after Steam launch.</td>
+              </tr>
+              <tr class="row-muted">
+                <td><strong>Skip for Now</strong></td>
+                <td><strong>Microsoft Store (PC) &amp; PlayStation Store</strong></td>
+                <td>Defer</td>
+                <td>Low organic solo-indie puzzle ROI unless bundled into a Game Pass deal or cheap multi-console porting pipeline.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Commercial Guardrails:</strong>
+          <ul>
+            <li><strong>Never split pre-launch wishlists:</strong> Keep demo links, socials, Discord, and Next Fest funneling into <strong>Steam Wishlists</strong> until launch so you hit <em>Popular Upcoming</em> / <em>New &amp; Trending</em>. Bring GOG, itch.io paid, and Humble Widget online at launch or right after.</li>
+            <li><strong>Steam key &amp; price parity:</strong> Whenever offering Steam keys via itch.io, Humble, or third-party retailers, match Steam's base price (&euro;9.77) and never run better discounts off-Steam than on Steam.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="biz-sprint" class="card">
+        <h2>6. Immediate 14-Day Sprint Checklist (Dec 8&ndash;22, 2026)</h2>
+        <p class="checklist-hint">Progress saves locally in your browser.</p>
+        <ul id="sprint-checklist" class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-task="sprint-1" checked />
+              <span><strong>Discord server created</strong> &mdash; verify <code>#welcome-and-rules</code>, <code>#custom-levels</code>, <code>#playtesting</code>, and <code>#soundest-mode</code> invite links point cleanly to your Demo &amp; upcoming Steam page.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sprint-2" />
+              <span><strong>Today (Dec 8):</strong> Finish &amp; push the <code>demo</code> branch (syncing the <code>level_02</code> typo fix &amp; <code>level_07&ndash;10</code> difficulties), deploy <code>hotbottledog.com/ballout/</code> and <code>hotbottledog.com/privacy/</code> via Netlify, and email Imirt + Games for Blind Gamers 6 hosts (&euro;0 cost).</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sprint-3" />
+              <span><strong>Days 2&ndash;5 (Dec 9&ndash;12):</strong> Verify Supabase RLS &amp; enable <code>analytics/remote_enabled=true</code> on the <code>demo</code> build, publish the <code>demo</code> build to itch.io (linking <code>hotbottledog.com/ballout/</code> + Discord <code>#custom-levels</code>), film/post <strong>Posts #1&ndash;#3</strong> from the Social Media Playbook tab, and start <strong>Hard Pack</strong> authoring (Week 1 target: Levels 105&ndash;114; film 1 quick trick-shot clip while building).</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sprint-4" />
+              <span><strong>Next Week (After Payday ~Dec 15):</strong> Pay the <strong>$100 Steam Direct fee</strong> &amp; kick off Steamworks Partner verification (plenty of time for a <strong>Jan 15, 2027</strong> Coming Soon page!), commission the Steam capsule art brief (<code>docs/steam-store-page-kit.md</code>), and drop <strong>Hard Suit #1 (105&ndash;117)</strong> into Discord <code>#playtesting</code>.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sprint-5" />
+              <span><strong>Days 11&ndash;14 (Dec 18&ndash;22):</strong> Finalize Steam Store Page copy (featuring all 208 tables across 4 decks); review first week of itch.io / Discord demo telemetry; begin GodotSteam + Workshop integration spike on Jan 2.</span>
+            </label>
+          </li>
+        </ul>
+
+        <div class="callout callout-purple">
+          <strong>Games for Blind Gamers 6 Compliance Note (Feb 5 &ndash; Mar 8, 2027):</strong> Jam Rule #2 states <em>"Do not work on the actual game code/assets before the jam starts"</em> (research beforehand is encouraged). Before submitting BallouT directly, either confirm with the jam hosts whether an accessibility edition is permitted, <strong>or</strong> build a fresh standalone audio-only micro-spinoff (<em>BallouT: Lights Out</em>) from scratch during the jam and fold every blind-tester insight directly into BallouT's March 15 Steam Demo.
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: AGAINST-THE-GRAIN SOCIAL MEDIA PLAYBOOK            -->
+    <!-- ========================================================= -->
+    <div id="tab-social" class="hidden" role="tabpanel" aria-labelledby="btn-tab-social">
+      <header class="hero">
+        <div class="eyebrow">Hot Bottle Dog &middot; Community &amp; Virality Engine</div>
+        <h1>BallouT &mdash; Against-the-Grain Social Media Playbook</h1>
+        <div class="meta-pills">
+          <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
+          <span class="pill"><strong>Time Budget:</strong> ~4 hrs/week (batched)</span>
+          <span class="pill"><strong>Voice:</strong> Fun, Irreverent, Anti-Grain</span>
+          <span class="pill"><strong>Goal:</strong> 7k&ndash;12k+ Steam Wishlists + GOG / itch.io</span>
+        </div>
+        <p class="meta-sub">
+          Turn contrarian industry takes, kinetic snooker trick-shots, <strong>Games for Blind Gamers 6</strong>, and <strong>Community Levels</strong> into Discord members &rarr; Demo players &rarr; Steam Wishlists &amp; Day-1 DRM-free sales.
+        </p>
+      </header>
+
+      <section id="sm-voice" class="card">
+        <h2>1. Brand Voice: The Velvet Snooker Snob</h2>
+        <p>Most "thinky" indie puzzle devs sound like polite museum curators. Your edge is <strong>fun, irreverent, deadpan Irish-pub wit</strong> paired with a clear anti-grain point of view:</p>
+        <ul>
+          <li><strong>Punch UP, never down:</strong> Mercilessly roast bloated industry nonsense (mobile F2P energy timers, "10,000 AI/procedurally generated levels" slop, sterile clinical spreadsheet puzzlers, $70 games with terrible accessibility, DRM). Never punch down at fellow solo indies or your own players.</li>
+          <li><strong>Playful Snooker-Club Elitism:</strong> Treat BallouT like an absurdly prestigious 1984 velvet-and-brass members' club with outrageous standards (<em>"Oh, you cleared the table? Cute. Did you get Royal Purple in reverse order under par? Didn't think so."</em>) &mdash; and visibly laugh at yourself whenever a Discord player cooks you with a custom level.</li>
+          <li><strong>Non-Political Contrarianism Only:</strong> Keep every spicy take rooted in <strong>game design, monetization, ownership/DRM, accessibility craft, and puzzle ego</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="sm-platforms" class="card">
+        <h2>2. The Platforms That Actually Matter (and What to Skip)</h2>
+        <p>Focus beats spreading thin. Run <strong>5 high-leverage channels</strong> and match the edge to each room:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Platform(s)</th>
+                <th>Why It Fits BallouT</th>
+                <th>How You Win There</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Cold Discovery &amp; Viral Spikes</strong></td>
+                <td><strong>TikTok + YouTube Shorts</strong> <em>(auto-mirror to IG Reels)</em></td>
+                <td>Kinetic chain reactions (cannons, curves, turntables), crisp baize/wood ASMR clacks, and <em>"play eyes-closed"</em> clips are built for 10&ndash;25s vertical discovery.</td>
+                <td>Maximum swagger + a ball already rolling in Frame 1 + spicy 1-line text hooks &amp; controlled comment-section bait.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Highest-Converting Wishlist Sniper</strong></td>
+                <td><strong>Reddit</strong> (<code>r/puzzlevideogames</code>, <code>r/SteamDeck</code>, <code>r/godot</code>, <code>r/gog</code>, <code>r/IndieGaming</code>, <code>r/Blind</code>)</td>
+                <td>Redditors despise corporate marketing speak and reward blunt, self-aware, opinionated devs.</td>
+                <td>Drop the performative bit for <strong>blunt honesty</strong>: post-mortems on ditching mobile F2P, going DRM-free on GOG, handheld Steam Deck clips, and playable itch.io challenges.</td>
+              </tr>
+              <tr>
+                <td><strong>Press, Thinky Core &amp; <code>#a11y</code> Credibility</strong></td>
+                <td><strong>Bluesky</strong></td>
+                <td>Where <em>Thinky Games</em>, Cerebral Puzzle Showcase organizers, Godot devs, and <code>#BlindGaming</code> advocates hang out daily. Highest wishlist-to-impression ratio.</td>
+                <td>Dry, clever, craft-forward banter and sharp design hot takes (less engagement-bait, more genuine wit &amp; dev-to-dev warmth).</td>
+              </tr>
+              <tr>
+                <td><strong>High-Variance Quote-Tweet Cannon</strong></td>
+                <td><strong>X (Twitter)</strong></td>
+                <td>Still drives huge spikes when a punchy anti-grain take or outrageous clip breaks containment into gaming press timelines.</td>
+                <td>Don't grind daily &mdash; treat it as a sniper rifle for your sharpest contrarian takes and tightest 10-second clips.</td>
+              </tr>
+              <tr>
+                <td><strong>Content Ammo Factory</strong></td>
+                <td><strong>Discord</strong> <em>(already live!)</em></td>
+                <td>Not for discovery &mdash; captures superfans, <code>#custom-levels</code> builders, <code>#daily-ballout</code> rivals, and <code>#soundest-mode</code> blind testers.</td>
+                <td>Turns community challenges into weekly <em>"Discord tried to break the dev"</em> videos and fuels Daily Triple trash-talk.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Skip / Deprioritize:</strong> Facebook, Threads, Snapchat, Pinterest, and LinkedIn (only use LinkedIn for biz-dev around F&Iacute;S Galway, Irish Games Fund, or Apple Arcade/publisher intros &mdash; not selling copies).
+        </div>
+
+        <div class="bio-box">
+          <strong>Consistent Handle &amp; Bio Formula:</strong>
+          <p style="margin: 0.35rem 0 0.45rem;"><strong>Handle:</strong> <code>@HotBottleDog</code> (studio umbrella) or <code>@BallouTGame</code> across TikTok, YouTube, Bluesky, X, IG.</p>
+          <p style="margin: 0;"><code>&#127921; BallouT &mdash; Velvet snooker-club logic puzzler (Steam, Steam Deck, GOG DRM-free + playable eyes-closed in Soundest mode). 208 handcrafted tables, Level Editor, &euro;9.77 all-in, zero nonsense. Play the free demo &#128071;</code> &rarr; <code>hotbottledog.com/ballout/</code></p>
+        </div>
+      </section>
+
+      <section id="sm-pillars" class="card">
+        <h2>3. BallouT's 5 Against-the-Grain Content Pillars</h2>
+
+        <div class="pillar">
+          <h3>Pillar 1: Anti-Slop / Anti-F2P Monetization <span class="tag">High-Share Rage-Relief</span></h3>
+          <p>You killed your mobile F2P plan because modern puzzle monetization is soul-crushing &mdash; and packed <strong>208 handcrafted tables + a Level Editor</strong> into a <strong>&euro;9.77</strong> Steam + GOG DRM-free game.</p>
+          <div class="hook-quote">"I scrapped my mobile F2P version because I refused to charge people &euro;2.99 for 5 more lives. Here's 208 handcrafted tables for under a tenner instead."</div>
+          <div class="hook-quote">"Games bragging about '10,000 procedurally generated puzzles!' just mean nobody cared enough to design 50 good ones. I'm hand-building 208 and losing my mind."</div>
+          <div class="hook-quote">"Shipping on GOG DRM-free alongside Steam &mdash; wild concept, if you buy a game you should actually own the files."</div>
+        </div>
+
+        <div class="pillar">
+          <h3>Pillar 2: Roasting "Sad Beige / Clinical Spreadsheet" Thinky Games <span class="tag">Brand Identity</span></h3>
+          <p>Most indie logic puzzlers look like an accountant's desktop or an austere monochrome art film. BallouT has mahogany, brass, velvet baize, and snooker balls with visible anxiety (<em>Ace&ndash;Octo</em>).</p>
+          <div class="hook-quote">"Every indie logic puzzle looks like a clean Scandinavian tax form. I made mine look like a smoky 1984 snooker hall where the 3-ball is having a panic attack."</div>
+          <div class="hook-quote">"Minimalist puzzle devs will hate this: I added a brass cannon, a swimming pool, and 4 snooker-club themes because logic games are allowed to have personality."</div>
+        </div>
+
+        <div class="pillar">
+          <h3>Pillar 3: Accessibility as an Engineering Flex, Not Charity Porn <span class="tag tag-purple">BallouT: Soundest</span></h3>
+          <p>Flip the stiff, self-congratulatory accessibility script: make it a badass engineering flex that lightly roasts massive studios while treating blind players as co-conspirators and sharp critics &mdash; never props.</p>
+          <div class="hook-quote">"AAA studio with 400 devs: 'accessibility is complicated.' Me, one guy in Ireland in Godot: 'turn your monitor off and beat Level 12.'"</div>
+          <div class="hook-quote">"Unplugging my monitor to playtest my own puzzle game &mdash; if I lose to my own level, I'm deleting it."</div>
+        </div>
+
+        <div class="pillar">
+          <h3>Pillar 4: Controlled Comment-Section Bait <span class="tag">Puzzle Nerd Psychology</span></h3>
+          <p>Nothing fuels TikTok/Shorts/X algorithms faster than a puzzle player believing they are smarter than the person on screen.</p>
+          <ul>
+            <li><strong>The "Sub-Optimal" Trap:</strong> Solve a tight board in 5 moves and casually caption it <em>"Pretty sure this is impossible in under 5."</em> Watch 200 puzzle nerds pause, dissect the board, and rage-comment the 4-move Royal Purple line.</li>
+            <li><strong>Royal Purple Elitism:</strong> <em>"Clearing a table gets you a polite clap. Clearing it in reverse order (<code>3&rarr;2&rarr;1</code>) under par gets you into the Royal Purple Club. Most of you won't make it past Level 7."</em></li>
+            <li><strong>The 4-Second Pause-To-Solve:</strong> Hold a devious 3-move board for 4 seconds with crisp ASMR sound effects, then show the clean solve.</li>
+          </ul>
+        </div>
+
+        <div class="pillar">
+          <h3>Pillar 5: Adversarial Dev vs. Community ("Break Me") <span class="tag">Infinite UGC Flywheel</span></h3>
+          <p>Turn the built-in Level Editor and Discord <code>#custom-levels</code> into an ongoing rivalry.</p>
+          <div class="hook-quote">"I put my own Level Editor in the main menu and immediately regretted it. A Discord user built 'Cannon Nightmare' to humiliate me &mdash; watch me spend 4 minutes getting cooked."</div>
+          <div class="hook-quote">"If you build a valid level in the free demo that takes me more than 10 minutes to beat on camera, I'll name an official Workshop / Club Challenge after you."</div>
+        </div>
+      </section>
+
+      <section id="sm-jam" class="card">
+        <h2>4. Integrating Games for Blind Gamers 6 (Feb 5 &ndash; Mar 8, 2027)</h2>
+        <div class="callout callout-warn">
+          <strong>Critical Rule Check:</strong> Games for Blind Gamers 6 Rule #2 states: <em>"Do not work on the actual game code/assets before the jam starts"</em> (research beforehand is encouraged).
+        </div>
+        <ol>
+          <li><strong>Before Feb 5 (Dec&ndash;Jan):</strong> Confirm with the jam hosts (<em>Ericbomb, Patricia, shiftBacktick</em>) whether a fresh accessibility build of an existing game is permitted or if it must be clean-slate. Join the jam Discord, <strong>AudioGames.net</strong>, and <strong>r/Blind</strong> to listen first (coordinate callouts, radar pings, stereo panning, undo confirmation, TTS speed).</li>
+          <li><strong>During Feb 5 &ndash; Mar 8 (The Jam):</strong> If clean-slate is required, build a tight standalone audio-first micro-spinoff from scratch in Godot (<strong>"BallouT: Lights Out"</strong>) and document blind-testing breakthroughs weekly on Bluesky (<code>#GamesForBlindGamers</code>, <code>#a11y</code>), TikTok, and itch.io. Play and leave thoughtful feedback on <strong>15&ndash;20 other jam entries</strong>.</li>
+          <li><strong>Right After Mar 8 (March 15 Steam Demo Launch):</strong> Fold every blind-tester insight directly into <strong>BallouT's public Steam Demo</strong>: <em>"Everything blind testers taught us during Games for Blind Gamers 6 is now live in the free BallouT Steam Demo &mdash; playable with your monitor on or off."</em></li>
+        </ol>
+      </section>
+
+      <section id="sm-cadence" class="card">
+        <h2>5. Sustainable Weekly Cadence (~4 Hours / Week)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Task (Time)</th>
+                <th>Platforms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sunday (60 min)</strong></td>
+                <td><strong>Batch Record:</strong> Capture 3 raw clips (1 trick-shot / sub-optimal bait, 1 Soundest / dev-rant / Community Level roast, 1 polish/theme/Steam Deck clip) + cut 9:16 verticals.</td>
+                <td>Local archive</td>
+              </tr>
+              <tr>
+                <td><strong>Monday (30 min)</strong></td>
+                <td><strong>Post #1 (Trick-Shot / Comment-Bait Puzzle)</strong> + banter in comments during the first hour.</td>
+                <td>TikTok, YT Shorts, IG Reels, Bluesky, X</td>
+              </tr>
+              <tr>
+                <td><strong>Wednesday (45 min)</strong></td>
+                <td><strong>Post #2 (Anti-Grain Take OR Soundest / Community Level)</strong> + 1 blunt, non-salesy post to a rotating subreddit (<code>r/puzzlevideogames</code>, <code>r/SteamDeck</code>, <code>r/godot</code>, <code>r/gog</code>, <code>r/IndieGaming</code>).</td>
+                <td>TikTok, Shorts, Reels, Bluesky, X, 1 Subreddit</td>
+              </tr>
+              <tr>
+                <td><strong>Friday (45 min)</strong></td>
+                <td><strong>Clubhouse Challenge + Post #3:</strong> Drop a "Beat the Dev" Daily Triple or <code>#custom-levels</code> dare in Discord; share a deadpan progress clip on Bluesky + bi-weekly itch.io devlog.</td>
+                <td>Discord, Bluesky, itch.io</td>
+              </tr>
+              <tr>
+                <td><strong>Daily (10 min)</strong></td>
+                <td><strong>Real Human Banter:</strong> Reply genuinely (real personality, never unprompted links) to 5 posts across indie devs, <em>Thinky Games</em>, and <code>#BlindGaming</code>.</td>
+                <td>Bluesky, X, Discord, Reddit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sm-posts" class="card">
+        <h2>6. First 10 Ready-to-Film Posts (Dec 2026 &ndash; Jan 2027)</h2>
+        <p class="checklist-hint">Check posts off as you film &amp; publish them (saved locally in your browser).</p>
+        <ul id="social-posts-checklist" class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-1" />
+              <span><strong>1. Anti-F2P Demo Drop (This Week):</strong> <em>"I scrapped my mobile F2P plan because charging &euro;2.99 for 5 more lives rots your soul. Instead I'm building 208 handcrafted snooker-club puzzles for under a tenner &mdash; free demo just dropped on itch.io."</em> (12s cannon + curve + water-skim montage.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-2" />
+              <span><strong>2. The 8-Second Rule + Snobbery:</strong> <em>"One rule: once a ball rolls, it doesn't stop until it hits something. Clearing it is fine; clearing it backwards (<code>3&rarr;2&rarr;1</code>) under par gets you into the Royal Purple Club."</em> (Crisp Level 4 solve + Royal Purple star slap.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-3" />
+              <span><strong>3. Sad-Beige Thinky Roast:</strong> <em>"Most indie logic puzzles look like a clean Scandinavian tax form. Mine looks like a smoky 1984 snooker hall where the 3-ball is having a panic attack."</em> (Zoom on Ace/Duo/Trip reacting to water + loud cannon shot.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-4" />
+              <span><strong>4. Level Editor Dare:</strong> <em>"I put the exact Level Editor I used to build my game straight in the main menu. Build something evil in the free demo, drop the JSON in Discord, and watch me suffer on video."</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-5" />
+              <span><strong>5. The "Sub-Optimal" Comment Trap:</strong> <em>"Pretty sure nobody can clear this table in under 5 moves."</em> (Deliberately clean 5-move solve on a table with a sneaky 4-move Royal Purple line.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-6" />
+              <span><strong>6. ASMR Baize &amp; Brass Flex:</strong> <em>"Turning sterile puzzle clicks into an actual velvet snooker hall."</em> (Before/after muted vs. full brass/baize/cannon audio clacks.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-7" />
+              <span><strong>7. 4 Themes Tribal War:</strong> <em>"Pick your table and let people judge you in the comments: Classic Club, Midnight Baize, Ivory &amp; Brass, or 16-Bit SNES Pool."</em> (Beat-synced swipe across all 4 themes.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-8" />
+              <span><strong>8. Soundest Engineering Flex (Pre-Jam, Jan):</strong> <em>"AAA studios with 400 devs: 'accessibility is hard.' Me, one guy in Ireland in Godot: 'unplug your monitor and beat Level 12.'"</em> (Black screen + spatial audio waveform &amp; subtitles &rarr; sudden reveal as ball drops.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-9" />
+              <span><strong>9. Steam "Coming Soon" + DRM-Free Reveal (Jan 15):</strong> <em>"After a year of solo dev in Ireland, BallouT's Steam page is LIVE &mdash; 208 handcrafted tables, Steam Workshop, under &euro;10, and coming DRM-free to GOG &amp; itch.io too."</em> (35s Reveal Trailer + Capsule Art.)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sm-post-10" />
+              <span><strong>10. Handheld Steam Deck Reality Check:</strong> <em>"Built BallouT specifically for 5-minute Daily Triple sessions on Steam Deck without needing a magnifying glass."</em> (Real hands on Steam Deck / 1280&times;800 controller UI.)</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section id="sm-guardrails" class="card">
+        <h2>7. Funnel &amp; Reputation Guardrails (Turning Irreverence Into Sales)</h2>
+        <ul>
+          <li><strong>Never hide the game behind the joke:</strong> Even on your spiciest hot take, attach a <strong>6&ndash;12s looping clip of a juicy chain reaction</strong> or real Steam Deck footage. Text sparks the argument; gameplay converts lurkers.</li>
+          <li><strong>Pin the dry CTA in the first reply, not the main post:</strong> Keep top-level posts on X, Bluesky, TikTok, and Shorts pure entertainment/opinion, then drop the link in the first reply/pinned comment (<em>"Anyway, here's the unhinged &euro;9.77 snooker club if you think you're smarter than me: [Steam link]"</em>). Algorithms suppress external links in main posts anyway.</li>
+          <li><strong>Don't split pre-launch wishlists:</strong> Until July 2027 launch, point <strong>95% of CTAs to Steam Wishlists</strong> (or the free itch.io demo &rarr; Steam Wishlist) so you hit <em>Popular Upcoming</em> / <em>New &amp; Trending</em>. Mention GOG &amp; DRM-free proudly as a trust/credibility hook, then flip GOG, itch.io paid, and Humble Widget live at launch.</li>
+          <li><strong>Frame 1 = Motion + Sound + Subtitles:</strong> No logos, no title screens, no <em>"Hey guys..."</em>. Start mid-shot with burned-in captions on every vertical video (helps muted scrollers and deaf/hard-of-hearing viewers alike).</li>
+          <li><strong>Reddit 90/10 Rule:</strong> Be a blunt, helpful human in <code>r/puzzlevideogames</code>, <code>r/SteamDeck</code>, <code>r/godot</code>, and <code>r/gog</code> first. Lead with a playable thing, real numbers, or a design take &mdash; never naked <em>"Wishlist my game!"</em> spam.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      Hot Bottle Dog &middot; BallouT 2027 Playbooks &middot; <a href="../">Back to BallouT</a>
+    </footer>
+  </main>
 
   <script>
     (function () {
-      const SALT = "hbd-ballout-2027-v1";
-      const MAGIC = "BALLOUT_STRATEGY_OK::";
-      const PAYLOAD = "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";
-      const STORAGE_PW_KEY = 'ballout_strategy_pw_v1';
       const STORAGE_TASKS_KEY = 'ballout_strategy_tasks_v1';
 
-      function xorStream(bytes, keyStr) {
-        const key = new TextEncoder().encode(keyStr);
-        const S = new Uint8Array(256);
-        for (let i = 0; i < 256; i++) S[i] = i;
-        let j = 0;
-        for (let i = 0; i < 256; i++) {
-          j = (j + S[i] + key[i % key.length]) & 255;
-          const t = S[i]; S[i] = S[j]; S[j] = t;
+      const tabs = {
+        business: {
+          btn: document.getElementById('btn-tab-business'),
+          panel: document.getElementById('tab-business'),
+          nav: document.getElementById('nav-business')
+        },
+        social: {
+          btn: document.getElementById('btn-tab-social'),
+          panel: document.getElementById('tab-social'),
+          nav: document.getElementById('nav-social')
         }
-        let i = 0;
-        j = 0;
-        for (let k = 0; k < 2048; k++) {
-          i = (i + 1) & 255;
-          j = (j + S[i]) & 255;
-          const t = S[i]; S[i] = S[j]; S[j] = t;
-        }
-        const out = new Uint8Array(bytes.length);
-        for (let k = 0; k < bytes.length; k++) {
-          i = (i + 1) & 255;
-          j = (j + S[i]) & 255;
-          const t = S[i]; S[i] = S[j]; S[j] = t;
-          out[k] = bytes[k] ^ S[(S[i] + S[j]) & 255];
-        }
-        return out;
-      }
+      };
 
-      function b64ToBytes(b64) {
-        const bin = atob(b64);
-        const out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-      }
-
-      function tryDecrypt(pw) {
-        try {
-          const bytes = b64ToBytes(PAYLOAD);
-          const dec = new TextDecoder('utf-8', { fatal: false }).decode(xorStream(bytes, SALT + ':' + pw));
-          if (dec.startsWith(MAGIC)) {
-            return dec.slice(MAGIC.length);
+      function selectTab(name, updateHash) {
+        const active = name === 'social' ? 'social' : 'business';
+        Object.keys(tabs).forEach(function (key) {
+          const isSelected = key === active;
+          tabs[key].btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tabs[key].panel.classList.toggle('hidden', !isSelected);
+          tabs[key].nav.classList.toggle('hidden', !isSelected);
+        });
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', '#' + active);
+          } catch (_) {
+            location.hash = active;
           }
-        } catch (_) {}
-        return null;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
+
+      tabs.business.btn.addEventListener('click', function () { selectTab('business', true); });
+      tabs.social.btn.addEventListener('click', function () { selectTab('social', true); });
+
+      function syncFromHash() {
+        const h = (location.hash || '').replace('#', '');
+        if (h === 'social' || h.startsWith('sm-')) {
+          selectTab('social', false);
+        } else if (h === 'business' || h.startsWith('biz-')) {
+          selectTab('business', false);
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
 
       function initCountdowns() {
         const strip = document.getElementById('countdown-strip');
@@ -596,7 +1204,7 @@
           { label: 'Steam Coming Soon', date: '2027-01-15' },
           { label: 'Public Steam Demo', date: '2027-03-15' },
           { label: 'Steam Next Fest', date: '2027-06-14' },
-          { label: 'Steam 1.0 Launch', date: '2027-07-15' }
+          { label: 'PC 1.0 Launch', date: '2027-07-15' }
         ];
         strip.innerHTML = milestones.map(function (m) {
           const parts = m.date.split('-').map(Number);
@@ -607,12 +1215,12 @@
         }).join('');
       }
 
-      function initChecklist() {
+      function initChecklists() {
         let saved = {};
         try {
           saved = JSON.parse(localStorage.getItem(STORAGE_TASKS_KEY) || '{}');
         } catch (_) {}
-        document.querySelectorAll('#sprint-checklist input[type="checkbox"]').forEach(function (box) {
+        document.querySelectorAll('.checklist input[type="checkbox"]').forEach(function (box) {
           const id = box.getAttribute('data-task');
           if (id in saved) box.checked = !!saved[id];
           box.addEventListener('change', function () {
@@ -622,65 +1230,8 @@
         });
       }
 
-      const gate = document.getElementById('gate');
-      const content = document.getElementById('content');
-      const form = document.getElementById('gate-form');
-      const pwInput = document.getElementById('pw-input');
-      const rememberBox = document.getElementById('remember-box');
-      const errEl = document.getElementById('gate-error');
-
-      function unlockWith(html) {
-        content.innerHTML = html;
-        gate.classList.add('hidden');
-        content.classList.remove('hidden');
-        initCountdowns();
-        initChecklist();
-        const lockBtn = document.getElementById('lock-btn');
-        if (lockBtn) {
-          lockBtn.addEventListener('click', function () {
-            try { localStorage.removeItem(STORAGE_PW_KEY); } catch (_) {}
-            try { sessionStorage.removeItem(STORAGE_PW_KEY); } catch (_) {}
-            content.innerHTML = '';
-            content.classList.add('hidden');
-            gate.classList.remove('hidden');
-            pwInput.value = '';
-            errEl.textContent = '';
-            pwInput.focus();
-          });
-        }
-      }
-
-      // Check remembered password
-      let cachedPw = null;
-      try { cachedPw = sessionStorage.getItem(STORAGE_PW_KEY) || localStorage.getItem(STORAGE_PW_KEY); } catch (_) {}
-      if (cachedPw) {
-        const html = tryDecrypt(cachedPw);
-        if (html) {
-          unlockWith(html);
-        } else {
-          try { localStorage.removeItem(STORAGE_PW_KEY); sessionStorage.removeItem(STORAGE_PW_KEY); } catch (_) {}
-        }
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const pw = pwInput.value.trim();
-        const html = tryDecrypt(pw);
-        if (!html) {
-          errEl.textContent = 'Wrong password — try again.';
-          pwInput.select();
-          return;
-        }
-        errEl.textContent = '';
-        try {
-          if (rememberBox.checked) {
-            localStorage.setItem(STORAGE_PW_KEY, pw);
-          } else {
-            sessionStorage.setItem(STORAGE_PW_KEY, pw);
-          }
-        } catch (_) {}
-        unlockWith(html);
-      });
+      initCountdowns();
+      initChecklists();
     })();
   </script>
 </body>
