@@ -504,6 +504,7 @@
         <a href="#biz-hooks">4. 5 Hooks</a>
         <a href="#biz-stores">5. GOG &amp; Multi-Store</a>
         <a href="#biz-sprint">6. 14-Day Sprint</a>
+        <a href="#biz-security">7. Anti-Clone &amp; Security</a>
       </div>
 
       <div id="nav-social" class="quick-nav hidden">
@@ -903,6 +904,43 @@
         <div class="callout callout-purple">
           <strong>Games for Blind Gamers 6 Compliance Note (Feb 5 &ndash; Mar 8, 2027):</strong> Jam Rule #2 states <em>"Do not work on the actual game code/assets before the jam starts"</em> (research beforehand is encouraged). Before submitting BallouT directly, either confirm with the jam hosts whether an accessibility edition is permitted, <strong>or</strong> build a fresh standalone audio-only micro-spinoff (<em>BallouT: Lights Out</em>) from scratch during the jam and fold every blind-tester insight directly into BallouT's March 15 Steam Demo.
         </div>
+      </section>
+
+      <section id="biz-security" class="card">
+        <h2>7. Anti-Clone &amp; Demo Security Checklist</h2>
+        <p class="checklist-hint">High-ROI defenses against automated <code>.pck</code> &rarr; LLM ripping and black-box demo cloning (without heavy DRM).</p>
+        <ul id="security-checklist" class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-task="sec-1" />
+              <span><strong>Verify private Git repo:</strong> Keep the <code>ballout</code> repository private so bots/LLMs never scrape campaign JSONs or scripts directly.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sec-2" />
+              <span><strong>Always export demos from the stripped stage:</strong> Run <code>python tools/build_demo_stage.py</code> before every itch.io or Steam Demo build so unreleased levels, docs, and dev tools physically do not exist in the demo <code>.pck</code>.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sec-3" />
+              <span><strong>Seal private cryptographic watermark &amp; level manifest:</strong> Run the studio watermark tool with an offline passphrase before shipping public builds, and refresh the signed level topology manifest whenever new packs finish.</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sec-4" />
+              <span><strong>Enable AES-256 <code>.pck</code> encryption + binary script tokens:</strong> Build custom Godot 4.7 export templates with an encryption key for Steam/itch.io demo exports (blocks casual <code>gdsdecomp</code> &rarr; LLM scraping).</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-task="sec-5" />
+              <span><strong>Close the Steam Vacuum:</strong> Get the Steam Coming Soon page live (Jan 15) right after the itch.io demo, and keep the Next Fest (Jun 14&ndash;21) &rarr; PC 1.0 launch (Jul 20) gap tight (~4 weeks) at &euro;9.77 SRP so clones can't undercut or beat you to market.</span>
+            </label>
+          </li>
+        </ul>
       </section>
     </div>
 
