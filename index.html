@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Hot Bottle Dog is coming soon." />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#09090b" />
     <title>Hot Bottle Dog</title>
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
@@ -18,8 +18,8 @@
       html,
       body {
         margin: 0;
-        background: #fff;
-        color: #000;
+        background: #09090b;
+        color: #faf7f0;
       }
 
       body {
@@ -37,13 +37,11 @@
         text-align: center;
       }
 
-      .dog {
+      .logo {
         display: block;
-        width: min(100%, 304px);
+        width: min(100%, 340px);
         height: auto;
         margin: 0 auto 1.75rem;
-        image-rendering: pixelated;
-        image-rendering: crisp-edges;
       }
 
       p {
@@ -51,6 +49,7 @@
         font-size: clamp(1.05rem, 2.6vw, 1.35rem);
         line-height: 1.5;
         overflow-wrap: anywhere;
+        color: #e6e2d8;
       }
 
       p + p {
@@ -58,18 +57,21 @@
       }
 
       a {
-        color: inherit;
+        color: #faf7f0;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: #f0d77b;
       }
     </style>
   </head>
   <body>
     <main>
       <img
-        class="dog"
-        src="dog.png"
-        width="38"
-        height="33"
-        alt="A pixelated dog"
+        class="logo"
+        src="hbd_logo_negative_transparent.png"
+        alt="Hot Bottle Dog"
       />
       <p>
         Check out <a href="ballout/">BallouT</a> (free demo &amp; Discord), or visit
