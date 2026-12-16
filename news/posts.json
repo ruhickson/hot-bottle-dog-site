@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "new-hot-bottle-dog-website-and-logo",
+    "date": "2026-12-16",
+    "category": "Studio News",
+    "title": "New Hot Bottle Dog Website, Studio Logo & News Feed",
+    "summary": "hotbottledog.com is now live!",
+    "body": [
+      "After having nothing but a static, pixelated Westie dog for months, hotbottledog.com has evolved to a half-Dachsund, half-Phoenix! Have a nosy around and share your thoughts.",
+      "Logo designed by Stephen Flanagan."
+    ],
+    "cta": {
+      "label": "Explore the BallouT Hub",
+      "url": "../ballout/"
+    }
+  },
+  {
+    "slug": "ballout-playtest-now-open",
+    "date": "2026-12-16",
+    "category": "BallouT",
+    "title": "BallouT Playtest Now Open — Sighted or Eyes-Closed",
+    "summary": "Sign up to test BallouT on PC & Steam Deck, featuring both standard play and BallouT: Soundest spatial-audio mode inside one unified build.",
+    "body": [
+      "Our closed playtest for BallouT is officially open via itch.io. Built in Godot 4.7, BallouT is a snooker-club logic puzzle game heading toward 208 handcrafted puzzles, a built-in Level Editor, and Daily Triple runs.",
+      "One unified build ships both standard play and BallouT: Soundest — our audio-first mode designed so sighted, low-vision, and blind players can solve the exact same tables together.",
+      "Sign up through our short Tally form to grab your playtest access and jump into the Discord clubhouse to share feedback or try to break our puzzles."
+    ],
+    "cta": {
+      "label": "Sign Up for the Playtest",
+      "url": "https://tally.so/r/gbAb5J"
+    }
+  },
+  {
+    "slug": "ardan-incubator-2026-wraps",
+    "date": "2026-12-09",
+    "category": "Announcement",
+    "title": "Ardán Irish Games Talent Incubator 2026 Wraps",
+    "summary": "After 8 intense weeks of bonding, building, collaborating, and learning, the Ardán Irish Games Talent Incubator 2026 wraps!",
+    "body": [
+      "Between September 16th and November 16th 2026, Ardán, the Irish platform for creative talent in Film, TV, Games and Animation, ran its second national Games Talent Incubator.",
+      "20 of Ireland's most exciting talents participated in the programme, including Hot Bottle Dog, where BallouT was given a first run out on mobile.",
+      "As a direct follow-on to the program, Hot Bottle Dog will be attending the upcoming Imirt AGM, the FÍS Games Summit, and Pocket Gamer Connects in London.",
+      "For more details on the incubator and its particpants, click below."
+    ],
+    "cta": {
+      "label": "Digital Games Portfolio 2026: Irish Games Talent Incubator Roundup",
+      "url": "https://ardan.ie/digital-games-portfolio-2/digital-games-portfolio-2026-irish-games-talent-incubator-roundup/"
+    }
+  }
+]
