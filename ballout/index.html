@@ -5,32 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="BallouT — A Thinky Snooker-themed Puzzle Game. Roll numbered balls across increasingly complex and less-likely-to-be-competition-grade tables to become the ultimate BallouTer."
+      content="BallouT by Hot Bottle Dog — A handcrafted, tactile snooker-puzzle game playable sighted or eyes-closed with BallouT: Soundest. Join the playtest, download the press kit, or view our partner deck."
     />
-    <meta name="theme-color" content="#0d2b1d" />
-    <title>BallouT — Hot Bottle Dog</title>
+    <meta name="theme-color" content="#07160f" />
+    <meta property="og:title" content="BallouT — Playtest, Press Kit &amp; Partner Hub | Hot Bottle Dog" />
+    <meta
+      property="og:description"
+      content="104 handcrafted snooker-puzzle levels playable sighted or eyes-closed with spatial audio. Coming to Steam &amp; Steam Deck March 29, 2027."
+    />
+    <meta property="og:image" content="press/capsules/steam_main_capsule_1232x706.png" />
+    <title>BallouT — Playtest, Press Kit &amp; Partner Hub | Hot Bottle Dog</title>
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
     <style>
-      @font-face {
-        font-family: "PostModernCaveman";
-        src: url("PostModernCaveman.ttf") format("truetype");
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-      }
-
       :root {
-        --bg-deep: #091d14;
-        --baize: #123b28;
-        --baize-light: #195238;
-        --mahogany: #2c1710;
-        --brass: #d4af37;
-        --brass-soft: #f0d77b;
-        --cream: #f7f2e4;
-        --muted: #c2d4c8;
-        --purple: #9b5de5;
-        --border: rgba(212, 175, 55, 0.35);
+        --bg-deep: #07160f;
+        --baize: #0f3322;
+        --baize-card: #123b28;
+        --mahogany: #2a140a;
+        --mahogany-border: #6f3b1e;
+        --brass: #e0b84c;
+        --brass-bright: #f5da82;
+        --cream: #faf6eb;
+        --muted: #cde0d3;
+        --border: rgba(224, 184, 76, 0.34);
+        --discord: #5865f2;
+        --radius: 14px;
       }
 
       *,
@@ -41,27 +41,29 @@
 
       html {
         color-scheme: dark;
+        scroll-behavior: smooth;
       }
 
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(circle at top, var(--baize-light) 0%, var(--bg-deep) 68%);
+        background: radial-gradient(circle at top center, #14462e 0%, var(--bg-deep) 60%);
         color: var(--cream);
-        font-family: "PostModernCaveman", "Segoe UI", system-ui, -apple-system, sans-serif;
-        line-height: 1.6;
-        padding: 2rem 1.25rem 3.5rem;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        padding: 1.25rem 1.25rem 4rem;
       }
 
       .skip-link {
         position: absolute;
         left: -9999px;
         top: 0.75rem;
-        background: var(--brass);
-        color: #111;
-        padding: 0.5rem 0.9rem;
-        border-radius: 6px;
-        font-weight: normal;
+        background: var(--brass-bright);
+        color: #120b05;
+        padding: 0.65rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
         text-decoration: none;
       }
 
@@ -70,33 +72,155 @@
         z-index: 100;
       }
 
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--brass-bright);
+        outline-offset: 3px;
+      }
+
       .wrap {
-        max-width: 52rem;
+        max-width: 64rem;
         margin: 0 auto;
       }
 
-      header {
-        text-align: center;
-        padding: 2rem 1.25rem 2.25rem;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        background: linear-gradient(180deg, rgba(18, 59, 40, 0.92), rgba(9, 29, 20, 0.95));
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      /* Top Navigation */
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+        padding: 0.75rem 0 1.25rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.75rem;
       }
 
-      h1 {
-        margin: 0;
-        font-size: clamp(2.6rem, 6.5vw, 4rem);
-        font-weight: normal;
-        letter-spacing: 0.04em;
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--cream);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-link:hover {
+        color: var(--brass-bright);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.15rem;
+        font-size: 0.96rem;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        color: var(--brass-bright);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Sections & Cards */
+      .card {
+        background: linear-gradient(180deg, rgba(18, 59, 40, 0.94), rgba(9, 29, 20, 0.96));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: clamp(1.4rem, 3vw, 2.25rem);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      }
+
+      .card + .card,
+      section {
+        margin-top: 1.75rem;
+      }
+
+      .card-mahogany {
+        background: linear-gradient(180deg, rgba(48, 22, 11, 0.96), rgba(26, 12, 6, 0.98));
+        border: 1.5px solid var(--brass);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brass-bright);
+        margin-bottom: 0.5rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 0.75rem;
+        line-height: 1.2;
         color: var(--cream);
       }
 
-      .tagline {
-        max-width: 36rem;
-        margin: 0.85rem auto 1.5rem;
-        font-size: 1.15rem;
+      h2 {
+        font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        color: var(--brass-bright);
+      }
+
+      p {
+        margin: 0 0 1rem;
         color: var(--muted);
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+      }
+
+      .hero-logo {
+        display: block;
+        width: min(100%, 420px);
+        height: auto;
+        margin: 0.25rem auto 1rem;
+      }
+
+      .hero-sub {
+        max-width: 44rem;
+        margin: 0 auto 1.25rem;
+        font-size: clamp(1.1rem, 2.3vw, 1.32rem);
+        color: var(--cream);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
+        margin: 0 0 1.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pill {
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(7, 22, 15, 0.75);
+        border: 1px solid var(--border);
+        color: var(--brass-bright);
+        font-size: 0.88rem;
+        font-weight: 700;
       }
 
       .cta-row {
@@ -111,73 +235,259 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.85rem 1.45rem;
+        gap: 0.5rem;
+        padding: 0.9rem 1.45rem;
         border-radius: 10px;
-        font-weight: normal;
-        font-size: 1.05rem;
-        letter-spacing: 0.02em;
+        font-weight: 800;
+        font-size: 1.02rem;
         text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
         transition: transform 0.14s ease, filter 0.14s ease;
       }
 
-      .btn:hover,
-      .btn:focus-visible {
+      .btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.08);
-      }
-
-      .btn:focus-visible {
-        outline: 3px solid var(--brass-soft);
-        outline-offset: 2px;
+        filter: brightness(1.07);
       }
 
       .btn-primary {
-        background: linear-gradient(180deg, var(--brass-soft), var(--brass));
-        color: #161108;
+        background: linear-gradient(180deg, var(--brass-bright), var(--brass));
+        color: #161006;
+      }
+
+      .btn-secondary {
+        background: var(--mahogany);
+        border-color: var(--brass);
+        color: var(--cream);
       }
 
       .btn-discord {
-        background: #5865f2;
+        background: var(--discord);
         color: #ffffff;
       }
 
       .btn-ghost {
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--border);
         color: var(--cream);
       }
 
-      .demo-stage {
+      .hero-media {
         margin: 1.75rem auto 0;
-        max-width: 34rem;
+        max-width: 50rem;
         border-radius: 12px;
         overflow: hidden;
         border: 2px solid var(--border);
         background: #000;
       }
 
-      .demo-stage img {
+      .hero-media img {
         display: block;
         width: 100%;
         height: auto;
       }
 
+      .hero-note {
+        margin-top: 0.9rem;
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+
+      /* Grids */
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .shot {
+        margin: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #06120c;
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot figcaption {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      /* Buttondown Email Form */
+      .bd-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        align-items: stretch;
+      }
+
+      .bd-form input[type="email"] {
+        flex: 1 1 240px;
+        min-height: 48px;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        border: 1.5px solid var(--brass);
+        background: #07160f;
+        color: var(--cream);
+        font-size: 1rem;
+      }
+
+      .bd-form input[type="email"]::placeholder {
+        color: #93b09d;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Lists & Fact Sheet */
+      .clean-list {
+        margin: 0.75rem 0 0;
+        padding-left: 1.25rem;
+        color: var(--muted);
+      }
+
+      .clean-list li + li {
+        margin-top: 0.5rem;
+      }
+
+      .clean-list strong {
+        color: var(--cream);
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.85rem 1.25rem;
+        margin: 1rem 0 0;
+      }
+
+      .fact-item {
+        padding: 0.8rem 0.95rem;
+        border-radius: 10px;
+        background: rgba(7, 22, 15, 0.72);
+        border: 1px solid var(--border);
+      }
+
+      .fact-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--brass-bright);
+        margin-bottom: 0.2rem;
+      }
+
+      .fact-val {
+        color: var(--cream);
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+
+      .download-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.85rem;
+        margin-top: 1.15rem;
+      }
+
+      .dl-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding: 1rem;
+        border-radius: 10px;
+        background: rgba(7, 22, 15, 0.78);
+        border: 1px solid var(--border);
+      }
+
+      .dl-card strong {
+        color: var(--cream);
+        font-size: 1rem;
+      }
+
+      .dl-card span {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .dl-card a {
+        color: var(--brass-bright);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Founder Bio */
+      .founder-box {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 1.25rem;
+        align-items: center;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .founder-box img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid var(--brass);
+      }
+
+      @media (max-width: 560px) {
+        .founder-box {
+          grid-template-columns: 1fr;
+        }
+      }
+
       footer {
         margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
         text-align: center;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         color: var(--muted);
       }
 
       footer a {
-        color: var(--brass-soft);
+        color: var(--brass-bright);
         text-underline-offset: 3px;
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 1.2rem;
+        gap: 1rem 1.4rem;
         justify-content: center;
         margin-bottom: 0.75rem;
       }
@@ -186,54 +496,340 @@
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="wrap">
+      <div class="topbar">
+        <a class="brand-link" href="../">Hot Bottle Dog</a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#playtest">Playtest</a>
+          <a href="#soundest">Soundest</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#charter">Human Craft</a>
+          <a href="#press-kit">Press Kit</a>
+          <a href="#partners">Partners &amp; Deck</a>
+        </nav>
+      </div>
+
       <main id="main">
-        <header>
-          <h1>BallouT</h1>
-          <p class="tagline">
-            A Thinky Snooker-themed Puzzle Game. Roll numbered balls across increasingly complex and
-            less-likely-to-be-competition-grade tables to become the ultimate BallouTer.
+        <!-- 1. HERO -->
+        <header class="card hero" id="playtest">
+          <span class="eyebrow">Hot Bottle Dog Ltd. · Dublin, Ireland</span>
+          <h1 class="sr-only">BallouT — Handcrafted Snooker Puzzle Game</h1>
+          <img
+            class="hero-logo"
+            src="press/capsules/steam_library_logo_1280w.png"
+            alt="BallouT"
+          />
+          <p class="hero-sub">
+            A crisp, tactile snooker-themed logic puzzle game across 104 handcrafted tables — playable
+            sighted or completely eyes-closed with <strong>BallouT: Soundest</strong>.
           </p>
 
+          <ul class="pill-row" aria-label="Key highlights">
+            <li class="pill">104 Handcrafted Levels</li>
+            <li class="pill">PC &amp; Steam Deck</li>
+            <li class="pill">Playable Eyes-Closed (Soundest)</li>
+            <li class="pill">100% Human-Crafted</li>
+            <li class="pill">Steam Launch: Mar 29, 2027</li>
+          </ul>
+
           <div class="cta-row">
-            <!-- TODO: Swap #demo-link to your live itch.io Demo URL today, and add Steam Store link on Jan 15, 2027 -->
             <a
               class="btn btn-primary"
-              href="https://hotbottledog.itch.io/ballout"
+              href="https://tally.so/r/gbAb5J"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Play Free Demo (itch.io)
+              Sign Up for the Playtest
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://hotbottledog.itch.io/ballout-playtest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Playtest Build (itch.io)
             </a>
             <a
               class="btn btn-discord"
-              href="https://discord.gg/nhcf9vz2Gq"
+              href="https://discord.gg/JuJwKJStKJ"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Join the Discord
-            </a>
-            <a class="btn btn-ghost" href="mailto:woof@hotbottledog.com?subject=BallouT%20Press%20%2F%20Inquiry">
-              Press &amp; Creator Contact
+              Join Discord
             </a>
           </div>
 
-          <div class="demo-stage">
+          <p class="hero-note">
+            One unified build includes both Normal mode and <strong>BallouT: Soundest</strong>.
+            Sign up via Tally for your itch.io playtest password (Steam Playtest opens Jan 15, 2027).
+          </p>
+
+          <div class="hero-media">
             <img
-              src="../balloutdemo.gif"
-              alt="Animated gameplay preview of BallouT showing numbered balls rolling across a snooker-club puzzle grid."
+              src="press/capsules/steam_main_capsule_1232x706.png"
+              alt="BallouT key art showing a yellow number-one billiard ball arcing over a water hazard on an emerald snooker table."
             />
           </div>
         </header>
+
+        <!-- 2. BUTTONDOWN EMAIL LIST / CRM -->
+        <section class="card" aria-labelledby="newsletter-heading">
+          <span class="eyebrow">Launch &amp; Playtest Updates</span>
+          <h2 id="newsletter-heading">Get Demo &amp; Steam Launch Alerts</h2>
+          <p>
+            No spam — just a short note when the Steam Coming Soon page (Jan 15), Public Demo (Feb 15),
+            and 1.0 launch (Mar 29, 2027) go live.
+          </p>
+          <!-- TODO: Confirm your Buttondown username if different from "hotbottledog" -->
+          <form
+            action="https://buttondown.com/api/emails/embed-subscribe/hotbottledog"
+            method="post"
+            target="popupwindow"
+            onsubmit="window.open('https://buttondown.com/hotbottledog', 'popupwindow')"
+            class="bd-form"
+          >
+            <label class="sr-only" for="bd-email">Email address</label>
+            <input
+              type="email"
+              name="email"
+              id="bd-email"
+              required
+              autocomplete="email"
+              placeholder="Enter your email address"
+            />
+            <input type="hidden" value="1" name="embed" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </section>
+
+        <!-- 3. BALLOUT: SOUNDEST SPOTLIGHT -->
+        <section class="card" id="soundest" aria-labelledby="soundest-heading">
+          <span class="eyebrow">Accessibility Innovation</span>
+          <h2 id="soundest-heading">BallouT: Soundest — Play It Eyes-Closed</h2>
+          <div class="two-col">
+            <div>
+              <p>
+                Built by a founder with severe low vision, <strong>BallouT: Soundest</strong> is not a
+                bolted-on setting or a separate app — it ships inside the exact same unified build as
+                standard play.
+              </p>
+              <ul class="clean-list">
+                <li>
+                  <strong>Spatial-Audio Navigation:</strong> Stereo audio cues, directional clacks,
+                  and tactile feedback map the board cleanly without requiring sight.
+                </li>
+                <li>
+                  <strong>High-Contrast &amp; Greyscale Modes:</strong> Low-glare club palettes and
+                  clean typography designed for low-vision comfort.
+                </li>
+                <li>
+                  <strong>Standard Experience Throughout:</strong> Sighted, low-vision, and blind
+                  players solve the exact same 104 handcrafted puzzles and share the same Daily Triple runs.
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img
+                src="press/screenshots/04_slide03_accessibility_soundest.png"
+                alt="BallouT accessibility settings screen featuring BallouT: Soundest spatial-audio options and high-contrast visual toggles."
+              />
+              <figcaption>Built-in Soundest &amp; visual accessibility menu inside the main game.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 4. SCREENSHOTS -->
+        <section class="card" id="screenshots" aria-labelledby="shots-heading">
+          <span class="eyebrow">In-Engine Godot Screenshots (1920×1080)</span>
+          <h2 id="shots-heading">Gameplay Gallery</h2>
+          <p>
+            Roll numbered balls in ascending order across increasingly unorthodox tables packed with
+            cannons, water skims, turntables, weak blocks, and one-way flaps.
+          </p>
+          <div class="gallery">
+            <figure class="shot">
+              <img
+                src="press/screenshots/01_slide02_hero_cannons_water.png"
+                alt="BallouT gameplay showing numbered billiard balls, launch cannons, and water tiles on an emerald snooker table."
+              />
+              <figcaption>Cannons, water skims, and multi-ball sequencing.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="press/screenshots/06_slide05_precision_order_gameplay.png"
+                alt="Precision order puzzle layout on a mahogany-framed table with numbered balls and par score meter."
+              />
+              <figcaption>Pure tabletop logic with par-move mastery.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="press/screenshots/03_slide03_cannons_hazards.png"
+                alt="Late-game table combining directional cannons, collapsible bridges, and solid hardwood blocks."
+              />
+              <figcaption>Escalating hazards across 104 handcrafted tables.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="press/screenshots/05_slide03_level_editor_workshop.png"
+                alt="Built-in BallouT level editor interface with tile palette and playtest controls."
+              />
+              <figcaption>Built-in Level Editor ready for Steam Workshop.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="press/screenshots/10_slide11_soundest_greyscale_gameplay.png"
+                alt="BallouT running in high-contrast greyscale theme for low-vision clarity."
+              />
+              <figcaption>High-contrast Greyscale theme for low-glare play.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="../balloutdemo.gif"
+                alt="Animated GIF of numbered balls rolling cleanly across a BallouT puzzle table."
+              />
+              <figcaption>Crisp, snappy movement loop on PC &amp; Steam Deck.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 5. HUMAN CRAFT CHARTER -->
+        <section class="card" id="charter" aria-labelledby="charter-heading">
+          <span class="eyebrow">Public Pledge</span>
+          <h2 id="charter-heading">Hot Bottle Dog Human Craft Charter</h2>
+          <ul class="clean-list">
+            <li>
+              <strong>100% Human-Crafted Commercial Assets:</strong> Every shipped sprite, UI frame,
+              sound effect, music track, and puzzle in <em>BallouT</em> is made by humans — zero
+              generative AI art, audio, or level design.
+            </li>
+            <li>
+              <strong>Respect for Players &amp; Pricing:</strong> Premium €7.77 release with zero ads,
+              zero dark patterns, and zero microtransaction bloat.
+            </li>
+            <li>
+              <strong>Backed by Real Industry Data:</strong> Built by the creator of
+              <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer" style="color: var(--brass-bright);">Game Discovery Tool</a>,
+              whose research on 54.3% Steam Gen-AI disclosures was cited by <em>Eurogamer</em> and
+              <em>Rock Paper Shotgun</em>.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 6. PRESS KIT & FACT SHEET -->
+        <section class="card" id="press-kit" aria-labelledby="press-heading">
+          <span class="eyebrow">Media &amp; Creators</span>
+          <h2 id="press-heading">Fact Sheet &amp; Press Kit</h2>
+
+          <div class="facts">
+            <div class="fact-item">
+              <span class="fact-label">Developer / Publisher</span>
+              <span class="fact-val">Hot Bottle Dog Ltd. (Dublin, Ireland)</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Platforms &amp; Engine</span>
+              <span class="fact-val">PC &amp; Steam Deck (Godot)</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Price &amp; Scope</span>
+              <span class="fact-val">€7.77 · 104 Levels + Editor + Daily Triple</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Key Dates (2027)</span>
+              <span class="fact-val">Steam Page Jan 15 · Demo Feb 15 · 1.0 Mar 29</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Accessibility</span>
+              <span class="fact-val">BallouT: Soundest (Eyes-Closed Spatial Audio)</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Press &amp; Creator Contact</span>
+              <span class="fact-val">
+                <a href="mailto:woof@hotbottledog.com" style="color: var(--brass-bright);">woof@hotbottledog.com</a>
+              </span>
+            </div>
+          </div>
+
+          <div class="download-grid">
+            <div class="dl-card">
+              <div>
+                <strong>Complete Press Kit (.ZIP)</strong>
+                <span>All 7 Steam capsules, transparent logo, 6 hi-res 1920×1080 screenshots, and founder photo.</span>
+              </div>
+              <a href="press/BallouT_Press_Kit_2027.zip" download>Download Press Kit (~11 MB)</a>
+            </div>
+            <div class="dl-card">
+              <div>
+                <strong>Transparent Logo (PNG)</strong>
+                <span>1280px wide transparent BallouT logo for thumbnails and articles.</span>
+              </div>
+              <a href="press/capsules/steam_library_logo_1280w.png" download>Download Logo PNG</a>
+            </div>
+            <div class="dl-card">
+              <div>
+                <strong>Key Art Hero (1232×706)</strong>
+                <span>Main Steam capsule artwork (100% human-crafted).</span>
+              </div>
+              <a href="press/capsules/steam_main_capsule_1232x706.png" download>Download Key Art</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PARTNERS & PUBLISHERS (PGC LONDON 2027) -->
+        <section class="card card-mahogany" id="partners" aria-labelledby="partners-heading">
+          <span class="eyebrow">PGC London 2027 · Publishers &amp; Platform Holders</span>
+          <h2 id="partners-heading">Partner &amp; Publisher Hub</h2>
+          <p>
+            Hot Bottle Dog Ltd. is <strong>self-publishing BallouT 1.0 on Steam (PC &amp; Steam Deck)</strong>
+            and is <strong>not</strong> seeking a PC cash advance. We retain 100% IP ownership and are
+            actively open to partner conversations on:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Console &amp; Mobile Porting:</strong> Nintendo Switch, iOS, and Android publishing partners.</li>
+            <li><strong>CJK &amp; Regional Localization:</strong> High-craft Japanese, Korean, and Chinese publishing/marketing.</li>
+            <li><strong>Platform Holders &amp; Accessibility Showcases:</strong> Nintendo, ID@Xbox Developer Acceleration Program, Google, and accessibility awards.</li>
+          </ul>
+
+          <div class="cta-row" style="justify-content: flex-start; margin-top: 1.35rem;">
+            <a
+              class="btn btn-primary"
+              href="press/BallouT_Pitch_Deck_PGC_London_2027.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Pitch Deck (PDF)
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="mailto:woof@hotbottledog.com?subject=BallouT%20Partner%20%2F%20PGC%20London%20Inquiry"
+            >
+              Book a Meeting — woof@hotbottledog.com
+            </a>
+          </div>
+
+          <div class="founder-box">
+            <img src="press/ru_founder.jpg" alt="Portrait of Ru Hickson, Founder of Hot Bottle Dog Ltd." />
+            <div>
+              <h3>Ru Hickson — Founder, Hot Bottle Dog Ltd.</h3>
+              <p>
+                Dublin-based solo developer, Ardán Irish Games Talent Incubator alumnus, co-founder of
+                CAIRDE (Irish game preservation), and creator of
+                <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer" style="color: var(--brass-bright);">Game Discovery Tool</a>.
+                Next in pipeline: <em>X-Chess</em> and <em>Glenmafeen</em>.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="../">Hot Bottle Dog</a>
-          <a href="https://discord.gg/nhcf9vz2Gq" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer">Playtest Signup</a>
+          <a href="https://hotbottledog.itch.io/ballout-playtest" target="_blank" rel="noopener noreferrer">itch.io Playtest</a>
+          <a href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer">Discord</a>
           <a href="../privacy/">Privacy Policy</a>
           <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
         </nav>
-        <p>&copy; 2026 Hot Bottle Dog. Coming to Steam (PC &amp; Steam Deck) in 2027.</p>
+        <p>&copy; 2026–2027 Hot Bottle Dog Ltd. Dublin, Ireland. 100% Human-Crafted.</p>
       </footer>
     </div>
   </body>
