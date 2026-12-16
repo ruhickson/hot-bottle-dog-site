@@ -188,6 +188,44 @@ function extractModalAnswer(interaction: {
   return "";
 }
 
+const GATE_CLOSED_MESSAGE =
+  "🚪 **The Hot Bottle Dog doors are opening soon!**\n" +
+  "Hang tight right here in `#welcome-and-rules` — as soon as we open, you'll be able to take the Humanity Test and jump into the server.";
+
+async function isGateOpen(botToken: string, channelId: string | undefined): Promise<boolean> {
+  if (getEnvVar("VERIFICATION_OPEN")?.toLowerCase() === "false") {
+    return false;
+  }
+  if (!channelId) return true;
+  try {
+    const res = await fetch(
+      `https://discord.com/api/v10/channels/${channelId}/messages?limit=10`,
+      { headers: { Authorization: `Bot ${botToken}` } }
+    );
+    if (!res.ok) return true;
+    const messages = (await res.json()) as Array<{
+      components?: Array<{
+        components?: Array<{ custom_id?: string; disabled?: boolean }>;
+      }>;
+    }>;
+    for (const msg of messages) {
+      for (const row of msg.components || []) {
+        for (const comp of row.components || []) {
+          if (comp.custom_id === "hbd_verify_start" && !comp.disabled) {
+            return true;
+          }
+          if (comp.custom_id === "hbd_verify_locked") {
+            return false;
+          }
+        }
+      }
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 async function grantPlaytesterRole(botToken: string, guildId: string, userId: string): Promise<void> {
   const url = `https://discord.com/api/v10/guilds/${guildId}/members/${userId}/roles/${PLAYTESTER_ROLE_ID}`;
   const res = await fetch(url, {
@@ -235,6 +273,7 @@ export default async (req: Request): Promise<Response> => {
   let interaction: {
     type?: number;
     guild_id?: string;
+    channel_id?: string;
     member?: { user?: { id?: string }; roles?: string[] };
     user?: { id?: string };
     data?: {
@@ -267,16 +306,25 @@ export default async (req: Request): Promise<Response> => {
   const isOwner = userId === SERVER_OWNER_ID;
   const isAlreadyVerified = isOwner || verifiedRoles.some((r) => memberRoles.has(r));
 
-  // 2. Button click: "Pass Humanity Test"
+  // 2. Button click: "Pass Humanity Test" (or locked button)
   if (
     interaction.type === InteractionType.MESSAGE_COMPONENT &&
-    interaction.data?.custom_id === "hbd_verify_start"
+    (interaction.data?.custom_id === "hbd_verify_start" ||
+      interaction.data?.custom_id === "hbd_verify_locked")
   ) {
     if (isAlreadyVerified) {
       console.log(JSON.stringify({ event: "verify_already_verified", userId }));
       return ephemeralMessage(
         "✅ You're already verified! Jump into `#introductions`, `#lounge`, or `#ballout-chat`."
       );
+    }
+
+    if (
+      interaction.data?.custom_id === "hbd_verify_locked" ||
+      !(await isGateOpen(botToken, interaction.channel_id))
+    ) {
+      console.log(JSON.stringify({ event: "verify_blocked_gate_closed", userId }));
+      return ephemeralMessage(GATE_CLOSED_MESSAGE);
     }
 
     const challenge = pickRandomChallenge();
@@ -321,6 +369,11 @@ export default async (req: Request): Promise<Response> => {
   ) {
     if (isAlreadyVerified) {
       return ephemeralMessage("✅ You're already verified! No need to take the test again.");
+    }
+
+    if (!(await isGateOpen(botToken, interaction.channel_id))) {
+      console.log(JSON.stringify({ event: "verify_submit_blocked_gate_closed", userId }));
+      return ephemeralMessage(GATE_CLOSED_MESSAGE);
     }
 
     const challengeId = interaction.data.custom_id.slice("hbd_verify_modal:".length);
