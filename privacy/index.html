@@ -12,6 +12,14 @@
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
     <style>
+      @font-face {
+        font-family: "HBDLogoFont";
+        src: url("../splash/logo_font.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
       *,
       *::before,
       *::after {
@@ -20,40 +28,55 @@
 
       body {
         margin: 0;
-        background: #0b1c14;
-        color: #f3efe4;
+        background:
+          radial-gradient(ellipse at top center, rgba(139, 21, 40, 0.55) 0%, transparent 55%),
+          linear-gradient(180deg, #3d0812 0%, #14080a 100%);
+        color: #ffffff;
         font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         line-height: 1.65;
         padding: 2.5rem 1.25rem 4rem;
       }
 
       main {
-        max-width: 46rem;
+        max-width: 48rem;
         margin: 0 auto;
-        background: rgba(16, 42, 30, 0.85);
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        border-radius: 14px;
-        padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+        background:
+          radial-gradient(ellipse at top center, rgba(20, 138, 78, 0.3) 0%, transparent 65%),
+          linear-gradient(180deg, #0e6b3c 0%, #073921 100%);
+        background-clip: border-box;
+        border: 24px solid transparent;
+        border-radius: 15px;
+        border-image-source: url("../ballout/frames/frame_classic.png");
+        border-image-slice: 45;
+        border-image-width: 24px;
+        border-image-repeat: stretch;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+        padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem);
       }
 
       h1 {
         margin-top: 0;
-        color: #f0d77b;
+        font-family: "HBDLogoFont", system-ui, sans-serif;
+        font-weight: normal;
+        font-size: 2.3rem;
+        letter-spacing: 0.02em;
+        color: #ffffff;
       }
 
       h2 {
         margin-top: 1.75rem;
         font-size: 1.2rem;
-        color: #f0d77b;
+        color: #ffffff;
       }
 
       p,
       li {
-        color: #d7e2db;
+        color: #e2ede5;
       }
 
       a {
-        color: #f0d77b;
+        color: #ffffff;
+        text-underline-offset: 3px;
       }
 
       .meta {
@@ -72,7 +95,7 @@
     <main>
       <a class="back" href="../ballout/">&larr; Back to BallouT</a>
       <h1>Privacy Policy</h1>
-      <p class="meta"><strong>Effective Date:</strong> December 8, 2026 · <strong>Controller:</strong> Hot Bottle Dog (Ireland)</p>
+      <p class="meta"><strong>Effective Date:</strong> December 8, 2026 | <strong>Controller:</strong> Hot Bottle Dog (Ireland)</p>
 
       <p>
         Hot Bottle Dog respects your privacy. This policy explains what limited data

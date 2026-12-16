@@ -5,32 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="BallouT by Hot Bottle Dog — A handcrafted, tactile snooker-puzzle game playable sighted or eyes-closed with BallouT: Soundest. Join the playtest, download the press kit, or view our partner deck."
+      content="BallouT by Hot Bottle Dog — A handcrafted, tactile snooker-puzzle game across 208 handcrafted puzzles playable sighted or eyes-closed with BallouT: Soundest. Join the playtest, download the press kit, or view our Info Deck."
     />
-    <meta name="theme-color" content="#07160f" />
+    <meta name="theme-color" content="#3d0812" />
     <meta property="og:title" content="BallouT — Playtest, Press Kit &amp; Partner Hub | Hot Bottle Dog" />
     <meta
       property="og:description"
-      content="104 handcrafted snooker-puzzle levels playable sighted or eyes-closed with spatial audio. Coming to Steam &amp; Steam Deck March 29, 2027."
+      content="208 handcrafted snooker puzzles playable sighted or eyes-closed with spatial audio. Coming to Steam &amp; Steam Deck March 29, 2027."
     />
     <meta property="og:image" content="press/capsules/steam_main_capsule_1232x706.png" />
     <title>BallouT — Playtest, Press Kit &amp; Partner Hub | Hot Bottle Dog</title>
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
     <style>
+      @font-face {
+        font-family: "HBDLogoFont";
+        src: url("../splash/logo_font.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "PostModernCaveman";
+        src: url("PostModernCaveman.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
-        --bg-deep: #07160f;
-        --baize: #0f3322;
-        --baize-card: #123b28;
-        --mahogany: #2a140a;
-        --mahogany-border: #6f3b1e;
-        --brass: #e0b84c;
-        --brass-bright: #f5da82;
-        --cream: #faf6eb;
-        --muted: #cde0d3;
-        --border: rgba(224, 184, 76, 0.34);
+        /* Authentic Classic Club palette from BallouT theme_manager.gd & palette.gd */
+        --lounge-deep: #14080a;
+        --lounge-velvet: #3d0812;
+        --lounge-velvet-hi: #6e0f1e;
+        --felt: #0e6b3c;
+        --felt-dark: #0a5230;
+        --felt-deep: #073921;
+        --wood-mid: #8a502c;
+        --wood-dark: #4a2612;
+        --wood-hi: #c68250;
+        --cushion-mid: #14884c;
+        --cushion-dark: #0a5830;
+        --cream: #ffffff;
+        --muted: #e0ece3;
+        --gold-text: #ffffff;
         --discord: #5865f2;
-        --radius: 14px;
       }
 
       *,
@@ -47,23 +67,36 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(circle at top center, #14462e 0%, var(--bg-deep) 60%);
+        /* Authentic BallouT velvet burgundy snooker-club carpet backdrop */
+        background:
+          radial-gradient(ellipse at top center, rgba(139, 21, 40, 0.55) 0%, transparent 55%),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.015) 0 1px,
+            transparent 1px 18px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.015) 0 1px,
+            transparent 1px 18px
+          ),
+          linear-gradient(180deg, var(--lounge-velvet) 0%, var(--lounge-deep) 100%);
         color: var(--cream);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 1.0625rem;
+        font-size: 1.05rem;
         line-height: 1.65;
-        padding: 1.25rem 1.25rem 4rem;
+        padding: 1.25rem 1rem 4rem;
       }
 
       .skip-link {
         position: absolute;
         left: -9999px;
         top: 0.75rem;
-        background: var(--brass-bright);
-        color: #120b05;
+        background: var(--wood-hi);
+        color: #160c06;
         padding: 0.65rem 1rem;
         border-radius: 8px;
-        font-weight: 700;
+        font-weight: 800;
         text-decoration: none;
       }
 
@@ -75,87 +108,195 @@
       a:focus-visible,
       button:focus-visible,
       input:focus-visible {
-        outline: 3px solid var(--brass-bright);
+        outline: 3px solid var(--gold-text);
         outline-offset: 3px;
       }
 
       .wrap {
-        max-width: 64rem;
+        max-width: 66rem;
         margin: 0 auto;
       }
 
-      /* Top Navigation */
+      .sep {
+        color: rgba(246, 231, 199, 0.42);
+        margin: 0 0.35rem;
+        user-select: none;
+      }
+
+      /* Top Hardwood Rail Bar */
       .topbar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem 1.25rem;
-        padding: 0.75rem 0 1.25rem;
-        border-bottom: 1px solid var(--border);
+        padding: 0.85rem 1.25rem;
         margin-bottom: 1.75rem;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #5a3119 0%, #3d2010 100%);
+        border: 3px solid var(--wood-mid);
+        box-shadow:
+          inset 0 2px 0 rgba(198, 130, 80, 0.45),
+          inset 0 -3px 0 var(--cushion-dark),
+          0 12px 28px rgba(0, 0, 0, 0.48);
       }
 
       .brand-link {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
-        color: var(--cream);
+        gap: 0.55rem;
+        color: #ffffff;
         text-decoration: none;
-        font-weight: 700;
+        font-family: "HBDLogoFont", system-ui, sans-serif;
+        font-weight: normal;
+        font-size: 1.4rem;
         letter-spacing: 0.02em;
       }
 
+      .brand-link img {
+        width: 24px;
+        height: auto;
+        display: block;
+      }
+
       .brand-link:hover {
-        color: var(--brass-bright);
+        color: var(--gold-text);
       }
 
       .nav-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.65rem 1.15rem;
-        font-size: 0.96rem;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.94rem;
       }
 
       .nav-links a {
-        color: var(--muted);
+        color: var(--cream);
         text-decoration: none;
         font-weight: 600;
       }
 
       .nav-links a:hover {
-        color: var(--brass-bright);
+        color: var(--gold-text);
         text-decoration: underline;
         text-underline-offset: 4px;
       }
 
-      /* Sections & Cards */
-      .card {
-        background: linear-gradient(180deg, rgba(18, 59, 40, 0.94), rgba(9, 29, 20, 0.96));
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: clamp(1.4rem, 3vw, 2.25rem);
-        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      /* ========================================================= */
+      /* AUTHENTIC IN-GAME SNOOKER TABLE CARDS (9-SLICE HARDWOOD   */
+      /* + BAIZE CUSHION + 4 CORNER POCKETS FROM palette.gd)       */
+      /* ========================================================= */
+      .table-card {
+        position: relative;
+        padding: clamp(1.35rem, 3vw, 2.25rem);
+        border: 24px solid transparent;
+        border-radius: 15px;
+        border-image-source: url("frames/frame_classic.png");
+        border-image-slice: 45;
+        border-image-width: 24px;
+        border-image-repeat: stretch;
+        background:
+          radial-gradient(ellipse at top center, rgba(20, 138, 78, 0.35) 0%, transparent 65%),
+          linear-gradient(180deg, var(--felt) 0%, var(--felt-deep) 100%);
+        background-clip: border-box;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
       }
 
-      .card + .card,
+      .table-card + .table-card,
       section {
-        margin-top: 1.75rem;
+        margin-top: 1.85rem;
       }
 
-      .card-mahogany {
-        background: linear-gradient(180deg, rgba(48, 22, 11, 0.96), rgba(26, 12, 6, 0.98));
-        border: 1.5px solid var(--brass);
+      /* Theme Variant: Greyscale Noir (BallouT: Soundest Accessibility) */
+      .table-card.theme-greyscale {
+        border-image-source: url("frames/frame_greyscale.png");
+        background:
+          radial-gradient(ellipse at top center, rgba(95, 95, 95, 0.28) 0%, transparent 65%),
+          linear-gradient(180deg, #323232 0%, #191919 100%);
+        background-clip: border-box;
+        --cream: #f4f4f4;
+        --muted: #cfcfcf;
+        --gold-text: #ffffff;
+        --wood-mid: #606060;
+        --wood-dark: #282828;
+        --wood-hi: #a8a8a8;
+        --cushion-mid: #5a5a5a;
+        --cushion-dark: #383838;
       }
 
-      .eyebrow {
+      /* Theme Variant: Ivory & Brass (Human Craft Charter — Sunlit Salon) */
+      .table-card.theme-ivory {
+        border-image-source: url("frames/frame_ivory.png");
+        background:
+          radial-gradient(ellipse at top center, rgba(255, 248, 226, 0.65) 0%, transparent 65%),
+          linear-gradient(180deg, #f3e9d2 0%, #e4d4b0 100%);
+        background-clip: border-box;
+        color: #23170e;
+        --cream: #23170e;
+        --muted: #3b2b1e;
+        --gold-text: #754d20;
+        --wood-mid: #b88446;
+        --wood-dark: #754d20;
+        --wood-hi: #e4ba7a;
+        --cushion-mid: #c8b284;
+        --cushion-dark: #9a845a;
+      }
+
+      .table-card.theme-ivory a {
+        color: #6b3b12;
+      }
+
+      /* Theme Variant: Midnight Baize (Partner & Publisher VIP Table) */
+      .table-card.theme-midnight {
+        border-image-source: url("frames/frame_midnight.png");
+        background:
+          radial-gradient(ellipse at top center, rgba(43, 118, 184, 0.25) 0%, transparent 65%),
+          linear-gradient(180deg, #0d2f52 0%, #061628 100%);
+        background-clip: border-box;
+        --cream: #e8f0f8;
+        --muted: #b4c7da;
+        --gold-text: #d4e4f4;
+        --wood-mid: #566678;
+        --wood-dark: #2a3442;
+        --wood-hi: #9ab0c6;
+        --cushion-mid: #164c7e;
+        --cushion-dark: #0c2f52;
+      }
+
+      /* Theme Variant: 16-Bit SNES (Newsletter / Arcade Club Card) */
+      .table-card.theme-bit16 {
+        border-image-source: url("frames/frame_bit16.png");
+        border-radius: 4px;
+        background: linear-gradient(180deg, #241862 0%, #140e3e 100%);
+        background-clip: border-box;
+        --cream: #ffffff;
+        --muted: #ded8f5;
+        --gold-text: #ffffff;
+        --wood-mid: #b8601c;
+        --wood-dark: #642c0c;
+        --wood-hi: #e89440;
+        --cushion-mid: #28b848;
+        --cushion-dark: #0e8028;
+      }
+
+      .theme-badge {
         display: inline-block;
-        font-size: 0.82rem;
+        padding: 0.2rem 0.65rem;
+        margin-bottom: 0.65rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.11em;
         text-transform: uppercase;
-        color: var(--brass-bright);
-        margin-bottom: 0.5rem;
+        background: rgba(0, 0, 0, 0.26);
+        border: 2px solid var(--wood-mid);
+        box-shadow: inset 0 0 0 1px var(--cushion-mid);
+        color: var(--gold-text);
+      }
+
+      .table-card.theme-ivory .theme-badge {
+        background: rgba(117, 77, 32, 0.12);
       }
 
       h1,
@@ -172,7 +313,7 @@
 
       h3 {
         font-size: 1.2rem;
-        color: var(--brass-bright);
+        color: var(--gold-text);
       }
 
       p {
@@ -199,27 +340,29 @@
       .hero-sub {
         max-width: 44rem;
         margin: 0 auto 1.25rem;
-        font-size: clamp(1.1rem, 2.3vw, 1.32rem);
+        font-size: clamp(1.1rem, 2.3vw, 1.3rem);
         color: var(--cream);
       }
 
+      /* Hardwood & Cushion Chips */
       .pill-row {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 0.55rem;
-        margin: 0 0 1.5rem;
+        margin: 0 0 1.45rem;
         padding: 0;
         list-style: none;
       }
 
       .pill {
         padding: 0.35rem 0.8rem;
-        border-radius: 999px;
-        background: rgba(7, 22, 15, 0.75);
-        border: 1px solid var(--border);
-        color: var(--brass-bright);
-        font-size: 0.88rem;
+        border-radius: 8px;
+        background: rgba(10, 32, 20, 0.72);
+        border: 2px solid var(--wood-mid);
+        box-shadow: inset 0 0 0 1px var(--cushion-dark);
+        color: var(--gold-text);
+        font-size: 0.87rem;
         font-weight: 700;
       }
 
@@ -228,57 +371,71 @@
         flex-wrap: wrap;
         gap: 0.85rem;
         justify-content: center;
-        margin-top: 1.25rem;
+        margin-top: 1.2rem;
       }
 
+      /* Sculpted Hardwood Buttons matching Palette.club_button() */
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        padding: 0.9rem 1.45rem;
+        padding: 0.82rem 1.4rem;
         border-radius: 10px;
         font-weight: 800;
-        font-size: 1.02rem;
+        font-size: 1rem;
         text-decoration: none;
-        border: 1px solid transparent;
+        border: 3px solid var(--wood-mid);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 236, 204, 0.28),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.24),
+          0 3px 0 var(--wood-dark),
+          0 8px 18px rgba(0, 0, 0, 0.36);
         cursor: pointer;
         transition: transform 0.14s ease, filter 0.14s ease;
       }
 
       .btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.07);
+        filter: brightness(1.08);
       }
 
       .btn-primary {
-        background: linear-gradient(180deg, var(--brass-bright), var(--brass));
-        color: #161006;
+        background: linear-gradient(180deg, #8b1528 0%, #6e0f1e 100%);
+        color: #f6e7c7;
       }
 
       .btn-secondary {
-        background: var(--mahogany);
-        border-color: var(--brass);
-        color: var(--cream);
+        background: linear-gradient(180deg, #5c3a21 0%, #3e2818 100%);
+        color: #f6e7c7;
       }
 
       .btn-discord {
-        background: var(--discord);
+        background: linear-gradient(180deg, #6875f5 0%, #4e59d8 100%);
         color: #ffffff;
       }
 
       .btn-ghost {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: var(--border);
+        background: rgba(0, 0, 0, 0.3);
         color: var(--cream);
+      }
+
+      .table-card.theme-bit16 .btn {
+        border-radius: 0;
+        background: linear-gradient(180deg, #8858c0 0%, #683898 100%);
+        color: #f8f8d0;
       }
 
       .hero-media {
         margin: 1.75rem auto 0;
         max-width: 50rem;
-        border-radius: 12px;
+        border-radius: 10px;
         overflow: hidden;
-        border: 2px solid var(--border);
+        border: 5px solid var(--wood-mid);
+        box-shadow:
+          0 0 0 2px var(--wood-dark),
+          inset 0 0 0 2px var(--cushion-mid),
+          0 14px 30px rgba(0, 0, 0, 0.45);
         background: #000;
       }
 
@@ -305,26 +462,31 @@
       .gallery {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-        gap: 1rem;
+        gap: 1.1rem;
         margin-top: 1.25rem;
       }
 
+      /* Hardwood + Cushion Framed Screenshots */
       .shot {
         margin: 0;
         border-radius: 10px;
         overflow: hidden;
-        border: 1px solid var(--border);
-        background: #06120c;
+        border: 4px solid var(--wood-mid);
+        box-shadow:
+          0 0 0 2px var(--wood-dark),
+          0 10px 22px rgba(0, 0, 0, 0.38);
+        background: rgba(0, 0, 0, 0.36);
       }
 
       .shot img {
         display: block;
         width: 100%;
         height: auto;
+        border-bottom: 3px solid var(--cushion-dark);
       }
 
       .shot figcaption {
-        padding: 0.6rem 0.8rem;
+        padding: 0.65rem 0.85rem;
         font-size: 0.88rem;
         color: var(--muted);
       }
@@ -342,15 +504,16 @@
         flex: 1 1 240px;
         min-height: 48px;
         padding: 0.75rem 1rem;
-        border-radius: 10px;
-        border: 1.5px solid var(--brass);
-        background: #07160f;
+        border-radius: 6px;
+        border: 3px solid var(--wood-mid);
+        box-shadow: inset 0 0 0 2px var(--cushion-dark);
+        background: rgba(8, 6, 26, 0.85);
         color: var(--cream);
         font-size: 1rem;
       }
 
       .bd-form input[type="email"]::placeholder {
-        color: #93b09d;
+        color: #a89fd0;
       }
 
       .sr-only {
@@ -373,7 +536,7 @@
       }
 
       .clean-list li + li {
-        margin-top: 0.5rem;
+        margin-top: 0.55rem;
       }
 
       .clean-list strong {
@@ -383,37 +546,38 @@
       .facts {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.85rem 1.25rem;
+        gap: 0.9rem 1.15rem;
         margin: 1rem 0 0;
       }
 
       .fact-item {
-        padding: 0.8rem 0.95rem;
+        padding: 0.85rem 1rem;
         border-radius: 10px;
-        background: rgba(7, 22, 15, 0.72);
-        border: 1px solid var(--border);
+        background: rgba(7, 34, 20, 0.65);
+        border: 3px solid var(--wood-mid);
+        box-shadow: inset 0 0 0 1px var(--cushion-dark);
       }
 
       .fact-label {
         display: block;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: var(--brass-bright);
+        color: var(--gold-text);
         margin-bottom: 0.2rem;
       }
 
       .fact-val {
         color: var(--cream);
         font-weight: 600;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
       .download-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 0.85rem;
+        gap: 0.95rem;
         margin-top: 1.15rem;
       }
 
@@ -424,8 +588,9 @@
         gap: 0.65rem;
         padding: 1rem;
         border-radius: 10px;
-        background: rgba(7, 22, 15, 0.78);
-        border: 1px solid var(--border);
+        background: rgba(7, 34, 20, 0.72);
+        border: 3px solid var(--wood-mid);
+        box-shadow: inset 0 0 0 1px var(--cushion-dark);
       }
 
       .dl-card strong {
@@ -439,7 +604,7 @@
       }
 
       .dl-card a {
-        color: var(--brass-bright);
+        color: var(--gold-text);
         font-weight: 700;
         text-decoration: underline;
         text-underline-offset: 3px;
@@ -451,45 +616,61 @@
         grid-template-columns: 120px 1fr;
         gap: 1.25rem;
         align-items: center;
-        margin-top: 1.25rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--border);
+        margin-top: 1.35rem;
+        padding-top: 1.35rem;
+        border-top: 3px solid var(--wood-dark);
       }
 
       .founder-box img {
         width: 120px;
         height: 120px;
         object-fit: cover;
-        border-radius: 12px;
-        border: 2px solid var(--brass);
-      }
-
-      @media (max-width: 560px) {
-        .founder-box {
-          grid-template-columns: 1fr;
-        }
+        border-radius: 10px;
+        border: 4px solid var(--wood-mid);
+        box-shadow: 0 0 0 2px var(--wood-dark);
       }
 
       footer {
         margin-top: 2.5rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--border);
+        padding: 1.25rem 1.5rem;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #4b2714 0%, #2c150a 100%);
+        border: 3px solid var(--wood-mid);
+        box-shadow: inset 0 2px 0 rgba(198, 130, 80, 0.35), inset 0 -3px 0 var(--cushion-dark);
         text-align: center;
         font-size: 0.92rem;
         color: var(--muted);
       }
 
       footer a {
-        color: var(--brass-bright);
+        color: var(--cream);
         text-underline-offset: 3px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      footer a:hover {
+        color: var(--gold-text);
+        text-decoration: underline;
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 1rem 1.4rem;
+        align-items: center;
+        gap: 0.35rem;
         justify-content: center;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.7rem;
+      }
+
+      @media (max-width: 640px) {
+        .table-card {
+          border-width: 18px;
+          border-image-width: 18px;
+        }
+        .founder-box {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -497,21 +678,29 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="wrap">
       <div class="topbar">
-        <a class="brand-link" href="../">Hot Bottle Dog</a>
+        <a class="brand-link" href="../">
+          <img src="../hbd_mark_negative.png" alt="" />
+          <span>Hot Bottle Dog</span>
+        </a>
         <nav class="nav-links" aria-label="Page sections">
           <a href="#playtest">Playtest</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="#soundest">Soundest</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="#screenshots">Screenshots</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="#charter">Human Craft</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="#press-kit">Press Kit</a>
-          <a href="#partners">Partners &amp; Deck</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#partners">Partners &amp; Info Deck</a>
         </nav>
       </div>
 
       <main id="main">
-        <!-- 1. HERO -->
-        <header class="card hero" id="playtest">
-          <span class="eyebrow">Hot Bottle Dog Ltd. · Dublin, Ireland</span>
+        <!-- 1. HERO (CLASSIC CLUB THEME) -->
+        <header class="table-card hero" id="playtest">
+          <span class="theme-badge">Classic Club | Hot Bottle Dog Ltd. | Dublin, Ireland</span>
           <h1 class="sr-only">BallouT — Handcrafted Snooker Puzzle Game</h1>
           <img
             class="hero-logo"
@@ -519,12 +708,12 @@
             alt="BallouT"
           />
           <p class="hero-sub">
-            A crisp, tactile snooker-themed logic puzzle game across 104 handcrafted tables — playable
+            A crisp, tactile snooker-themed logic puzzle game across 208 handcrafted puzzles — playable
             sighted or completely eyes-closed with <strong>BallouT: Soundest</strong>.
           </p>
 
           <ul class="pill-row" aria-label="Key highlights">
-            <li class="pill">104 Handcrafted Levels</li>
+            <li class="pill">208 Handcrafted Puzzles</li>
             <li class="pill">PC &amp; Steam Deck</li>
             <li class="pill">Playable Eyes-Closed (Soundest)</li>
             <li class="pill">100% Human-Crafted</li>
@@ -571,9 +760,9 @@
           </div>
         </header>
 
-        <!-- 2. BUTTONDOWN EMAIL LIST / CRM -->
-        <section class="card" aria-labelledby="newsletter-heading">
-          <span class="eyebrow">Launch &amp; Playtest Updates</span>
+        <!-- 2. BUTTONDOWN EMAIL LIST / CRM (16-BIT THEME) -->
+        <section class="table-card theme-bit16" aria-labelledby="newsletter-heading">
+          <span class="theme-badge">16-Bit Theme | Launch &amp; Playtest Updates</span>
           <h2 id="newsletter-heading">Get Demo &amp; Steam Launch Alerts</h2>
           <p>
             No spam — just a short note when the Steam Coming Soon page (Jan 15), Public Demo (Feb 15),
@@ -597,13 +786,13 @@
               placeholder="Enter your email address"
             />
             <input type="hidden" value="1" name="embed" />
-            <button type="submit" class="btn btn-primary">Subscribe</button>
+            <button type="submit" class="btn">Subscribe</button>
           </form>
         </section>
 
-        <!-- 3. BALLOUT: SOUNDEST SPOTLIGHT -->
-        <section class="card" id="soundest" aria-labelledby="soundest-heading">
-          <span class="eyebrow">Accessibility Innovation</span>
+        <!-- 3. BALLOUT: SOUNDEST SPOTLIGHT (GREYSCALE NOIR THEME) -->
+        <section class="table-card theme-greyscale" id="soundest" aria-labelledby="soundest-heading">
+          <span class="theme-badge">Greyscale Noir Theme | Accessibility Innovation</span>
           <h2 id="soundest-heading">BallouT: Soundest — Play It Eyes-Closed</h2>
           <div class="two-col">
             <div>
@@ -623,7 +812,7 @@
                 </li>
                 <li>
                   <strong>Standard Experience Throughout:</strong> Sighted, low-vision, and blind
-                  players solve the exact same 104 handcrafted puzzles and share the same Daily Triple runs.
+                  players solve the exact same 208 handcrafted puzzles and share the same Daily Triple runs.
                 </li>
               </ul>
             </div>
@@ -637,9 +826,9 @@
           </div>
         </section>
 
-        <!-- 4. SCREENSHOTS -->
-        <section class="card" id="screenshots" aria-labelledby="shots-heading">
-          <span class="eyebrow">In-Engine Godot Screenshots (1920×1080)</span>
+        <!-- 4. SCREENSHOTS (CLASSIC CLUB THEME) -->
+        <section class="table-card" id="screenshots" aria-labelledby="shots-heading">
+          <span class="theme-badge">Classic Club | In-Engine Godot Screenshots (1920&times;1080)</span>
           <h2 id="shots-heading">Gameplay Gallery</h2>
           <p>
             Roll numbered balls in ascending order across increasingly unorthodox tables packed with
@@ -665,7 +854,7 @@
                 src="press/screenshots/03_slide03_cannons_hazards.png"
                 alt="Late-game table combining directional cannons, collapsible bridges, and solid hardwood blocks."
               />
-              <figcaption>Escalating hazards across 104 handcrafted tables.</figcaption>
+              <figcaption>Escalating hazards across 208 handcrafted puzzles.</figcaption>
             </figure>
             <figure class="shot">
               <img
@@ -691,9 +880,9 @@
           </div>
         </section>
 
-        <!-- 5. HUMAN CRAFT CHARTER -->
-        <section class="card" id="charter" aria-labelledby="charter-heading">
-          <span class="eyebrow">Public Pledge</span>
+        <!-- 5. HUMAN CRAFT CHARTER (IVORY & BRASS THEME) -->
+        <section class="table-card theme-ivory" id="charter" aria-labelledby="charter-heading">
+          <span class="theme-badge">Ivory &amp; Brass Salon | Public Pledge</span>
           <h2 id="charter-heading">Hot Bottle Dog Human Craft Charter</h2>
           <ul class="clean-list">
             <li>
@@ -702,21 +891,21 @@
               generative AI art, audio, or level design.
             </li>
             <li>
-              <strong>Respect for Players &amp; Pricing:</strong> Premium €7.77 release with zero ads,
+              <strong>Respect for Players &amp; Pricing:</strong> Premium &euro;7.77 release with zero ads,
               zero dark patterns, and zero microtransaction bloat.
             </li>
             <li>
               <strong>Backed by Real Industry Data:</strong> Built by the creator of
-              <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer" style="color: var(--brass-bright);">Game Discovery Tool</a>,
+              <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer">Game Discovery Tool</a>,
               whose research on 54.3% Steam Gen-AI disclosures was cited by <em>Eurogamer</em> and
               <em>Rock Paper Shotgun</em>.
             </li>
           </ul>
         </section>
 
-        <!-- 6. PRESS KIT & FACT SHEET -->
-        <section class="card" id="press-kit" aria-labelledby="press-heading">
-          <span class="eyebrow">Media &amp; Creators</span>
+        <!-- 6. PRESS KIT & FACT SHEET (CLASSIC CLUB THEME) -->
+        <section class="table-card" id="press-kit" aria-labelledby="press-heading">
+          <span class="theme-badge">Classic Club | Media &amp; Creators</span>
           <h2 id="press-heading">Fact Sheet &amp; Press Kit</h2>
 
           <div class="facts">
@@ -730,11 +919,11 @@
             </div>
             <div class="fact-item">
               <span class="fact-label">Price &amp; Scope</span>
-              <span class="fact-val">€7.77 · 104 Levels + Editor + Daily Triple</span>
+              <span class="fact-val">&euro;7.77 | 208 Handcrafted Puzzles + Editor + Daily Triple</span>
             </div>
             <div class="fact-item">
               <span class="fact-label">Key Dates (2027)</span>
-              <span class="fact-val">Steam Page Jan 15 · Demo Feb 15 · 1.0 Mar 29</span>
+              <span class="fact-val">Steam Page Jan 15 | Demo Feb 15 | 1.0 Mar 29</span>
             </div>
             <div class="fact-item">
               <span class="fact-label">Accessibility</span>
@@ -743,7 +932,7 @@
             <div class="fact-item">
               <span class="fact-label">Press &amp; Creator Contact</span>
               <span class="fact-val">
-                <a href="mailto:woof@hotbottledog.com" style="color: var(--brass-bright);">woof@hotbottledog.com</a>
+                <a href="mailto:woof@hotbottledog.com" style="color: var(--gold-text);">woof@hotbottledog.com</a>
               </span>
             </div>
           </div>
@@ -752,7 +941,7 @@
             <div class="dl-card">
               <div>
                 <strong>Complete Press Kit (.ZIP)</strong>
-                <span>All 7 Steam capsules, transparent logo, 6 hi-res 1920×1080 screenshots, and founder photo.</span>
+                <span>All 7 Steam capsules, transparent logo, 6 hi-res 1920&times;1080 screenshots, and founder photo.</span>
               </div>
               <a href="press/BallouT_Press_Kit_2027.zip" download>Download Press Kit (~11 MB)</a>
             </div>
@@ -765,7 +954,7 @@
             </div>
             <div class="dl-card">
               <div>
-                <strong>Key Art Hero (1232×706)</strong>
+                <strong>Key Art Hero (1232&times;706)</strong>
                 <span>Main Steam capsule artwork (100% human-crafted).</span>
               </div>
               <a href="press/capsules/steam_main_capsule_1232x706.png" download>Download Key Art</a>
@@ -773,9 +962,9 @@
           </div>
         </section>
 
-        <!-- 7. PARTNERS & PUBLISHERS (PGC LONDON 2027) -->
-        <section class="card card-mahogany" id="partners" aria-labelledby="partners-heading">
-          <span class="eyebrow">PGC London 2027 · Publishers &amp; Platform Holders</span>
+        <!-- 7. PARTNERS & PUBLISHERS (MIDNIGHT BAIZE THEME) -->
+        <section class="table-card theme-midnight" id="partners" aria-labelledby="partners-heading">
+          <span class="theme-badge">Midnight Baize | PGC London 2027 | Publishers &amp; Platform Holders</span>
           <h2 id="partners-heading">Partner &amp; Publisher Hub</h2>
           <p>
             Hot Bottle Dog Ltd. is <strong>self-publishing BallouT 1.0 on Steam (PC &amp; Steam Deck)</strong>
@@ -795,24 +984,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              View Pitch Deck (PDF)
+              View Info Deck (PDF)
             </a>
             <a
               class="btn btn-ghost"
               href="mailto:woof@hotbottledog.com?subject=BallouT%20Partner%20%2F%20PGC%20London%20Inquiry"
             >
-              Book a Meeting — woof@hotbottledog.com
+              Book a Meeting &mdash; woof@hotbottledog.com
             </a>
           </div>
 
           <div class="founder-box">
             <img src="press/ru_founder.jpg" alt="Portrait of Ru Hickson, Founder of Hot Bottle Dog Ltd." />
             <div>
-              <h3>Ru Hickson — Founder, Hot Bottle Dog Ltd.</h3>
+              <h3>Ru Hickson &mdash; Founder, Hot Bottle Dog Ltd.</h3>
               <p>
-                Dublin-based solo developer, Ardán Irish Games Talent Incubator alumnus, co-founder of
-                CAIRDE (Irish game preservation), and creator of
-                <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer" style="color: var(--brass-bright);">Game Discovery Tool</a>.
+                Dublin-based solo developer, Ard&aacute;n Irish Games Talent Incubator alumnus, and creator of
+                <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text);">Game Discovery Tool</a>.
                 Next in pipeline: <em>X-Chess</em> and <em>Glenmafeen</em>.
               </p>
             </div>
@@ -823,13 +1011,18 @@
       <footer>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="../">Hot Bottle Dog</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer">Playtest Signup</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="https://hotbottledog.itch.io/ballout-playtest" target="_blank" rel="noopener noreferrer">itch.io Playtest</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer">Discord</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="../privacy/">Privacy Policy</a>
+          <span class="sep" aria-hidden="true">|</span>
           <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
         </nav>
-        <p>&copy; 2026–2027 Hot Bottle Dog Ltd. Dublin, Ireland. 100% Human-Crafted.</p>
+        <p>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland | 100% Human-Crafted.</p>
       </footer>
     </div>
   </body>

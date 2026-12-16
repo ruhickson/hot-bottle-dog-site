@@ -10,6 +10,14 @@
   <link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32" />
   <style>
     @font-face {
+      font-family: "HBDLogoFont";
+      src: url("../../splash/logo_font.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "PostModernCaveman";
       src: url("../PostModernCaveman.ttf") format("truetype");
       font-weight: normal;
@@ -17,20 +25,106 @@
       font-display: swap;
     }
 
-    :root {
-      --bg-deep: #091d14;
-      --baize: #123b28;
-      --baize-light: #195238;
-      --surface: rgba(14, 41, 28, 0.9);
-      --surface-soft: rgba(255, 255, 255, 0.04);
-      --brass: #d4af37;
-      --brass-soft: #f0d77b;
-      --cream: #f7f2e4;
-      --text: #dce6df;
-      --muted: #a9bfb2;
-      --purple: #9b5de5;
-      --border: rgba(212, 175, 55, 0.3);
-      --border-soft: rgba(212, 175, 55, 0.16);
+    :root,
+    body[data-theme="classic"] {
+      --lounge-bg: radial-gradient(ellipse at top, rgba(139, 21, 40, 0.55) 0%, transparent 58%), linear-gradient(180deg, #3d0812 0%, #14080a 100%);
+      --card-bg: radial-gradient(ellipse at top, rgba(20, 138, 78, 0.32) 0%, transparent 65%), linear-gradient(180deg, #0e6b3c 0%, #073921 100%);
+      --frame-img: url("../frames/frame_classic.png");
+      --bar-bg: linear-gradient(180deg, #5a3119 0%, #3a1e0e 100%);
+      --wood-mid: #8a502c;
+      --wood-dark: #4a2612;
+      --wood-hi: #c68250;
+      --cushion-mid: #14884c;
+      --cushion-dark: #0a5830;
+      --accent: #ffffff;
+      --cream: #ffffff;
+      --text: #e6f0e8;
+      --muted: #c2d6c7;
+      --sub-bg: rgba(7, 34, 20, 0.62);
+      --table-head: rgba(18, 10, 6, 0.58);
+      --row-hi: rgba(255, 255, 255, 0.08);
+      --row-launch: rgba(155, 93, 229, 0.22);
+      --purple: #d94a9a;
+      --radius: 14px;
+      --btn-bg: linear-gradient(180deg, #8b1528 0%, #6e0f1e 100%);
+      --btn-text: #ffffff;
+      --sep: rgba(255, 255, 255, 0.42);
+    }
+
+    body[data-theme="midnight"] {
+      --lounge-bg: radial-gradient(ellipse at top, rgba(28, 40, 64, 0.72) 0%, transparent 58%), linear-gradient(180deg, #0a1020 0%, #04070e 100%);
+      --card-bg: radial-gradient(ellipse at top, rgba(43, 118, 184, 0.28) 0%, transparent 65%), linear-gradient(180deg, #0d2f52 0%, #061628 100%);
+      --frame-img: url("../frames/frame_midnight.png");
+      --bar-bg: linear-gradient(180deg, #24303e 0%, #141c28 100%);
+      --wood-mid: #566678;
+      --wood-dark: #2a3442;
+      --wood-hi: #9ab0c6;
+      --cushion-mid: #164c7e;
+      --cushion-dark: #0c2f52;
+      --accent: #ffffff;
+      --cream: #ffffff;
+      --text: #dce8f4;
+      --muted: #a6bdd4;
+      --sub-bg: rgba(6, 16, 30, 0.64);
+      --table-head: rgba(6, 12, 22, 0.72);
+      --row-hi: rgba(255, 255, 255, 0.08);
+      --row-launch: rgba(100, 160, 230, 0.24);
+      --purple: #a878ff;
+      --radius: 14px;
+      --btn-bg: linear-gradient(180deg, #2b76b8 0%, #164c7e 100%);
+      --btn-text: #ffffff;
+      --sep: rgba(255, 255, 255, 0.38);
+    }
+
+    body[data-theme="bit16"] {
+      --lounge-bg: linear-gradient(180deg, #280878 0%, #100830 100%);
+      --card-bg: linear-gradient(180deg, #201458 0%, #140c3e 100%);
+      --frame-img: url("../frames/frame_bit16.png");
+      --bar-bg: linear-gradient(180deg, #481898 0%, #280868 100%);
+      --wood-mid: #b8601c;
+      --wood-dark: #642c0c;
+      --wood-hi: #e89440;
+      --cushion-mid: #28b848;
+      --cushion-dark: #0e8028;
+      --accent: #ffffff;
+      --cream: #ffffff;
+      --text: #ece6ff;
+      --muted: #cabce8;
+      --sub-bg: rgba(12, 6, 38, 0.72);
+      --table-head: rgba(16, 8, 48, 0.85);
+      --row-hi: rgba(255, 255, 255, 0.09);
+      --row-launch: rgba(40, 184, 72, 0.22);
+      --purple: #f838a8;
+      --radius: 3px;
+      --btn-bg: linear-gradient(180deg, #28b848 0%, #0e8028 100%);
+      --btn-text: #ffffff;
+      --sep: rgba(255, 255, 255, 0.45);
+    }
+
+    body[data-theme="ivory"] {
+      color-scheme: light;
+      --lounge-bg: linear-gradient(180deg, #d8c298 0%, #b49664 100%);
+      --card-bg: radial-gradient(ellipse at top, rgba(255, 250, 235, 0.7) 0%, transparent 65%), linear-gradient(180deg, #f6ecd4 0%, #e8dcc0 100%);
+      --frame-img: url("../frames/frame_ivory.png");
+      --bar-bg: linear-gradient(180deg, #986832 0%, #754d20 100%);
+      --wood-mid: #b88446;
+      --wood-dark: #754d20;
+      --wood-hi: #e4ba7a;
+      --cushion-mid: #c8b284;
+      --cushion-dark: #9a845a;
+      --accent: #23170e;
+      --cream: #23170e;
+      --text: #2e2014;
+      --muted: #5a432d;
+      --sub-bg: rgba(184, 132, 70, 0.16);
+      --table-head: rgba(117, 77, 32, 0.18);
+      --row-hi: rgba(184, 132, 70, 0.18);
+      --row-launch: rgba(196, 154, 58, 0.28);
+      --purple: #7a288a;
+      --radius: 14px;
+      --btn-bg: linear-gradient(180deg, #754d20 0%, #523414 100%);
+      --btn-text: #ffffff;
+      --sep: rgba(59, 43, 30, 0.4);
     }
 
     *, *::before, *::after {
@@ -38,22 +132,22 @@
     }
 
     html {
-      color-scheme: dark;
       scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--baize-light) 0%, var(--bg-deep) 65%);
+      background: var(--lounge-bg);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
       padding: 1.5rem 1rem 4rem;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     .doc-shell {
-      max-width: 64rem;
+      max-width: 66rem;
       margin: 0 auto;
     }
 
@@ -64,13 +158,15 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1.35rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(9, 29, 20, 0.94);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      padding: 0.8rem 1.05rem;
+      margin-bottom: 1.45rem;
+      border-radius: var(--radius);
+      border: 3px solid var(--wood-mid);
+      background: var(--bar-bg);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 236, 200, 0.24),
+        inset 0 -3px 0 var(--cushion-dark),
+        0 12px 28px rgba(0, 0, 0, 0.44);
     }
 
     .top-row {
@@ -81,90 +177,220 @@
       gap: 0.75rem;
     }
 
-    .back-link {
-      color: var(--brass-soft);
+    .bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #ffffff;
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-family: "HBDLogoFont", system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+
+    .studio-mini img {
+      width: 22px;
+      height: auto;
+      display: block;
+    }
+
+    .bar-sep {
+      color: rgba(255, 255, 255, 0.38);
+      user-select: none;
+    }
+
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     .back-link:hover {
       text-decoration: underline;
     }
 
-    .tab-bar {
+    /* Drawer Toggle Button */
+    .drawer-toggle {
       display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.25rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: rgba(5, 16, 11, 0.65);
-    }
-
-    .tab-btn {
-      padding: 0.45rem 0.95rem;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: calc(var(--radius) * 0.65);
+      border: 2px solid var(--wood-hi);
+      background: var(--btn-bg);
+      color: #ffffff;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      box-shadow: inset 0 -2px 0 var(--cushion-mid), 0 4px 12px rgba(0, 0, 0, 0.32);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--cream);
-      background: rgba(255, 255, 255, 0.05);
+    .drawer-toggle:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
     }
 
-    .tab-btn[aria-selected="true"] {
-      background: linear-gradient(180deg, var(--brass-soft), var(--brass));
-      color: #161108;
-      border-color: var(--brass-soft);
+    .drawer-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .drawer-caret {
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    .drawer-toggle[aria-expanded="true"] .drawer-caret {
+      transform: rotate(180deg);
+    }
+
+    /* Expandable Snooker-Triangle Rack Drawer */
+    .triangle-drawer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      padding: 0.9rem 0.45rem 0.35rem;
+      border-top: 2px solid rgba(0, 0, 0, 0.3);
+    }
+
+    .triangle-drawer.hidden {
+      display: none !important;
+    }
+
+    .tri-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .tri-tab:hover {
+      transform: translateY(-4px) scale(1.03);
+      filter: brightness(1.08);
+    }
+
+    .tri-tab[aria-selected="true"] {
+      transform: translateY(-3px) scale(1.04);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.45));
+    }
+
+    .tri-svg {
+      width: 100%;
+      max-width: 196px;
+      height: auto;
+      display: block;
+    }
+
+    .tri-label {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .tri-theme {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    @media (max-width: 720px) {
+      .triangle-drawer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem 1rem;
+      align-items: center;
+      gap: 0.35rem 0.15rem;
       padding-top: 0.5rem;
-      border-top: 1px solid var(--border-soft);
-      font-size: 0.87rem;
+      border-top: 2px solid rgba(0, 0, 0, 0.28);
+      font-size: 0.86rem;
     }
 
     .quick-nav a {
-      color: var(--text);
+      color: #ffffff;
       text-decoration: none;
+      font-weight: 600;
+    }
+
+    .quick-nav a + a::before {
+      content: "|";
+      color: rgba(255, 255, 255, 0.42);
+      margin: 0 0.55rem;
+      font-weight: 400;
     }
 
     .quick-nav a:hover {
-      color: var(--brass-soft);
+      text-decoration: underline;
     }
 
-    .hero {
-      padding: 2rem clamp(1.25rem, 3.5vw, 2.25rem);
-      margin-bottom: 1.5rem;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(18, 59, 40, 0.92), rgba(9, 29, 20, 0.95));
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4);
+    /* Authentic 9-Slice Hardwood Rail + Baize Cushion + 4 Corner Pockets */
+    .hero,
+    .card {
+      padding: clamp(1.3rem, 3.2vw, 2.2rem);
+      margin-bottom: 1.6rem;
+      border: 24px solid transparent;
+      border-radius: var(--radius);
+      border-image-source: var(--frame-img);
+      border-image-slice: 45;
+      border-image-width: 24px;
+      border-image-repeat: stretch;
+      background: var(--card-bg);
+      background-clip: border-box;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .card {
+      scroll-margin-top: 7.4rem;
     }
 
     .eyebrow {
-      font-size: 0.82rem;
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: calc(var(--radius) * 0.45);
+      border: 2px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-mid);
+      background: var(--sub-bg);
+      font-size: 0.78rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--brass-soft);
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
     }
 
     .hero h1 {
       margin: 0 0 1rem;
       font-family: "PostModernCaveman", "Segoe UI", system-ui, sans-serif;
       font-weight: normal;
-      font-size: clamp(2rem, 4.8vw, 3rem);
+      font-size: clamp(1.9rem, 4.4vw, 2.85rem);
       line-height: 1.15;
       color: var(--cream);
     }
@@ -177,16 +403,17 @@
     }
 
     .pill {
-      padding: 0.32rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(5, 16, 11, 0.55);
-      font-size: 0.86rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: calc(var(--radius) * 0.6);
+      border: 2px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-dark);
+      background: var(--sub-bg);
+      font-size: 0.85rem;
       color: var(--cream);
     }
 
     .pill strong {
-      color: var(--brass-soft);
+      color: var(--accent);
     }
 
     .countdown-strip {
@@ -197,16 +424,17 @@
     }
 
     .cd-item {
-      padding: 0.45rem 0.8rem;
-      border-radius: 10px;
-      background: rgba(155, 93, 229, 0.14);
-      border: 1px solid rgba(155, 93, 229, 0.4);
-      font-size: 0.86rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: calc(var(--radius) * 0.6);
+      background: var(--row-launch);
+      border: 2px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--purple);
+      font-size: 0.85rem;
       color: var(--cream);
     }
 
     .cd-item strong {
-      color: #d6b8ff;
+      color: var(--accent);
     }
 
     .meta-sub {
@@ -215,21 +443,12 @@
       color: var(--muted);
     }
 
-    .card {
-      padding: 1.75rem clamp(1.15rem, 3.5vw, 2.25rem);
-      margin-bottom: 1.5rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      scroll-margin-top: 7.2rem;
-    }
-
     h2 {
       margin: 0 0 1.1rem;
       padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 3px solid var(--wood-mid);
       font-size: 1.4rem;
-      color: var(--brass-soft);
+      color: var(--accent);
     }
 
     h3 {
@@ -249,19 +468,18 @@
 
     .tag {
       display: inline-block;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(212, 175, 55, 0.18);
-      border: 1px solid var(--border);
-      color: var(--brass-soft);
+      padding: 0.15rem 0.58rem;
+      border-radius: calc(var(--radius) * 0.5);
+      font-size: 0.77rem;
+      font-weight: 700;
+      background: var(--sub-bg);
+      border: 2px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-mid);
+      color: var(--accent);
     }
 
     .tag-purple {
-      background: rgba(155, 93, 229, 0.2);
-      border-color: rgba(155, 93, 229, 0.45);
-      color: #d9beff;
+      box-shadow: inset 0 0 0 1px var(--purple);
     }
 
     ul, ol {
@@ -284,41 +502,41 @@
 
     code {
       padding: 0.12rem 0.38rem;
-      border-radius: 5px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      background: var(--sub-bg);
+      border: 1px solid var(--wood-mid);
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.88em;
-      color: var(--brass-soft);
+      color: var(--accent);
     }
 
     .callout {
       padding: 0.9rem 1.1rem;
       margin: 0.85rem 0 1.2rem;
-      border-radius: 10px;
-      border-left: 4px solid var(--brass);
-      background: rgba(212, 175, 55, 0.09);
+      border-radius: calc(var(--radius) * 0.65);
+      border: 2px solid var(--wood-mid);
+      border-left: 6px solid var(--cushion-mid);
+      background: var(--sub-bg);
       color: var(--text);
       font-size: 0.95rem;
     }
 
     .callout-warn {
-      border-left-color: #f4a261;
-      background: rgba(244, 162, 97, 0.12);
+      border-left-color: #e87a2e;
     }
 
     .callout-purple {
       border-left-color: var(--purple);
-      background: rgba(155, 93, 229, 0.12);
       margin-top: 1.1rem;
     }
 
     .hook-quote {
       padding: 0.65rem 0.95rem;
       margin: 0.45rem 0;
-      border-radius: 8px;
-      border-left: 3px solid var(--brass);
-      background: rgba(5, 16, 11, 0.52);
+      border-radius: calc(var(--radius) * 0.5);
+      border: 2px solid var(--wood-dark);
+      border-left: 5px solid var(--cushion-mid);
+      background: var(--sub-bg);
       color: var(--cream);
       font-style: italic;
       font-size: 0.95rem;
@@ -326,17 +544,19 @@
 
     .bio-box {
       padding: 1rem 1.15rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(5, 16, 11, 0.58);
+      border-radius: calc(var(--radius) * 0.65);
+      border: 3px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-dark);
+      background: var(--sub-bg);
       margin-top: 0.85rem;
     }
 
     .table-wrap {
       overflow-x: auto;
       margin: 0.75rem 0 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
+      border-radius: calc(var(--radius) * 0.65);
+      border: 3px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-dark);
     }
 
     table {
@@ -350,14 +570,15 @@
       padding: 0.72rem 0.85rem;
       text-align: left;
       vertical-align: top;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--wood-dark);
     }
 
     th {
-      background: rgba(5, 16, 11, 0.65);
-      color: var(--brass-soft);
-      font-weight: 700;
+      background: var(--table-head);
+      color: var(--accent);
+      font-weight: 800;
       white-space: nowrap;
+      border-bottom: 2px solid var(--wood-mid);
     }
 
     tbody tr:last-child td {
@@ -365,15 +586,15 @@
     }
 
     tbody tr:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .row-highlight {
-      background: rgba(212, 175, 55, 0.08);
+      background: var(--row-hi);
     }
 
     .row-launch {
-      background: rgba(155, 93, 229, 0.16);
+      background: var(--row-launch);
     }
 
     .row-muted {
@@ -398,9 +619,10 @@
     .checklist li {
       margin-bottom: 0.65rem;
       padding: 0.7rem 0.85rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: var(--surface-soft);
+      border-radius: calc(var(--radius) * 0.6);
+      border: 2px solid var(--wood-mid);
+      box-shadow: inset 0 0 0 1px var(--cushion-dark);
+      background: var(--sub-bg);
     }
 
     .checklist label {
@@ -414,29 +636,43 @@
       margin-top: 0.3rem;
       width: 1.05rem;
       height: 1.05rem;
-      accent-color: var(--brass);
+      accent-color: var(--cushion-mid);
       flex-shrink: 0;
     }
 
     .checklist input[type="checkbox"]:checked + span {
-      opacity: 0.72;
+      opacity: 0.7;
       text-decoration: line-through;
-      text-decoration-color: rgba(212, 175, 55, 0.55);
     }
 
     .doc-footer {
       text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      border: 3px solid var(--wood-mid);
+      background: var(--bar-bg);
+      box-shadow: inset 0 -3px 0 var(--cushion-dark);
+      color: #ffffff;
       margin-top: 2rem;
     }
 
     .doc-footer a {
-      color: var(--brass-soft);
+      color: #ffffff;
+      font-weight: 700;
+      text-underline-offset: 3px;
     }
 
     .hidden {
       display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .card {
+        border-width: 18px;
+        border-image-width: 18px;
+      }
     }
 
     @media print {
@@ -449,6 +685,7 @@
       .card, .hero, .bio-box, .hook-quote {
         background: #fff;
         border: 1px solid #ccc;
+        border-image: none;
         box-shadow: none;
         color: #111;
       }
@@ -456,45 +693,117 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="classic">
   <main class="doc-shell">
     <nav class="top-bar" aria-label="Playbook navigation">
       <div class="top-row">
-        <a class="back-link" href="../">&larr; Back to BallouT</a>
-        <div class="tab-bar" role="tablist" aria-label="Strategy documents">
-          <button
-            id="btn-tab-business"
-            class="tab-btn"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="tab-business"
-          >2027 Business Strategy</button>
-          <button
-            id="btn-tab-social"
-            class="tab-btn"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="tab-social"
-          >Social Media Playbook</button>
-          <button
-            id="btn-tab-nintendo"
-            class="tab-btn"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="tab-nintendo"
-          >Nintendo Strategy</button>
-          <button
-            id="btn-tab-funding"
-            class="tab-btn"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="tab-funding"
-          >Funding &amp; Events</button>
+        <div class="bar-left">
+          <a class="studio-mini" href="../../">
+            <img src="../../hbd_mark_negative.png" alt="" />
+            <span>Hot Bottle Dog</span>
+          </a>
+          <span class="bar-sep" aria-hidden="true">|</span>
+          <a class="back-link" href="../">&larr; Back to BallouT</a>
         </div>
+
+        <button
+          id="drawer-toggle"
+          class="drawer-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="triangle-drawer"
+        >
+          <svg class="drawer-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2" y="3.5" width="16" height="2.4" rx="1.2" fill="currentColor" />
+            <rect x="2" y="8.8" width="16" height="2.4" rx="1.2" fill="currentColor" />
+            <rect x="2" y="14.1" width="16" height="2.4" rx="1.2" fill="currentColor" />
+          </svg>
+          <span id="drawer-active-label">Playbooks: 2027 Business Strategy</span>
+          <span class="drawer-caret" aria-hidden="true">&#9662;</span>
+        </button>
+      </div>
+
+      <!-- Snooker-Rack Triangles Drawer (each triangle previews its BallouT theme!) -->
+      <div id="triangle-drawer" class="triangle-drawer hidden" role="tablist" aria-label="Strategy playbooks">
+        <button
+          id="btn-tab-business"
+          class="tri-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-business"
+        >
+          <svg class="tri-svg" viewBox="0 0 200 176" aria-hidden="true">
+            <path d="M90 15 Q100 0 110 15 L191 153 Q199 167 183 167 L17 167 Q1 167 9 153 Z" fill="#4a2612" stroke="#c68250" stroke-width="5" />
+            <path d="M93 26 Q100 15 107 26 L177 148 Q183 158 171 158 L29 158 Q17 158 23 148 Z" fill="#0e6b3c" stroke="#2ab46a" stroke-width="3" />
+            <circle cx="100" cy="52" r="9" fill="#d62828" stroke="#180a08" stroke-width="1.5" />
+            <circle cx="90" cy="69" r="9" fill="#ffd54a" stroke="#180a08" stroke-width="1.5" />
+            <circle cx="110" cy="69" r="9" fill="#2f6fe0" stroke="#180a08" stroke-width="1.5" />
+            <text x="100" y="106" class="tri-theme" fill="#d4e6da">Classic Club</text>
+            <text x="100" y="127" class="tri-label" fill="#ffffff">2027 Business</text>
+            <text x="100" y="144" class="tri-label" fill="#ffffff">Strategy</text>
+          </svg>
+        </button>
+
+        <button
+          id="btn-tab-social"
+          class="tri-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-social"
+        >
+          <svg class="tri-svg" viewBox="0 0 200 176" aria-hidden="true">
+            <path d="M90 15 Q100 0 110 15 L191 153 Q199 167 183 167 L17 167 Q1 167 9 153 Z" fill="#2a3442" stroke="#9ab0c6" stroke-width="5" />
+            <path d="M93 26 Q100 15 107 26 L177 148 Q183 158 171 158 L29 158 Q17 158 23 148 Z" fill="#0d2f52" stroke="#2b76b8" stroke-width="3" />
+            <circle cx="100" cy="52" r="9" fill="#a878ff" stroke="#08101c" stroke-width="1.5" />
+            <circle cx="90" cy="69" r="9" fill="#2f6fe0" stroke="#08101c" stroke-width="1.5" />
+            <circle cx="110" cy="69" r="9" fill="#e8f0f8" stroke="#08101c" stroke-width="1.5" />
+            <text x="100" y="106" class="tri-theme" fill="#b4cce4">Midnight Baize</text>
+            <text x="100" y="127" class="tri-label" fill="#ffffff">Social Media</text>
+            <text x="100" y="144" class="tri-label" fill="#ffffff">Playbook</text>
+          </svg>
+        </button>
+
+        <button
+          id="btn-tab-nintendo"
+          class="tri-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-nintendo"
+        >
+          <svg class="tri-svg" viewBox="0 0 200 176" aria-hidden="true">
+            <polygon points="100,6 194,167 6,167" fill="#642c0c" stroke="#e89440" stroke-width="6" stroke-linejoin="miter" />
+            <polygon points="100,22 178,157 22,157" fill="#201458" stroke="#28b848" stroke-width="4" stroke-linejoin="miter" />
+            <rect x="93" y="45" width="14" height="14" fill="#e82030" stroke="#100830" stroke-width="2" />
+            <rect x="82" y="62" width="14" height="14" fill="#1890f8" stroke="#100830" stroke-width="2" />
+            <rect x="104" y="62" width="14" height="14" fill="#28b848" stroke="#100830" stroke-width="2" />
+            <text x="100" y="106" class="tri-theme" fill="#c0b0e8">16-Bit Theme</text>
+            <text x="100" y="127" class="tri-label" fill="#ffffff">Nintendo</text>
+            <text x="100" y="144" class="tri-label" fill="#ffffff">Strategy</text>
+          </svg>
+        </button>
+
+        <button
+          id="btn-tab-funding"
+          class="tri-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-funding"
+        >
+          <svg class="tri-svg" viewBox="0 0 200 176" aria-hidden="true">
+            <path d="M90 15 Q100 0 110 15 L191 153 Q199 167 183 167 L17 167 Q1 167 9 153 Z" fill="#754d20" stroke="#e4ba7a" stroke-width="5" />
+            <path d="M93 26 Q100 15 107 26 L177 148 Q183 158 171 158 L29 158 Q17 158 23 148 Z" fill="#f3e9d2" stroke="#c8b284" stroke-width="3" />
+            <circle cx="100" cy="52" r="9" fill="#8a502c" stroke="#23170e" stroke-width="1.5" />
+            <circle cx="90" cy="69" r="9" fill="#1f8a4c" stroke="#23170e" stroke-width="1.5" />
+            <circle cx="110" cy="69" r="9" fill="#d62828" stroke="#23170e" stroke-width="1.5" />
+            <text x="100" y="106" class="tri-theme" fill="#5a432d">Ivory Salon</text>
+            <text x="100" y="127" class="tri-label" fill="#23170e">Funding &amp;</text>
+            <text x="100" y="144" class="tri-label" fill="#23170e">Events</text>
+          </svg>
+        </button>
       </div>
 
       <div id="nav-business" class="quick-nav">
@@ -537,7 +846,7 @@
     <!-- ========================================================= -->
     <div id="tab-business" role="tabpanel" aria-labelledby="btn-tab-business">
       <header class="hero">
-        <div class="eyebrow">Hot Bottle Dog (Ireland) &middot; Internal Playbook</div>
+        <div class="eyebrow">Classic Club | Hot Bottle Dog (Ireland) | Internal Playbook</div>
         <h1>BallouT &mdash; 2027 Business Strategy &amp; Launch Playbook</h1>
         <div class="meta-pills">
           <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
@@ -548,7 +857,7 @@
         </div>
         <div id="countdown-strip" class="countdown-strip"></div>
         <p class="meta-sub">
-          <strong>Supersedes:</strong> <code>docs/launch-strategy.md</code> &amp; <code>docs/six-week-strategy.md</code> (Aug 2026 mobile-first plans) &middot;
+          <strong>Supersedes:</strong> <code>docs/launch-strategy.md</code> &amp; <code>docs/six-week-strategy.md</code> (Aug 2026 mobile-first plans) |
           <strong>Companion to:</strong> <code>docs/steam-release-plan.md</code>, <code>docs/steam-demo-curation.md</code>, <code>docs/steam-store-page-kit.md</code>
         </p>
       </header>
@@ -949,7 +1258,7 @@
     <!-- ========================================================= -->
     <div id="tab-social" class="hidden" role="tabpanel" aria-labelledby="btn-tab-social">
       <header class="hero">
-        <div class="eyebrow">Hot Bottle Dog &middot; Community &amp; Virality Engine</div>
+        <div class="eyebrow">Midnight Baize | Hot Bottle Dog | Community &amp; Virality Engine</div>
         <h1>BallouT &mdash; Against-the-Grain Social Media Playbook</h1>
         <div class="meta-pills">
           <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
@@ -1213,7 +1522,7 @@
     <!-- ========================================================= -->
     <div id="tab-nintendo" class="hidden" role="tabpanel" aria-labelledby="btn-tab-nintendo">
       <header class="hero">
-        <div class="eyebrow">Hot Bottle Dog &middot; Console Expansion</div>
+        <div class="eyebrow">16-Bit Theme | Hot Bottle Dog | Console Expansion</div>
         <h1>BallouT &mdash; Nintendo Switch &amp; Switch 2 Strategy</h1>
         <div class="meta-pills">
           <span class="pill"><strong>Updated:</strong> Dec 9, 2026</span>
@@ -1314,7 +1623,7 @@
     <!-- ========================================================= -->
     <div id="tab-funding" class="hidden" role="tabpanel" aria-labelledby="btn-tab-funding">
       <header class="hero">
-        <div class="eyebrow">Hot Bottle Dog (Dublin) &middot; Zero-EI Grants &amp; Shoestring Travel</div>
+        <div class="eyebrow">Ivory &amp; Brass | Hot Bottle Dog (Dublin) | Zero-EI Grants &amp; Travel</div>
         <h1>BallouT &mdash; Funding, Grants &amp; Pre-Launch Conference Budget</h1>
         <div class="meta-pills">
           <span class="pill"><strong>Window:</strong> Dec 2026 &rarr; Jul 2027 Release</span>
@@ -1535,7 +1844,7 @@
     </div>
 
     <footer class="doc-footer">
-      Hot Bottle Dog &middot; BallouT 2027 Playbooks &middot; <a href="../">Back to BallouT</a>
+      Hot Bottle Dog | BallouT 2027 Playbooks | <a href="../">Back to BallouT</a>
     </footer>
   </main>
 
@@ -1543,31 +1852,64 @@
     (function () {
       const STORAGE_TASKS_KEY = 'ballout_strategy_tasks_v1';
 
+      const drawerToggle = document.getElementById('drawer-toggle');
+      const triangleDrawer = document.getElementById('triangle-drawer');
+      const drawerActiveLabel = document.getElementById('drawer-active-label');
+
       const tabs = {
         business: {
           btn: document.getElementById('btn-tab-business'),
           panel: document.getElementById('tab-business'),
-          nav: document.getElementById('nav-business')
+          nav: document.getElementById('nav-business'),
+          theme: 'classic',
+          label: '2027 Business Strategy'
         },
         social: {
           btn: document.getElementById('btn-tab-social'),
           panel: document.getElementById('tab-social'),
-          nav: document.getElementById('nav-social')
+          nav: document.getElementById('nav-social'),
+          theme: 'midnight',
+          label: 'Social Media Playbook'
         },
         nintendo: {
           btn: document.getElementById('btn-tab-nintendo'),
           panel: document.getElementById('tab-nintendo'),
-          nav: document.getElementById('nav-nintendo')
+          nav: document.getElementById('nav-nintendo'),
+          theme: 'bit16',
+          label: 'Nintendo Strategy'
         },
         funding: {
           btn: document.getElementById('btn-tab-funding'),
           panel: document.getElementById('tab-funding'),
-          nav: document.getElementById('nav-funding')
+          nav: document.getElementById('nav-funding'),
+          theme: 'ivory',
+          label: 'Funding & Events'
         }
       };
 
+      function setDrawerOpen(open) {
+        if (!drawerToggle || !triangleDrawer) return;
+        drawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        triangleDrawer.classList.toggle('hidden', !open);
+      }
+
+      if (drawerToggle) {
+        drawerToggle.addEventListener('click', function () {
+          const isOpen = drawerToggle.getAttribute('aria-expanded') === 'true';
+          setDrawerOpen(!isOpen);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setDrawerOpen(false);
+      });
+
       function selectTab(name, updateHash) {
         const active = tabs[name] ? name : 'business';
+        document.body.setAttribute('data-theme', tabs[active].theme);
+        if (drawerActiveLabel) {
+          drawerActiveLabel.textContent = 'Playbooks: ' + tabs[active].label;
+        }
         Object.keys(tabs).forEach(function (key) {
           const isSelected = key === active;
           tabs[key].btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -1575,6 +1917,7 @@
           tabs[key].nav.classList.toggle('hidden', !isSelected);
         });
         if (updateHash) {
+          setDrawerOpen(false);
           try {
             history.replaceState(null, '', '#' + active);
           } catch (_) {
