@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#111317" />
+  <title>Hot Bottle Dog — Launch Radar</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       HOT BOTTLE DOG LAUNCH RADAR — LOW-VISION ACCESSIBLE EDITION
+       - Low-glare warm off-white on matte charcoal default
+       - Zero italics, zero animations, huge tap targets, full read-aloud
+       ===================================================================== */
+    :root {
+      --bg-page: #111317;
+      --bg-card: #191d24;
+      --bg-elevated: #222832;
+      --bg-callout: #1f251c;
+      --bg-warn: #2a1e18;
+      --text-main: #f1ede2;
+      --text-strong: #fffbf0;
+      --text-muted: #c7c1b4;
+      --border: #3d4654;
+      --border-strong: #6d7c94;
+      --accent: #f4c452;
+      --accent-text: #111317;
+      --focus-ring: #38bdf8;
+      --ok: #7be098;
+      --warn: #ffaa66;
+      --danger: #ff8080;
+
+      --font-size: 21px;
+      --line-height: 1.68;
+      --letter-spacing: 0.025em;
+      --word-spacing: 0.07em;
+      --col-width: 60ch;
+      --font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+    }
+
+    html[data-theme="amber"] {
+      --bg-page: #080808;
+      --bg-card: #12110d;
+      --bg-elevated: #1c1910;
+      --bg-callout: #1b170b;
+      --bg-warn: #24140a;
+      --text-main: #ffd98a;
+      --text-strong: #ffeaad;
+      --text-muted: #d9b266;
+      --border: #594722;
+      --border-strong: #9c7b38;
+      --accent: #ffb833;
+      --accent-text: #080808;
+      --focus-ring: #ffffff;
+      --ok: #c8e67e;
+      --warn: #ff9944;
+      --danger: #ff7a66;
+    }
+
+    html[data-theme="high-contrast"] {
+      --bg-page: #000000;
+      --bg-card: #0c0c0c;
+      --bg-elevated: #171717;
+      --bg-callout: #121200;
+      --bg-warn: #1f0a00;
+      --text-main: #fff275;
+      --text-strong: #ffffff;
+      --text-muted: #e6db7a;
+      --border: #807830;
+      --border-strong: #fff275;
+      --accent: #fff275;
+      --accent-text: #000000;
+      --focus-ring: #00e5ff;
+      --ok: #7dff9b;
+      --warn: #ffb84d;
+      --danger: #ff6b6b;
+    }
+
+    html[data-theme="sepia"] {
+      --bg-page: #ebe3d0;
+      --bg-card: #f4eedf;
+      --bg-elevated: #e2d8c2;
+      --bg-callout: #e6ecd9;
+      --bg-warn: #f2dfd2;
+      --text-main: #1c1914;
+      --text-strong: #0a0907;
+      --text-muted: #453f34;
+      --border: #a69980;
+      --border-strong: #5c5342;
+      --accent: #1c3d6e;
+      --accent-text: #ffffff;
+      --focus-ring: #b33c00;
+      --ok: #135c2c;
+      --warn: #8c3f00;
+      --danger: #8f1414;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    em, i {
+      font-style: normal !important;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    strong, b {
+      color: var(--text-strong);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring) !important;
+      outline-offset: 3px !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sticky Low-Vision Bar */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-elevated);
+      border-bottom: 3px solid var(--border-strong);
+      padding: 10px 14px;
+    }
+
+    .control-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+
+    .ctrl-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 4px;
+    }
+
+    button.btn, a.btn, select.ctrl-select {
+      min-height: 48px;
+      padding: 8px 14px;
+      font-family: var(--font-family);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-strong);
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button.btn:hover, a.btn:hover, select.ctrl-select:hover {
+      border-color: var(--accent);
+    }
+
+    button.btn.primary, button.btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    button.btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .size-readout {
+      font-size: 17px;
+      font-weight: 700;
+      min-width: 52px;
+      text-align: center;
+      color: var(--text-strong);
+    }
+
+    .mobile-drawer-btn {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .ctrl-label { display: none; }
+      .mobile-drawer-btn { display: inline-flex; }
+      .mobile-collapsible { display: none; width: 100%; }
+      .control-bar.drawer-open .mobile-collapsible { display: flex; }
+      .page-shell { padding: 18px 14px 80px 14px; }
+      .section-block { padding: 18px 16px; }
+    }
+
+    /* Main Column */
+    .page-shell {
+      max-width: var(--col-width);
+      margin: 0 auto;
+      padding: 26px 20px 60px 20px;
+    }
+
+    .doc-header {
+      border-bottom: 3px solid var(--border-strong);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.7em;
+      line-height: 1.25;
+      color: var(--text-strong);
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.32em;
+      line-height: 1.3;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 1.12em;
+      line-height: 1.35;
+      color: var(--text-strong);
+      margin: 22px 0 10px 0;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+    }
+
+    .section-block {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      margin-bottom: 24px;
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .callout {
+      background: var(--bg-callout);
+      border-left: 6px solid var(--ok);
+      border-top: 2px solid var(--border);
+      border-right: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+
+    .callout.warn {
+      background: var(--bg-warn);
+      border-left-color: var(--warn);
+    }
+
+    .callout.err {
+      background: var(--bg-warn);
+      border-left-color: var(--danger);
+    }
+
+    .callout-label {
+      display: block;
+      font-size: 0.8em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ok);
+      margin-bottom: 8px;
+    }
+
+    .callout.warn .callout-label { color: var(--warn); }
+    .callout.err .callout-label { color: var(--danger); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .radar-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .radar-kpi {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-strong);
+      border-top: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .radar-kpi.kpi-ok {
+      border-top-color: var(--ok);
+    }
+
+    .radar-kpi-label {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .radar-kpi-value {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.15;
+    }
+
+    .radar-kpi-sub {
+      font-size: 0.82em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .item-card {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .item-card.priority-top { border-left-color: var(--ok); }
+    .item-card.priority-focus { border-left-color: var(--accent); }
+    .item-card.priority-warn { border-left-color: var(--warn); }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76em;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 2px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.ok { color: var(--ok); }
+    .badge.accent { color: var(--accent); }
+    .badge.warn { color: var(--warn); }
+
+    .meta-line {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .radar-metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88em;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .radar-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .radar-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .radar-field label {
+      font-size: 0.86em;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .radar-input,
+    .radar-select,
+    .radar-textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: var(--font-family);
+      font-size: 0.95em;
+      background: var(--bg-page);
+      color: var(--text-strong);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .radar-textarea {
+      min-height: 84px;
+      line-height: 1.5;
+    }
+
+    .radar-num-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .radar-inline-edit {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radar-utm-preview {
+      padding: 14px 16px;
+      background: var(--bg-page);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84em;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .status-line {
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    body.ruler-on p:hover,
+    body.ruler-on .item-card:hover {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="control-bar" id="control-bar" aria-label="Reading and Accessibility Controls">
+    <div class="control-inner">
+      <div class="ctrl-group" role="group" aria-label="Text Size">
+        <span class="ctrl-label">Text</span>
+        <button class="btn" id="btn-smaller" type="button" aria-label="Decrease text size">A−</button>
+        <span class="size-readout" id="size-readout">21px</span>
+        <button class="btn" id="btn-larger" type="button" aria-label="Increase text size">A+</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Audio Brief Controls">
+        <span class="ctrl-label">Audio</span>
+        <button class="btn primary" id="btn-speak-brief-top" type="button">Read Brief</button>
+        <button class="btn" id="btn-stop-speech" type="button" disabled>Stop</button>
+      </div>
+
+      <button class="btn mobile-drawer-btn" id="btn-mobile-drawer" type="button" aria-expanded="false">Display</button>
+
+      <div class="ctrl-group mobile-collapsible" role="group" aria-label="Theme and Speed">
+        <span class="ctrl-label">Glare</span>
+        <select class="ctrl-select" id="sel-theme" aria-label="Colour and glare theme">
+          <option value="charcoal">Low-Glare Charcoal</option>
+          <option value="amber">Warm Amber / Black</option>
+          <option value="high-contrast">Max Contrast Yellow</option>
+          <option value="sepia">Warm Matte Paper</option>
+        </select>
+        <select class="ctrl-select" id="sel-rate" aria-label="Speech speed">
+          <option value="0.85">0.85×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.2">1.2×</option>
+          <option value="1.4">1.4×</option>
+          <option value="1.6">1.6×</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group mobile-collapsible" role="group" aria-label="Layout">
+        <select class="ctrl-select" id="sel-width" aria-label="Column width">
+          <option value="44ch">Narrow (44ch)</option>
+          <option value="60ch" selected>Comfort (60ch)</option>
+          <option value="78ch">Wide (78ch)</option>
+        </select>
+        <button class="btn" id="btn-spacing" type="button" aria-pressed="false">Extra Spacing</button>
+        <button class="btn" id="btn-ruler" type="button" aria-pressed="false">Focus Box</button>
+      </div>
+
+      <button class="btn hidden" id="btn-logout" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="page-shell" id="main-content">
+    <div class="doc-header">
+      <span class="eyebrow">Hot Bottle Dog Ltd. | Private Studio Dashboard</span>
+      <h1>Launch Radar</h1>
+      <p style="margin-bottom: 0; color: var(--text-muted);">
+        All engagements, social posts, live Bluesky, Discord, BallouT playtest telemetry, and UTM links in one low-vision dashboard.
+      </p>
+    </div>
+
+    <!-- LOADING GATE -->
+    <section class="section-block" id="loading-view">
+      <p style="margin-bottom: 0;">Checking session...</p>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section class="section-block hidden" id="login-view" aria-labelledby="login-heading">
+      <div class="section-top">
+        <h2 id="login-heading">Sign In to Launch Radar</h2>
+      </div>
+      <p>Enter your studio Radar password to unlock live metrics and synced post tracking across your PC and phone.</p>
+      <div class="callout err hidden" id="login-error" role="alert">
+        <span class="callout-label">Sign-In Failed</span>
+        <p id="login-error-text" style="margin-bottom: 0;"></p>
+      </div>
+      <form class="form-stack" id="login-form">
+        <div class="radar-field">
+          <label for="login-password">Password</label>
+          <input class="radar-input" id="login-password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="filter-row" style="margin-bottom: 0;">
+          <button class="btn primary" id="btn-login-submit" type="submit">Sign In</button>
+          <button class="btn" id="btn-toggle-pw" type="button" aria-pressed="false">Show Password</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- AUTHENTICATED DASHBOARD VIEW -->
+    <div class="hidden" id="app-view">
+      <div class="callout">
+        <span class="callout-label">Cloud Synced | PC + Phone</span>
+        <div class="filter-row" style="margin-bottom: 0;">
+          <button class="btn primary" id="btn-refresh" type="button">Refresh All Live Feeds</button>
+          <button class="btn" id="btn-brief" type="button">Read Radar Brief Aloud</button>
+          <a class="btn" href="#sec-log">Log New Post</a>
+          <a class="btn" href="#sec-utm">UTM Builder</a>
+        </div>
+        <div class="status-line" id="radar-status">Loading live data...</div>
+      </div>
+
+      <!-- SECTION 1: LIVE SCOREBOARD -->
+      <section class="section-block" id="sec-scoreboard">
+        <div class="section-top">
+          <h2>1. Live Scoreboard</h2>
+        </div>
+
+        <div class="radar-kpi-grid">
+          <div class="radar-kpi">
+            <div class="radar-kpi-label">Bluesky (@hotbottledog.com)</div>
+            <div class="radar-kpi-value" id="kpi-bsky-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-bsky-sub">Fetching live profile...</div>
+          </div>
+          <div class="radar-kpi kpi-ok">
+            <div class="radar-kpi-label">Discord Community</div>
+            <div class="radar-kpi-value" id="kpi-discord-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-discord-sub">Fetching live server count...</div>
+          </div>
+          <div class="radar-kpi kpi-ok">
+            <div class="radar-kpi-label">BallouT Playtest (30d)</div>
+            <div class="radar-kpi-value" id="kpi-supa-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-supa-sub">Fetching Supabase telemetry...</div>
+          </div>
+          <div class="radar-kpi">
+            <div class="radar-kpi-label">All Tracked Posts</div>
+            <div class="radar-kpi-value" id="kpi-all-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-all-sub">Combined interactions across channels</div>
+          </div>
+          <div class="radar-kpi hidden" id="kpi-itch-card">
+            <div class="radar-kpi-label">itch.io Playtest (Live)</div>
+            <div class="radar-kpi-value" id="kpi-itch-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-itch-sub"></div>
+          </div>
+          <div class="radar-kpi hidden" id="kpi-umami-card">
+            <div class="radar-kpi-label">hotbottledog.com (30d)</div>
+            <div class="radar-kpi-value" id="kpi-umami-val">--</div>
+            <div class="radar-kpi-sub" id="kpi-umami-sub"></div>
+          </div>
+        </div>
+
+        <div id="top-performer-card" class="item-card priority-top hidden" style="margin-top: 12px;"></div>
+        <div id="supa-details-card" class="item-card priority-focus hidden" style="margin-top: 12px;"></div>
+
+        <div id="supa-setup-box" class="callout warn hidden" style="margin-top: 16px;">
+          <span class="callout-label">One-Time Setup for Live BallouT Playtest Stats (60 Seconds)</span>
+          <p style="margin-bottom: 12px;">
+            Your <code>analytics_events</code> table is safely locked. Run our read-only aggregate SQL once in Supabase SQL Editor to display live unique players, sessions, clears, <code>*Par</code> beats, hardest level, and Web vs Windows vs Steam Deck counts right here.
+          </p>
+          <div class="filter-row" style="margin-bottom: 0;">
+            <button class="btn primary" id="btn-copy-sql" type="button">Copy Safe Summary SQL</button>
+            <a class="btn" href="https://supabase.com/dashboard/project/qhfobudsffvvbbpszcrh/sql/new" target="_blank" rel="noopener">Open Supabase SQL Editor</a>
+          </div>
+        </div>
+
+        <h3>Quick 1-Click Dashboards</h3>
+        <div class="filter-row" style="margin-bottom: 0;">
+          <a class="btn" href="https://itch.io/game/summary/5648880" target="_blank" rel="noopener">itch.io Analytics</a>
+          <a class="btn" href="https://cloud.umami.is/" target="_blank" rel="noopener">Umami (hotbottledog.com)</a>
+          <a class="btn" href="https://supabase.com/dashboard/project/qhfobudsffvvbbpszcrh" target="_blank" rel="noopener">BallouT Supabase</a>
+          <a class="btn" href="https://bsky.app/profile/hotbottledog.com" target="_blank" rel="noopener">Bluesky Profile</a>
+          <a class="btn" href="https://hotbottledog.itch.io/ballout-playtest" target="_blank" rel="noopener">Playtest Page</a>
+        </div>
+      </section>
+
+      <!-- SECTION 2: UNIFIED FEED -->
+      <section class="section-block" id="sec-feed">
+        <div class="section-top">
+          <h2>2. All Social Posts (Unified Feed)</h2>
+        </div>
+
+        <div class="filter-row" id="platform-filters" role="group" aria-label="Filter posts by platform">
+          <button class="btn primary filter-btn" type="button" data-filter="all">All</button>
+          <button class="btn filter-btn" type="button" data-filter="bluesky">Bluesky</button>
+          <button class="btn filter-btn" type="button" data-filter="reddit">Reddit</button>
+          <button class="btn filter-btn" type="button" data-filter="discord">Discord</button>
+          <button class="btn filter-btn" type="button" data-filter="linkedin">LinkedIn</button>
+          <button class="btn filter-btn" type="button" data-filter="x">X</button>
+          <button class="btn filter-btn" type="button" data-filter="itch">itch.io</button>
+          <button class="btn filter-btn" type="button" data-filter="youtube">YouTube</button>
+        </div>
+
+        <div class="filter-row" style="align-items: center;">
+          <label for="feed-sort" style="font-size: 0.88em; font-weight: 700;">Sort by:</label>
+          <select class="ctrl-select" id="feed-sort" aria-label="Sort posts">
+            <option value="newest">Newest First</option>
+            <option value="engagement">Highest Engagement</option>
+            <option value="clicks">Most Clicks / Plays</option>
+          </select>
+          <button class="btn" id="btn-reposts" type="button" aria-pressed="false">Show Bluesky Reposts</button>
+        </div>
+
+        <div class="card-stack" id="feed-list">
+          <p style="color: var(--text-muted);">Loading posts...</p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: LOG NEW POST -->
+      <section class="section-block" id="sec-log">
+        <div class="section-top">
+          <h2>3. Log a New Post (Cloud Synced)</h2>
+        </div>
+        <p>Anything you log here saves immediately to Netlify Blobs — visible on both your PC and phone.</p>
+
+        <form class="form-stack" id="log-form">
+          <div class="radar-num-row">
+            <div class="radar-field">
+              <label for="rl-platform">Platform</label>
+              <select class="radar-select" id="rl-platform">
+                <option value="reddit">Reddit</option>
+                <option value="discord">Discord</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="x">X / Twitter</option>
+                <option value="itch">itch.io Devlog / Page</option>
+                <option value="youtube">YouTube</option>
+                <option value="bluesky">Bluesky (Manual Note)</option>
+              </select>
+            </div>
+            <div class="radar-field">
+              <label for="rl-date">Date</label>
+              <input class="radar-input" id="rl-date" type="date" />
+            </div>
+          </div>
+
+          <div class="radar-field">
+            <label for="rl-channel">Community / Subreddit / Server</label>
+            <input class="radar-input" id="rl-channel" type="text" placeholder="e.g. r/SteamDeck, Thinky Games Discord, Ardán Discord" required />
+          </div>
+
+          <div class="radar-field">
+            <label for="rl-title">Post Hook / Title</label>
+            <input class="radar-input" id="rl-title" type="text" placeholder="e.g. 52-level snooker puzzler with 296-clip eyes-closed audio mode" required />
+          </div>
+
+          <div class="radar-num-row">
+            <div class="radar-field">
+              <label for="rl-url">Post URL (optional)</label>
+              <input class="radar-input" id="rl-url" type="url" placeholder="https://..." />
+            </div>
+            <div class="radar-field">
+              <label for="rl-utm">UTM Tag (optional)</label>
+              <input class="radar-input" id="rl-utm" type="text" placeholder="e.g. r_steamdeck" />
+            </div>
+          </div>
+
+          <div class="radar-num-row">
+            <div class="radar-field">
+              <label for="rl-likes">Likes / Upvotes</label>
+              <input class="radar-input" id="rl-likes" type="number" min="0" value="0" />
+            </div>
+            <div class="radar-field">
+              <label for="rl-replies">Replies / Comments</label>
+              <input class="radar-input" id="rl-replies" type="number" min="0" value="0" />
+            </div>
+            <div class="radar-field">
+              <label for="rl-shares">Reposts / Shares</label>
+              <input class="radar-input" id="rl-shares" type="number" min="0" value="0" />
+            </div>
+            <div class="radar-field">
+              <label for="rl-clicks">Clicks / Plays</label>
+              <input class="radar-input" id="rl-clicks" type="number" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="radar-field">
+            <label for="rl-notes">Takeaway / Feedback Notes (optional)</label>
+            <textarea class="radar-textarea" id="rl-notes" placeholder="What angle landed? Any standout player quote or bug spotted?"></textarea>
+          </div>
+
+          <div>
+            <button class="btn primary" id="btn-log-submit" type="submit">Save Post to Cloud Radar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 4: UTM BUILDER -->
+      <section class="section-block" id="sec-utm">
+        <div class="section-top">
+          <h2>4. Tracked Link (UTM) Builder</h2>
+        </div>
+        <p>Tag links before posting so <strong>Umami</strong> and <strong>itch.io Analytics</strong> show which exact post drove players.</p>
+
+        <div class="form-stack">
+          <div class="radar-field">
+            <label for="utm-dest">Destination URL</label>
+            <select class="radar-select" id="utm-dest">
+              <option value="https://hotbottledog.itch.io/ballout-playtest">itch.io Playtest (hotbottledog.itch.io/ballout-playtest)</option>
+              <option value="https://hotbottledog.com/ballout/">Website BallouT Page (hotbottledog.com/ballout/)</option>
+              <option value="https://hotbottledog.com/">Studio Homepage (hotbottledog.com)</option>
+              <option value="custom">Custom URL...</option>
+            </select>
+          </div>
+
+          <div class="radar-field hidden" id="utm-custom-wrap">
+            <label for="utm-custom">Custom Destination URL</label>
+            <input class="radar-input" id="utm-custom" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="radar-num-row">
+            <div class="radar-field">
+              <label for="utm-source">Platform (utm_source)</label>
+              <select class="radar-select" id="utm-source">
+                <option value="discord">discord</option>
+                <option value="reddit">reddit</option>
+                <option value="bluesky">bluesky</option>
+                <option value="linkedin">linkedin</option>
+                <option value="x">x</option>
+                <option value="youtube">youtube</option>
+                <option value="itch">itch</option>
+              </select>
+            </div>
+            <div class="radar-field">
+              <label for="utm-content">Community / Post Slug (utm_content)</label>
+              <input class="radar-input" id="utm-content" type="text" value="thinky_games" placeholder="e.g. r_steamdeck, thinky_games" />
+            </div>
+            <div class="radar-field">
+              <label for="utm-campaign">Campaign (utm_campaign)</label>
+              <input class="radar-input" id="utm-campaign" type="text" value="playtest_v022" />
+            </div>
+          </div>
+
+          <div class="radar-utm-preview" id="utm-preview"></div>
+
+          <div class="filter-row" style="margin-bottom: 0;">
+            <button class="btn primary" id="btn-copy-utm" type="button">Copy Tracked Link</button>
+            <button class="btn" id="btn-utm-to-log" type="button">Prefill Post Log Above</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CHANNEL BREAKDOWN & SETTINGS -->
+      <section class="section-block" id="sec-channels">
+        <div class="section-top">
+          <h2>5. Channel Breakdown &amp; Settings</h2>
+        </div>
+
+        <div class="card-stack" id="channel-breakdown"></div>
+
+        <h3>Bluesky Handles &amp; Backups</h3>
+        <div class="form-stack">
+          <div class="radar-field">
+            <label for="handles-input">Bluesky Handles to Track (comma-separated)</label>
+            <input class="radar-input" id="handles-input" type="text" value="hotbottledog.com" />
+          </div>
+          <div class="filter-row" style="margin-bottom: 0;">
+            <button class="btn primary" id="btn-save-handles" type="button">Save Handles &amp; Refresh</button>
+            <button class="btn" id="btn-export-json" type="button">Export JSON Backup</button>
+            <button class="btn" id="btn-import-json" type="button">Import JSON Backup</button>
+            <input type="file" id="import-file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var PREF = {
+        size: 'hbd-radar-size',
+        theme: 'hbd-radar-theme',
+        width: 'hbd-radar-width',
+        spacing: 'hbd-radar-spacing',
+        ruler: 'hbd-radar-ruler',
+        rate: 'hbd-radar-rate'
+      };
+
+      var SUPA_RPC_SQL = [
+        '-- BallouT Launch Radar — Safe Read-Only Aggregate Summary RPC',
+        'create or replace function public.get_ballout_radar_summary(days_back int default 30)',
+        'returns jsonb language sql security definer set search_path = public as $$',
+        'with win as (select * from public.analytics_events where ts >= now() - make_interval(days => greatest(1, least(coalesce(days_back, 30), 365)))),',
+        "platform_counts as (select coalesce(nullif(platform, ''), nullif(props ->> 'platform', ''), 'Unknown') as plat, count(distinct install_id) as players from win group by 1),",
+        "level_rollup as (select round((nullif(props ->> 'level_id', ''))::numeric)::int as level_id, max(props ->> 'title') as title, count(*) filter (where event = 'level_start') as starts, count(*) filter (where event = 'level_clear') as clears, count(*) filter (where event = 'level_fail') as fails, round(100.0 * count(*) filter (where event = 'level_clear') / nullif(count(*) filter (where event = 'level_start'), 0), 1) as clear_rate_pct from win where event in ('level_start', 'level_clear', 'level_fail') and coalesce(round((nullif(props ->> 'level_id', ''))::numeric)::int, 0) > 0 group by 1),",
+        'hardest as (select level_id, title, starts, clears, fails, clear_rate_pct from level_rollup where starts >= 2 order by fails desc, clear_rate_pct asc nulls last, starts desc limit 1),',
+        'most_played as (select level_id, title, starts, clears, fails, clear_rate_pct from level_rollup order by starts desc, clears desc limit 1),',
+        "top_mech as (select stat_id, total from public.analytics_stats_totals where stat_id not in ('tiles_traversed', 'balls_potted', 'retries', 'undos', 'celebrations') and total > 0 order by total desc limit 4)",
+        "select jsonb_build_object('generated_at', now(), 'window_days', greatest(1, least(coalesce(days_back, 30), 365)), 'unique_players', (select count(distinct install_id) from win), 'total_sessions', (select count(distinct session) from win where coalesce(session, '') <> ''), 'total_events', (select count(*) from win), 'last_event_at', (select max(ts) from win), 'level_starts', (select count(*) from win where event = 'level_start'), 'level_clears', (select count(*) from win where event = 'level_clear'), 'level_fails', (select count(*) from win where event = 'level_fail'), 'under_par_beats', (select count(*) from win where event in ('level_clear', 'daily_leg_clear') and nullif(props ->> 'moves', '') is not null and nullif(props ->> 'par_3', '') is not null and round((props ->> 'moves')::numeric)::int < round((props ->> 'par_3')::numeric)::int), 'platforms', coalesce((select jsonb_object_agg(plat, players) from platform_counts), '{}'::jsonb), 'hardest_level', (select to_jsonb(hardest) from hardest), 'most_played_level', (select to_jsonb(most_played) from most_played), 'top_mechanics', coalesce((select jsonb_agg(jsonb_build_object('stat', stat_id, 'total', total)) from top_mech), '[]'::jsonb));",
+        '$$;',
+        'revoke all on function public.get_ballout_radar_summary(int) from public;',
+        'grant execute on function public.get_ballout_radar_summary(int) to anon, authenticated;'
+      ].join('\n');
+
+      var PLATFORM_LABELS = {
+        bluesky: 'Bluesky',
+        reddit: 'Reddit',
+        discord: 'Discord',
+        linkedin: 'LinkedIn',
+        x: 'X',
+        itch: 'itch.io',
+        youtube: 'YouTube'
+      };
+
+      var root = document.documentElement;
+      var body = document.body;
+      var synth = null;
+      try { synth = window.speechSynthesis || null; } catch (e) {}
+
+      function safeGet(k, fb) {
+        try { var v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtNum(n) {
+        try { return Number(n || 0).toLocaleString(); } catch (e) { return String(n || 0); }
+      }
+      function copyText(txt, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, function () {});
+          return;
+        }
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (done) done();
+      }
+
+      // ---------- VISUAL PREFS ----------
+      var fontSize = Math.max(18, Math.min(40, parseInt(safeGet(PREF.size, '21'), 10) || 21));
+      var sizeReadout = document.getElementById('size-readout');
+      function applySize(px) {
+        fontSize = Math.max(18, Math.min(40, px));
+        root.style.setProperty('--font-size', fontSize + 'px');
+        sizeReadout.textContent = fontSize + 'px';
+        safeSet(PREF.size, String(fontSize));
+      }
+      applySize(fontSize);
+      document.getElementById('btn-smaller').addEventListener('click', function () { applySize(fontSize - 2); });
+      document.getElementById('btn-larger').addEventListener('click', function () { applySize(fontSize + 2); });
+
+      var selTheme = document.getElementById('sel-theme');
+      selTheme.value = safeGet(PREF.theme, 'charcoal');
+      root.setAttribute('data-theme', selTheme.value);
+      selTheme.addEventListener('change', function () {
+        root.setAttribute('data-theme', selTheme.value);
+        safeSet(PREF.theme, selTheme.value);
+      });
+
+      var selRate = document.getElementById('sel-rate');
+      selRate.value = safeGet(PREF.rate, '1');
+      selRate.addEventListener('change', function () { safeSet(PREF.rate, selRate.value); });
+
+      var selWidth = document.getElementById('sel-width');
+      selWidth.value = safeGet(PREF.width, '60ch');
+      root.style.setProperty('--col-width', selWidth.value);
+      selWidth.addEventListener('change', function () {
+        root.style.setProperty('--col-width', selWidth.value);
+        safeSet(PREF.width, selWidth.value);
+      });
+
+      var btnSpacing = document.getElementById('btn-spacing');
+      var extraSpacing = safeGet(PREF.spacing, '0') === '1';
+      function applySpacing(on) {
+        extraSpacing = on;
+        root.style.setProperty('--line-height', on ? '2.02' : '1.68');
+        root.style.setProperty('--letter-spacing', on ? '0.055em' : '0.025em');
+        root.style.setProperty('--word-spacing', on ? '0.16em' : '0.07em');
+        btnSpacing.setAttribute('aria-pressed', on ? 'true' : 'false');
+        safeSet(PREF.spacing, on ? '1' : '0');
+      }
+      applySpacing(extraSpacing);
+      btnSpacing.addEventListener('click', function () { applySpacing(!extraSpacing); });
+
+      var btnRuler = document.getElementById('btn-ruler');
+      var rulerOn = safeGet(PREF.ruler, '0') === '1';
+      function applyRuler(on) {
+        rulerOn = on;
+        body.classList.toggle('ruler-on', on);
+        btnRuler.setAttribute('aria-pressed', on ? 'true' : 'false');
+        safeSet(PREF.ruler, on ? '1' : '0');
+      }
+      applyRuler(rulerOn);
+      btnRuler.addEventListener('click', function () { applyRuler(!rulerOn); });
+
+      var controlBar = document.getElementById('control-bar');
+      var btnMobileDrawer = document.getElementById('btn-mobile-drawer');
+      btnMobileDrawer.addEventListener('click', function () {
+        var open = controlBar.classList.toggle('drawer-open');
+        btnMobileDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btnMobileDrawer.classList.toggle('primary', open);
+      });
+
+      // ---------- AUDIO BRIEF ----------
+      var btnStopSpeech = document.getElementById('btn-stop-speech');
+      function stopSpeech() {
+        try { if (synth) synth.cancel(); } catch (e) {}
+        btnStopSpeech.disabled = true;
+      }
+      btnStopSpeech.addEventListener('click', stopSpeech);
+
+      // ---------- STATE ----------
+      var loadingView = document.getElementById('loading-view');
+      var loginView = document.getElementById('login-view');
+      var appView = document.getElementById('app-view');
+      var btnLogout = document.getElementById('btn-logout');
+      var loginError = document.getElementById('login-error');
+      var loginErrorText = document.getElementById('login-error-text');
+      var loginPwInput = document.getElementById('login-password');
+      var statusEl = document.getElementById('radar-status');
+
+      var dashboardData = null;
+      var activeFilter = 'all';
+      var showReposts = false;
+      var editingId = null;
+
+      document.getElementById('rl-date').value = new Date().toISOString().slice(0, 10);
+
+      function showView(which) {
+        loadingView.classList.toggle('hidden', which !== 'loading');
+        loginView.classList.toggle('hidden', which !== 'login');
+        appView.classList.toggle('hidden', which !== 'app');
+        btnLogout.classList.toggle('hidden', which !== 'app');
+      }
+
+      // ---------- AUTH ----------
+      function apiFetch(path, opts) {
+        var cfg = Object.assign({ credentials: 'same-origin' }, opts || {});
+        return fetch('/api/radar/' + path, cfg);
+      }
+
+      document.getElementById('btn-toggle-pw').addEventListener('click', function () {
+        var showing = loginPwInput.type === 'text';
+        loginPwInput.type = showing ? 'password' : 'text';
+        this.setAttribute('aria-pressed', showing ? 'false' : 'true');
+        this.textContent = showing ? 'Show Password' : 'Hide Password';
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        var btn = document.getElementById('btn-login-submit');
+        btn.disabled = true;
+        btn.textContent = 'Signing In...';
+        apiFetch('login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: loginPwInput.value })
+        }).then(function (res) {
+          return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+        }).then(function (r) {
+          btn.disabled = false;
+          btn.textContent = 'Sign In';
+          if (!r.ok) {
+            loginErrorText.textContent = (r.body && r.body.error) || 'Incorrect password.';
+            loginError.classList.remove('hidden');
+            loginPwInput.focus();
+            return;
+          }
+          loginPwInput.value = '';
+          showView('app');
+          loadDashboard();
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Sign In';
+          loginErrorText.textContent = 'Network error. Please try again.';
+          loginError.classList.remove('hidden');
+        });
+      });
+
+      btnLogout.addEventListener('click', function () {
+        stopSpeech();
+        apiFetch('logout', { method: 'POST' }).then(function () {
+          dashboardData = null;
+          showView('login');
+          loginPwInput.focus();
+        });
+      });
+
+      // ---------- RENDERING ----------
+      function getUnifiedPosts() {
+        if (!dashboardData) return [];
+        var bskyPosts = ((dashboardData.bluesky && dashboardData.bluesky.posts) || [])
+          .filter(function (p) { return showReposts || !p.isRepost; })
+          .map(function (p) {
+            return {
+              id: p.id,
+              live: true,
+              platform: 'bluesky',
+              channel: '@' + p.handle + (p.isRepost ? ' (Repost)' : ''),
+              title: p.text || '(Media / Link post)',
+              url: p.url,
+              utm: '',
+              date: p.date,
+              ts: p.ts || 0,
+              likes: p.likes || 0,
+              replies: p.replies || 0,
+              shares: (p.reposts || 0) + (p.quotes || 0),
+              clicks: 0,
+              notes: p.isRepost ? 'Reposted on Bluesky' : ''
+            };
+          });
+
+        var manual = (dashboardData.posts || []).map(function (p) {
+          return {
+            id: p.id,
+            live: false,
+            platform: p.platform || 'reddit',
+            channel: p.channel || '',
+            title: p.title || '',
+            url: p.url || '',
+            utm: p.utm || '',
+            date: p.date || '',
+            ts: new Date((p.date || '2026-12-18') + 'T12:00:00Z').getTime() || 0,
+            likes: Number(p.likes) || 0,
+            replies: Number(p.replies) || 0,
+            shares: Number(p.shares) || 0,
+            clicks: Number(p.clicks) || 0,
+            notes: p.notes || ''
+          };
+        });
+
+        return bskyPosts.concat(manual);
+      }
+
+      function engScore(p) {
+        return (p.likes || 0) + (p.replies || 0) + (p.shares || 0);
+      }
+
+      function renderScoreboard() {
+        if (!dashboardData) return;
+
+        // Bluesky
+        var profiles = (dashboardData.bluesky && dashboardData.bluesky.profiles) || [];
+        var origBsky = ((dashboardData.bluesky && dashboardData.bluesky.posts) || []).filter(function (p) { return !p.isRepost; });
+        if (profiles.length) {
+          var followers = profiles.reduce(function (s, x) { return s + (x.followersCount || 0); }, 0);
+          var totalPosts = profiles.reduce(function (s, x) { return s + (x.postsCount || 0); }, 0);
+          var rLikes = origBsky.reduce(function (s, x) { return s + (x.likes || 0); }, 0);
+          var rReposts = origBsky.reduce(function (s, x) { return s + (x.reposts || 0) + (x.quotes || 0); }, 0);
+          var rReplies = origBsky.reduce(function (s, x) { return s + (x.replies || 0); }, 0);
+          document.getElementById('kpi-bsky-val').textContent = fmtNum(followers) + ' followers';
+          document.getElementById('kpi-bsky-sub').textContent = fmtNum(totalPosts) + ' total posts | Last ' + origBsky.length + ': ' + fmtNum(rLikes) + ' likes | ' + fmtNum(rReposts) + ' reposts | ' + fmtNum(rReplies) + ' replies';
+        } else {
+          document.getElementById('kpi-bsky-val').textContent = 'Unavailable';
+          document.getElementById('kpi-bsky-sub').textContent = 'Could not reach Bluesky public API';
+        }
+
+        // Discord
+        var disc = dashboardData.discord || {};
+        if (disc.ok) {
+          document.getElementById('kpi-discord-val').textContent = fmtNum(disc.members) + ' members';
+          document.getElementById('kpi-discord-sub').textContent = fmtNum(disc.online) + ' online now | ' + (disc.name || 'Hot Bottle Dog Discord');
+        } else if (!disc.configured) {
+          document.getElementById('kpi-discord-val').textContent = 'Not Linked';
+          document.getElementById('kpi-discord-sub').textContent = 'Add DISCORD_BOT_TOKEN in Netlify env vars to show live members';
+        } else {
+          document.getElementById('kpi-discord-val').textContent = 'Check Bot';
+          document.getElementById('kpi-discord-sub').textContent = 'Discord API returned status ' + (disc.status || 'error');
+        }
+
+        // BallouT Supabase
+        var supa = dashboardData.supabase || {};
+        var supaDetails = document.getElementById('supa-details-card');
+        var supaSetup = document.getElementById('supa-setup-box');
+        if (supa.ok && supa.data) {
+          var sd = supa.data;
+          document.getElementById('kpi-supa-val').textContent = fmtNum(sd.unique_players) + ' players';
+          document.getElementById('kpi-supa-sub').textContent = fmtNum(sd.total_sessions) + ' sessions | ' + fmtNum(sd.level_clears) + ' clears | ' + fmtNum(sd.under_par_beats) + ' *Par beats';
+          supaSetup.classList.add('hidden');
+          supaDetails.classList.remove('hidden');
+
+          var plats = Object.keys(sd.platforms || {}).map(function (k) { return k + ': ' + fmtNum(sd.platforms[k]); }).join(' | ');
+          var hard = sd.hardest_level;
+          var hardTxt = hard ? ('Level ' + hard.level_id + ' (' + (hard.title || 'Untitled') + ') — ' + hard.fails + ' fails, ' + (hard.clear_rate_pct != null ? hard.clear_rate_pct : '?') + '% clear rate') : 'Need more runs yet';
+          var mechTxt = (sd.top_mechanics || []).map(function (m) { return String(m.stat || '').replace(/_/g, ' ') + ': ' + fmtNum(m.total); }).join(' | ');
+          supaDetails.innerHTML =
+            '<div class="card-head"><span class="card-title">BallouT Playtest Telemetry (Last ' + (sd.window_days || 30) + ' Days)</span><span class="badge ok">LIVE SUPABASE</span></div>' +
+            '<p style="margin-bottom: 8px;"><strong>Platforms:</strong> ' + esc(plats || 'No platform rows yet') + '</p>' +
+            '<p style="margin-bottom: 8px;"><strong>Hardest Table:</strong> ' + esc(hardTxt) + '</p>' +
+            '<p style="margin-bottom: 0;"><strong>Top Mechanics:</strong> ' + esc(mechTxt || 'None yet') + '</p>';
+        } else if (supa.setupNeeded) {
+          document.getElementById('kpi-supa-val').textContent = '1-Min Setup';
+          document.getElementById('kpi-supa-sub').textContent = 'Paste the safe summary SQL into Supabase once to unlock live stats';
+          supaDetails.classList.add('hidden');
+          supaSetup.classList.remove('hidden');
+        } else {
+          document.getElementById('kpi-supa-val').textContent = '--';
+          document.getElementById('kpi-supa-sub').textContent = 'Telemetry temporarily unreachable';
+          supaDetails.classList.add('hidden');
+          supaSetup.classList.add('hidden');
+        }
+
+        // Optional itch.io
+        var itch = dashboardData.itch || {};
+        var itchCard = document.getElementById('kpi-itch-card');
+        if (itch.configured && itch.ok && itch.found) {
+          itchCard.classList.remove('hidden');
+          document.getElementById('kpi-itch-val').textContent = fmtNum(itch.views) + ' views';
+          document.getElementById('kpi-itch-sub').textContent = fmtNum(itch.downloads) + ' downloads | ' + (itch.title || 'BallouT Playtest');
+        } else {
+          itchCard.classList.add('hidden');
+        }
+
+        // Optional Umami
+        var umami = dashboardData.umami || {};
+        var umamiCard = document.getElementById('kpi-umami-card');
+        if (umami.configured && umami.ok) {
+          umamiCard.classList.remove('hidden');
+          document.getElementById('kpi-umami-val').textContent = fmtNum(umami.visitors) + ' visitors';
+          document.getElementById('kpi-umami-sub').textContent = fmtNum(umami.pageviews) + ' pageviews | ' + fmtNum(umami.visits) + ' visits';
+        } else {
+          umamiCard.classList.add('hidden');
+        }
+
+        // All Tracked Posts + Top Performer
+        var all = getUnifiedPosts();
+        var totalEng = all.reduce(function (s, p) { return s + engScore(p); }, 0);
+        var totalClicks = all.reduce(function (s, p) { return s + (p.clicks || 0); }, 0);
+        document.getElementById('kpi-all-val').textContent = fmtNum(totalEng) + ' actions';
+        document.getElementById('kpi-all-sub').textContent = fmtNum(all.length) + ' posts | ' + fmtNum(totalClicks) + ' logged clicks / plays';
+
+        var topCard = document.getElementById('top-performer-card');
+        var top = all.slice().sort(function (a, b) { return engScore(b) - engScore(a); })[0];
+        if (top && engScore(top) > 0) {
+          topCard.classList.remove('hidden');
+          var snip = top.title.length > 120 ? top.title.slice(0, 120) + '...' : top.title;
+          topCard.innerHTML =
+            '<div class="card-head"><span class="card-title">Top Performing Post: ' + esc(top.channel || PLATFORM_LABELS[top.platform] || top.platform) + '</span><span class="badge ok">' + fmtNum(engScore(top)) + ' ACTIONS</span></div>' +
+            '<p style="margin-bottom: 0;">' + esc(snip) + '</p>';
+        } else {
+          topCard.classList.add('hidden');
+        }
+      }
+
+      function renderFeed() {
+        var listEl = document.getElementById('feed-list');
+        var sortBy = document.getElementById('feed-sort').value;
+        var items = getUnifiedPosts().filter(function (p) { return activeFilter === 'all' || p.platform === activeFilter; });
+
+        if (sortBy === 'engagement') {
+          items.sort(function (a, b) { return (engScore(b) - engScore(a)) || (b.ts - a.ts); });
+        } else if (sortBy === 'clicks') {
+          items.sort(function (a, b) { return ((b.clicks || 0) - (a.clicks || 0)) || (engScore(b) - engScore(a)); });
+        } else {
+          items.sort(function (a, b) { return b.ts - a.ts; });
+        }
+
+        if (!items.length) {
+          listEl.innerHTML = '<p style="color: var(--text-muted);">No posts match this filter yet.</p>';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (p) {
+          var pLabel = PLATFORM_LABELS[p.platform] || p.platform;
+          var badgeClass = p.live ? 'ok' : (p.platform === 'reddit' ? 'warn' : 'accent');
+          var cardClass = p.live ? 'priority-top' : 'priority-focus';
+          var likeWord = p.platform === 'reddit' ? 'upvotes' : 'likes';
+          var replyWord = p.platform === 'reddit' ? 'comments' : 'replies';
+          var shareWord = p.platform === 'bluesky' ? 'reposts' : 'shares';
+          var metrics = [
+            fmtNum(p.likes) + ' ' + likeWord,
+            fmtNum(p.replies) + ' ' + replyWord,
+            fmtNum(p.shares) + ' ' + shareWord
+          ];
+          if (!p.live || p.clicks > 0) metrics.push(fmtNum(p.clicks) + ' clicks / plays');
+
+          var editHtml = '';
+          if (!p.live && editingId === p.id) {
+            editHtml =
+              '<div class="radar-inline-edit" data-edit-box="' + esc(p.id) + '">' +
+                '<div class="radar-num-row">' +
+                  '<div class="radar-field"><label>Likes / Upvotes</label><input class="radar-input" type="number" min="0" data-ef="likes" value="' + p.likes + '" /></div>' +
+                  '<div class="radar-field"><label>Replies / Comments</label><input class="radar-input" type="number" min="0" data-ef="replies" value="' + p.replies + '" /></div>' +
+                  '<div class="radar-field"><label>Shares / Reposts</label><input class="radar-input" type="number" min="0" data-ef="shares" value="' + p.shares + '" /></div>' +
+                  '<div class="radar-field"><label>Clicks / Plays</label><input class="radar-input" type="number" min="0" data-ef="clicks" value="' + p.clicks + '" /></div>' +
+                '</div>' +
+                '<div class="radar-field"><label>Post URL</label><input class="radar-input" type="url" data-ef="url" value="' + esc(p.url) + '" /></div>' +
+                '<div class="radar-field"><label>Notes</label><textarea class="radar-textarea" data-ef="notes">' + esc(p.notes) + '</textarea></div>' +
+                '<div class="radar-card-actions">' +
+                  '<button class="btn primary" type="button" data-save-edit="' + esc(p.id) + '">Save to Cloud</button>' +
+                  '<button class="btn" type="button" data-cancel-edit="1">Cancel</button>' +
+                '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="item-card ' + cardClass + '">' +
+              '<div class="card-head">' +
+                '<span class="card-title">' + esc(p.channel || pLabel) + '</span>' +
+                '<span class="badge ' + badgeClass + '">' + esc(pLabel + (p.live ? ' LIVE' : '')) + '</span>' +
+              '</div>' +
+              '<div class="meta-line">' + esc(p.date || '') + (p.utm ? ' | UTM: ' + esc(p.utm) : '') + '</div>' +
+              '<p style="margin-bottom: 8px; white-space: pre-wrap;">' + esc(p.title) + '</p>' +
+              '<div class="radar-metrics-bar">' + esc(metrics.join(' | ')) + '</div>' +
+              (p.notes ? '<p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 8px;"><strong>Note:</strong> ' + esc(p.notes) + '</p>' : '') +
+              '<div class="radar-card-actions">' +
+                (p.url ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">Open Post</a>' : '') +
+                (!p.live ? '<button class="btn" type="button" data-open-edit="' + esc(p.id) + '">Update Numbers</button>' : '') +
+                (!p.live ? '<button class="btn" type="button" data-del-post="' + esc(p.id) + '">Remove</button>' : '') +
+              '</div>' +
+              editHtml +
+            '</article>'
+          );
+        }).join('');
+
+        Array.prototype.slice.call(listEl.querySelectorAll('[data-open-edit]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-open-edit');
+            editingId = (editingId === id) ? null : id;
+            renderFeed();
+          });
+        });
+
+        Array.prototype.slice.call(listEl.querySelectorAll('[data-cancel-edit]')).forEach(function (btn) {
+          btn.addEventListener('click', function () { editingId = null; renderFeed(); });
+        });
+
+        Array.prototype.slice.call(listEl.querySelectorAll('[data-save-edit]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-save-edit');
+            var box = listEl.querySelector('[data-edit-box="' + id + '"]');
+            if (!box) return;
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            apiFetch('posts', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                id: id,
+                likes: parseInt(box.querySelector('[data-ef="likes"]').value, 10) || 0,
+                replies: parseInt(box.querySelector('[data-ef="replies"]').value, 10) || 0,
+                shares: parseInt(box.querySelector('[data-ef="shares"]').value, 10) || 0,
+                clicks: parseInt(box.querySelector('[data-ef="clicks"]').value, 10) || 0,
+                url: box.querySelector('[data-ef="url"]').value.trim(),
+                notes: box.querySelector('[data-ef="notes"]').value.trim()
+              })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              if (res && Array.isArray(res.posts)) {
+                dashboardData.posts = res.posts;
+              }
+              editingId = null;
+              renderAll();
+            });
+          });
+        });
+
+        Array.prototype.slice.call(listEl.querySelectorAll('[data-del-post]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-del-post');
+            btn.disabled = true;
+            apiFetch('posts?id=' + encodeURIComponent(id), { method: 'DELETE' })
+              .then(function (r) { return r.json(); })
+              .then(function (res) {
+                if (res && Array.isArray(res.posts)) dashboardData.posts = res.posts;
+                if (editingId === id) editingId = null;
+                renderAll();
+              });
+          });
+        });
+      }
+
+      function renderBreakdown() {
+        var el = document.getElementById('channel-breakdown');
+        var all = getUnifiedPosts();
+        var map = {};
+        all.forEach(function (p) {
+          if (!map[p.platform]) map[p.platform] = { platform: p.platform, count: 0, likes: 0, replies: 0, shares: 0, clicks: 0 };
+          var g = map[p.platform];
+          g.count += 1;
+          g.likes += p.likes || 0;
+          g.replies += p.replies || 0;
+          g.shares += p.shares || 0;
+          g.clicks += p.clicks || 0;
+        });
+        var rows = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          return (b.likes + b.replies + b.shares + b.clicks) - (a.likes + a.replies + a.shares + a.clicks);
+        });
+        if (!rows.length) {
+          el.innerHTML = '<p style="color: var(--text-muted);">No posts tracked yet.</p>';
+          return;
+        }
+        el.innerHTML = rows.map(function (r) {
+          var total = r.likes + r.replies + r.shares;
+          return (
+            '<div class="item-card priority-focus">' +
+              '<div class="card-head">' +
+                '<span class="card-title">' + esc(PLATFORM_LABELS[r.platform] || r.platform) + '</span>' +
+                '<span class="badge accent">' + fmtNum(r.count) + ' posts</span>' +
+              '</div>' +
+              '<div class="radar-metrics-bar" style="margin-bottom: 0;">' +
+                fmtNum(total) + ' actions | ' + fmtNum(r.likes) + ' likes/upvotes | ' + fmtNum(r.replies) + ' replies | ' + fmtNum(r.shares) + ' shares | ' + fmtNum(r.clicks) + ' clicks/plays' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderScoreboard();
+        renderFeed();
+        renderBreakdown();
+      }
+
+      function loadDashboard() {
+        statusEl.textContent = 'Refreshing Bluesky, Discord, BallouT telemetry, and cloud posts...';
+        apiFetch('dashboard').then(function (res) {
+          if (res.status === 401) {
+            showView('login');
+            return null;
+          }
+          return res.json();
+        }).then(function (data) {
+          if (!data) return;
+          dashboardData = data;
+          var handles = (data.settings && data.settings.handles) || ['hotbottledog.com'];
+          document.getElementById('handles-input').value = handles.join(', ');
+          renderAll();
+          var t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          var flags = [
+            'Updated ' + t,
+            (data.bluesky && data.bluesky.ok) ? 'Bluesky Live' : 'Bluesky Offline',
+            (data.discord && data.discord.ok) ? 'Discord Live' : 'Discord N/A',
+            (data.supabase && data.supabase.ok) ? 'Telemetry Live' : 'Telemetry Pending SQL',
+            'Cloud Synced'
+          ];
+          statusEl.textContent = flags.join(' | ');
+        }).catch(function () {
+          statusEl.textContent = 'Could not reach Radar API. Try Refresh again.';
+        });
+      }
+
+      function speakBrief() {
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+          alert('Speech synthesis is not supported in this browser.');
+          return;
+        }
+        stopSpeech();
+        if (!dashboardData) {
+          var u0 = new SpeechSynthesisUtterance('Please sign in to Launch Radar first.');
+          synth.speak(u0);
+          return;
+        }
+        var parts = ['Hot Bottle Dog Launch Radar briefing.'];
+        var profiles = (dashboardData.bluesky && dashboardData.bluesky.profiles) || [];
+        if (profiles.length) {
+          var followers = profiles.reduce(function (s, x) { return s + (x.followersCount || 0); }, 0);
+          var orig = ((dashboardData.bluesky && dashboardData.bluesky.posts) || []).filter(function (p) { return !p.isRepost; });
+          var likes = orig.reduce(function (s, x) { return s + (x.likes || 0); }, 0);
+          var reposts = orig.reduce(function (s, x) { return s + (x.reposts || 0); }, 0);
+          parts.push('Bluesky has ' + followers + ' followers, with ' + likes + ' likes and ' + reposts + ' reposts across your last ' + orig.length + ' posts.');
+        }
+        if (dashboardData.discord && dashboardData.discord.ok) {
+          parts.push('Your Discord server has ' + dashboardData.discord.members + ' members with ' + dashboardData.discord.online + ' online right now.');
+        }
+        if (dashboardData.supabase && dashboardData.supabase.ok && dashboardData.supabase.data) {
+          var sd = dashboardData.supabase.data;
+          parts.push('BallouT playtest shows ' + sd.unique_players + ' unique players, ' + sd.level_clears + ' level clears, and ' + sd.under_par_beats + ' star par beats.');
+          if (sd.hardest_level) parts.push('Hardest table so far is Level ' + sd.hardest_level.level_id + ', ' + (sd.hardest_level.title || '') + '.');
+        }
+        var all = getUnifiedPosts();
+        var top = all.slice().sort(function (a, b) { return engScore(b) - engScore(a); })[0];
+        if (top && engScore(top) > 0) {
+          parts.push('Top performing post is on ' + (PLATFORM_LABELS[top.platform] || top.platform) + ' in ' + (top.channel || 'your feed') + ' with ' + engScore(top) + ' total interactions.');
+        }
+        var u = new SpeechSynthesisUtterance(parts.join(' '));
+        u.rate = parseFloat(selRate.value) || 1.0;
+        u.onend = stopSpeech;
+        u.onerror = stopSpeech;
+        btnStopSpeech.disabled = false;
+        synth.speak(u);
+      }
+
+      document.getElementById('btn-refresh').addEventListener('click', loadDashboard);
+      document.getElementById('btn-brief').addEventListener('click', speakBrief);
+      document.getElementById('btn-speak-brief-top').addEventListener('click', speakBrief);
+
+      // Filters & Sort
+      Array.prototype.slice.call(document.querySelectorAll('.filter-btn')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          Array.prototype.slice.call(document.querySelectorAll('.filter-btn')).forEach(function (b) {
+            b.classList.toggle('primary', b === btn);
+          });
+          renderFeed();
+        });
+      });
+
+      document.getElementById('feed-sort').addEventListener('change', renderFeed);
+      document.getElementById('btn-reposts').addEventListener('click', function () {
+        showReposts = !showReposts;
+        this.setAttribute('aria-pressed', showReposts ? 'true' : 'false');
+        this.textContent = showReposts ? 'Hide Bluesky Reposts' : 'Show Bluesky Reposts';
+        renderAll();
+      });
+
+      // Copy SQL
+      document.getElementById('btn-copy-sql').addEventListener('click', function () {
+        var btn = this;
+        copyText(SUPA_RPC_SQL, function () {
+          btn.textContent = 'SQL Copied — Paste in Supabase';
+          setTimeout(function () { btn.textContent = 'Copy Safe Summary SQL'; }, 2500);
+        });
+      });
+
+      // Log Post Form
+      document.getElementById('log-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('btn-log-submit');
+        btn.disabled = true;
+        btn.textContent = 'Saving to Cloud...';
+        apiFetch('posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            platform: document.getElementById('rl-platform').value,
+            date: document.getElementById('rl-date').value,
+            channel: document.getElementById('rl-channel').value.trim(),
+            title: document.getElementById('rl-title').value.trim(),
+            url: document.getElementById('rl-url').value.trim(),
+            utm: document.getElementById('rl-utm').value.trim(),
+            likes: parseInt(document.getElementById('rl-likes').value, 10) || 0,
+            replies: parseInt(document.getElementById('rl-replies').value, 10) || 0,
+            shares: parseInt(document.getElementById('rl-shares').value, 10) || 0,
+            clicks: parseInt(document.getElementById('rl-clicks').value, 10) || 0,
+            notes: document.getElementById('rl-notes').value.trim()
+          })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Save Post to Cloud Radar';
+          if (res && Array.isArray(res.posts)) {
+            dashboardData.posts = res.posts;
+            document.getElementById('rl-channel').value = '';
+            document.getElementById('rl-title').value = '';
+            document.getElementById('rl-url').value = '';
+            document.getElementById('rl-utm').value = '';
+            document.getElementById('rl-likes').value = '0';
+            document.getElementById('rl-replies').value = '0';
+            document.getElementById('rl-shares').value = '0';
+            document.getElementById('rl-clicks').value = '0';
+            document.getElementById('rl-notes').value = '';
+            renderAll();
+            document.getElementById('sec-feed').scrollIntoView({ block: 'start' });
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Save Post to Cloud Radar';
+        });
+      });
+
+      // UTM Builder
+      var utmDest = document.getElementById('utm-dest');
+      var utmCustomWrap = document.getElementById('utm-custom-wrap');
+      var utmCustom = document.getElementById('utm-custom');
+      var utmSource = document.getElementById('utm-source');
+      var utmContent = document.getElementById('utm-content');
+      var utmCampaign = document.getElementById('utm-campaign');
+      var utmPreview = document.getElementById('utm-preview');
+
+      function cleanSlug(s) {
+        return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+      }
+      function buildUtm() {
+        var isCustom = utmDest.value === 'custom';
+        utmCustomWrap.classList.toggle('hidden', !isCustom);
+        var base = isCustom ? (utmCustom.value.trim() || 'https://hotbottledog.com/') : utmDest.value;
+        var src = cleanSlug(utmSource.value) || 'social';
+        var camp = cleanSlug(utmCampaign.value) || 'playtest_v022';
+        var cont = cleanSlug(utmContent.value);
+        var sep = base.indexOf('?') >= 0 ? '&' : '?';
+        var url = base + sep + 'utm_source=' + encodeURIComponent(src) + '&utm_medium=social&utm_campaign=' + encodeURIComponent(camp);
+        if (cont) url += '&utm_content=' + encodeURIComponent(cont);
+        utmPreview.textContent = url;
+        return url;
+      }
+      [utmDest, utmCustom, utmSource, utmContent, utmCampaign].forEach(function (el) {
+        el.addEventListener('input', buildUtm);
+        el.addEventListener('change', buildUtm);
+      });
+      buildUtm();
+
+      document.getElementById('btn-copy-utm').addEventListener('click', function () {
+        var btn = this;
+        copyText(buildUtm(), function () {
+          btn.textContent = 'Tracked Link Copied';
+          setTimeout(function () { btn.textContent = 'Copy Tracked Link'; }, 2000);
+        });
+      });
+
+      document.getElementById('btn-utm-to-log').addEventListener('click', function () {
+        var slug = cleanSlug(utmContent.value);
+        document.getElementById('rl-platform').value = utmSource.value;
+        document.getElementById('rl-utm').value = slug;
+        if (!document.getElementById('rl-channel').value.trim() && slug) {
+          document.getElementById('rl-channel').value = slug.replace(/_/g, ' ');
+        }
+        document.getElementById('sec-log').scrollIntoView({ block: 'start' });
+        document.getElementById('rl-title').focus();
+      });
+
+      // Handles & Backup
+      document.getElementById('btn-save-handles').addEventListener('click', function () {
+        var handles = document.getElementById('handles-input').value.split(',').map(function (s) { return s.trim().replace(/^@/, ''); }).filter(Boolean);
+        apiFetch('settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ handles: handles })
+        }).then(function () { loadDashboard(); });
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', function () {
+        if (!dashboardData) return;
+        var payload = {
+          exported_at: new Date().toISOString(),
+          handles: (dashboardData.settings && dashboardData.settings.handles) || ['hotbottledog.com'],
+          posts: dashboardData.posts || []
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hotbottledog-launch-radar-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+      });
+
+      var importFile = document.getElementById('import-file');
+      document.getElementById('btn-import-json').addEventListener('click', function () { importFile.click(); });
+      importFile.addEventListener('change', function () {
+        var f = importFile.files && importFile.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || '{}'));
+            apiFetch('import', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(parsed)
+            }).then(function () { loadDashboard(); });
+          } catch (e) {
+            alert('Invalid Radar JSON file.');
+          }
+        };
+        reader.readAsText(f);
+        importFile.value = '';
+      });
+
+      // ---------- BOOT ----------
+      apiFetch('me').then(function (r) { return r.json(); }).then(function (me) {
+        if (me && me.authenticated) {
+          showView('app');
+          loadDashboard();
+        } else {
+          showView('login');
+          loginPwInput.focus();
+        }
+      }).catch(function () {
+        showView('login');
+      });
+    })();
+  </script>
+</body>
+</html>
