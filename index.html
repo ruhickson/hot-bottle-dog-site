@@ -296,6 +296,69 @@
       user-select: none;
     }
 
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--chalk);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-toggle:hover {
+      background: var(--surface-hi);
+      border-color: var(--chalk);
+    }
+
+    .nav-toggle-bars {
+      position: relative;
+      width: 18px;
+      height: 12px;
+      display: block;
+    }
+
+    .nav-toggle-bars span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.15s ease, top 0.2s ease;
+    }
+
+    .nav-toggle-bars span:nth-child(1) {
+      top: 0;
+    }
+
+    .nav-toggle-bars span:nth-child(2) {
+      top: 5px;
+    }
+
+    .nav-toggle-bars span:nth-child(3) {
+      top: 10px;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+      top: 5px;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+      top: 5px;
+      transform: rotate(-45deg);
+    }
+
     /* Studio Hero */
     .studio-hero {
       display: grid;
@@ -347,6 +410,38 @@
       gap: 0.65rem;
       font-size: 0.9rem;
       color: var(--chalk);
+    }
+
+    .social-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.55rem;
+      margin-top: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .social-strip a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.14s ease;
+    }
+
+    .social-strip a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .social-strip svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+      opacity: 0.85;
     }
 
     /* Flagship BallouT Table Card (Authentic In-Game Hardwood + Baize Cushion Frame!) */
@@ -866,15 +961,67 @@
       padding-top: 1.35rem;
       border-top: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
+      flex-direction: column;
+      gap: 0.75rem;
       font-size: 0.88rem;
       color: var(--muted);
     }
 
+    .site-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .site-footer .social-strip {
+      margin-top: 0;
+      font-size: 0.84rem;
+    }
+
     @media (max-width: 780px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .site-header {
+        gap: 0.75rem;
+      }
+
+      .header-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 0.25rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid var(--line-strong);
+        background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .header-nav.is-open {
+        display: flex;
+      }
+
+      .header-nav .sep {
+        display: none;
+      }
+
+      .header-nav a {
+        padding: 0.7rem 0.25rem;
+        color: var(--chalk);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.98rem;
+      }
+
+      .header-nav a:last-child {
+        border-bottom: none;
+      }
+
       .studio-hero {
         grid-template-columns: 1fr;
         text-align: center;
@@ -887,7 +1034,8 @@
         margin-right: auto;
       }
 
-      .hero-meta {
+      .hero-meta,
+      .social-strip {
         justify-content: center;
       }
 
@@ -930,7 +1078,11 @@
         <img src="hbd_mark_negative.png" alt="" />
         <span>Hot Bottle Dog</span>
       </a>
-      <nav class="pipe-nav" aria-label="Primary navigation">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="pipe-nav header-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="ballout/">BallouT</a>
         <span class="sep" aria-hidden="true">|</span>
         <a href="news/">News</a>
@@ -953,8 +1105,38 @@
           </p>
           <div class="hero-meta">
             <span>PC, Steam Deck &amp; Mobile</span>
-
           </div>
+          <nav class="social-strip" aria-label="Hot Bottle Dog social links">
+            <a href="https://bsky.app/profile/hotbottledog.com" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social-bluesky">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+              Bluesky
+            </a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="https://www.instagram.com/hotbottledog" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social-instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+              Instagram
+            </a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="https://www.tiktok.com/@hotbottledog" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social-tiktok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 10.86 4.46 6.28 6.28 0 0 0 1.86-4.48V8.73a8.18 8.18 0 0 0 4.78 1.52V6.8a4.85 4.85 0 0 1-1.06-.11Z"/></svg>
+              TikTok
+            </a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="https://x.com/hotbottledog" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social-x">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href="https://www.youtube.com/@HotBottleDog" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social-youtube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+              YouTube
+            </a>
+          </nav>
         </div>
       </section>
 
@@ -1037,18 +1219,33 @@
     </main>
 
     <footer class="site-footer">
-      <span>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</span>
-      <nav class="pipe-nav" aria-label="Footer links">
-        <a href="ballout/">BallouT</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="news/">News</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="privacy/">Privacy Policy</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <button id="replay-intro" type="button">Replay Intro</button>
-      </nav>
+      <div class="site-footer-row">
+        <span>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</span>
+        <nav class="pipe-nav" aria-label="Footer links">
+          <a href="ballout/">BallouT</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="news/">News</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="privacy/">Privacy Policy</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <button id="replay-intro" type="button">Replay Intro</button>
+        </nav>
+      </div>
+      <div class="site-footer-row">
+        <nav class="social-strip" aria-label="Social media">
+          <a href="https://bsky.app/profile/hotbottledog.com" target="_blank" rel="noopener noreferrer" data-umami-event="social-bluesky">Bluesky</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.instagram.com/hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-instagram">Instagram</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.tiktok.com/@hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-tiktok">TikTok</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://x.com/hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-x">X</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.youtube.com/@HotBottleDog" target="_blank" rel="noopener noreferrer" data-umami-event="social-youtube">YouTube</a>
+        </nav>
+      </div>
     </footer>
   </div>
 
@@ -1379,6 +1576,33 @@
       }
 
       loadNewsStrip();
+
+      /* Mobile Header Navigation Drawer */
+      const navToggle = document.getElementById("nav-toggle");
+      const primaryNav = document.getElementById("primary-nav");
+      if (navToggle && primaryNav) {
+        function closeNav() {
+          primaryNav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+        navToggle.addEventListener("click", function () {
+          const open = primaryNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+        primaryNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeNav);
+        });
+        document.addEventListener("click", function (e) {
+          if (!primaryNav.classList.contains("is-open")) return;
+          if (!primaryNav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeNav();
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 780) closeNav();
+        });
+      }
     })();
   </script>
 </body>

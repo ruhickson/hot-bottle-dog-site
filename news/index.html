@@ -114,6 +114,112 @@
       user-select: none;
     }
 
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--chalk);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-toggle:hover {
+      background: var(--surface-hi);
+      border-color: var(--chalk);
+    }
+
+    .nav-toggle-bars {
+      position: relative;
+      width: 18px;
+      height: 12px;
+      display: block;
+    }
+
+    .nav-toggle-bars span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.15s ease, top 0.2s ease;
+    }
+
+    .nav-toggle-bars span:nth-child(1) {
+      top: 0;
+    }
+
+    .nav-toggle-bars span:nth-child(2) {
+      top: 5px;
+    }
+
+    .nav-toggle-bars span:nth-child(3) {
+      top: 10px;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+      top: 5px;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+      top: 5px;
+      transform: rotate(-45deg);
+    }
+
+    @media (max-width: 780px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .site-header {
+        gap: 0.75rem;
+      }
+
+      .header-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 0.25rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid var(--line-strong);
+        background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .header-nav.is-open {
+        display: flex;
+      }
+
+      .header-nav .sep {
+        display: none;
+      }
+
+      .header-nav a {
+        padding: 0.7rem 0.25rem;
+        color: var(--chalk);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.98rem;
+      }
+
+      .header-nav a:last-child {
+        border-bottom: none;
+      }
+    }
+
     .page-head {
       padding: 2.5rem 0 1.75rem;
     }
@@ -250,12 +356,18 @@
       padding-top: 1.35rem;
       border-top: 1px solid var(--line);
       display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .site-footer-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.25rem;
-      font-size: 0.88rem;
-      color: var(--muted);
     }
   </style>
 </head>
@@ -267,7 +379,11 @@
         <img src="../hbd_mark_negative.png" alt="" />
         <span>Hot Bottle Dog</span>
       </a>
-      <nav class="pipe-nav" aria-label="Primary navigation">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="pipe-nav header-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="../">Home</a>
         <span class="sep" aria-hidden="true">|</span>
         <a href="../ballout/">BallouT</a>
@@ -295,16 +411,31 @@
     </main>
 
     <footer class="site-footer">
-      <span>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</span>
-      <nav class="pipe-nav" aria-label="Footer links">
-        <a href="../">Home</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="../ballout/">BallouT</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="../privacy/">Privacy Policy</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
-      </nav>
+      <div class="site-footer-row">
+        <span>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</span>
+        <nav class="pipe-nav" aria-label="Footer links">
+          <a href="../">Home</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="../ballout/">BallouT</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="../privacy/">Privacy Policy</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
+        </nav>
+      </div>
+      <div class="site-footer-row">
+        <nav class="pipe-nav" aria-label="Social media" style="font-size: 0.84rem;">
+          <a href="https://bsky.app/profile/hotbottledog.com" target="_blank" rel="noopener noreferrer" data-umami-event="social-bluesky">Bluesky</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.instagram.com/hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-instagram">Instagram</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.tiktok.com/@hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-tiktok">TikTok</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://x.com/hotbottledog" target="_blank" rel="noopener noreferrer" data-umami-event="social-x">X</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.youtube.com/@HotBottleDog" target="_blank" rel="noopener noreferrer" data-umami-event="social-youtube">YouTube</a>
+        </nav>
+      </div>
     </footer>
   </div>
 
@@ -389,6 +520,32 @@
 
       window.addEventListener("hashchange", highlightTarget);
       loadNews();
+
+      const navToggle = document.getElementById("nav-toggle");
+      const primaryNav = document.getElementById("primary-nav");
+      if (navToggle && primaryNav) {
+        function closeNav() {
+          primaryNav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+        navToggle.addEventListener("click", function () {
+          const open = primaryNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+        primaryNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeNav);
+        });
+        document.addEventListener("click", function (e) {
+          if (!primaryNav.classList.contains("is-open")) return;
+          if (!primaryNav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeNav();
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 780) closeNav();
+        });
+      }
     })();
   </script>
 </body>
