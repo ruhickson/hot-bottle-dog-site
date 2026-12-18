@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
     content="BallouT by Hot Bottle Dog — A handcrafted, tactile snooker-puzzle game across 208 handcrafted puzzles, fully blind accessible with BallouT: Soundest. Join the playtest, download the press kit, or view our Info Deck." />
-  <meta name="theme-color" content="#3d0812" />
+  <meta name="theme-color" content="#2b060d" />
   <meta property="og:title" content="BallouT — Playtest, Press Kit &amp; Partner Hub | Hot Bottle Dog" />
   <meta property="og:description"
     content="208 handcrafted snooker puzzles, fully blind accessible with BallouT: Soundest. Coming to Steam &amp; Steam Deck March 29, 2027." />
@@ -33,23 +33,53 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "Sono";
+      src: url("../Sono-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      /* Authentic Classic Club palette from BallouT theme_manager.gd & palette.gd */
-      --lounge-deep: #14080a;
-      --lounge-velvet: #3d0812;
-      --lounge-velvet-hi: #6e0f1e;
-      --felt: #0e6b3c;
-      --felt-dark: #0a5230;
-      --felt-deep: #073921;
+      /* Authentic BallouT Club Lounge & HUD Palette */
+      --sidebar-bg: #26060c;
+      --sidebar-panel: #360912;
+      --brass-divider: #c9963e;
+      --brass-hi: #f0ca78;
+      --brass-border: #a77849;
+      --carpet-base: #3e0914;
+      --carpet-band: rgba(20, 3, 7, 0.34);
+      --carpet-hi: rgba(126, 20, 42, 0.24);
+
+      /* Classic Table Tiles & Wood */
+      --tile-size: 56px;
+      --tile-bg: #147642;
+      --tile-hi: rgba(120, 224, 152, 0.16);
+      --tile-grout: #074424;
+      --well-bg: rgba(34, 8, 14, 0.92);
+      --well-border: #b3804c;
+      --well-inner: #14884c;
+
       --wood-mid: #8a502c;
       --wood-dark: #4a2612;
       --wood-hi: #c68250;
       --cushion-mid: #14884c;
       --cushion-dark: #0a5830;
-      --cream: #ffffff;
-      --muted: #e0ece3;
-      --gold-text: #ffffff;
-      --discord: #5865f2;
+
+      --cream: #fcf5e5;
+      --muted: #e6decb;
+      --gold-text: #f3c862;
+      --par-blue: #7cc9ff;
+      --par-cyan: #94dcff;
+
+      --display-font: "PostModernCaveman", "Sono", system-ui, sans-serif;
+      --body-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Optional Readable Font Toggle (mirrors in-game Accessibility modal) */
+    body.readable-font {
+      --display-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *,
@@ -66,454 +96,50 @@
     body {
       margin: 0;
       min-height: 100vh;
-      /* Authentic BallouT velvet burgundy snooker-club carpet backdrop */
-      background:
-        radial-gradient(ellipse at top center, rgba(139, 21, 40, 0.55) 0%, transparent 55%),
+      /* Authentic BallouT woven tartan-band burgundy club carpet */
+      background-color: var(--carpet-base);
+      background-image:
         repeating-linear-gradient(90deg,
-          rgba(255, 255, 255, 0.015) 0 1px,
-          transparent 1px 18px),
+          transparent 0 110px,
+          var(--carpet-band) 110px 180px,
+          transparent 180px 260px,
+          var(--carpet-hi) 260px 290px),
         repeating-linear-gradient(0deg,
-          rgba(255, 255, 255, 0.015) 0 1px,
-          transparent 1px 18px),
-        linear-gradient(180deg, var(--lounge-velvet) 0%, var(--lounge-deep) 100%);
+          transparent 0 110px,
+          var(--carpet-band) 110px 180px,
+          transparent 180px 260px,
+          var(--carpet-hi) 260px 290px),
+        radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
+      background-size: 290px 290px, 290px 290px, 6px 6px;
       color: var(--cream);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.65;
-      padding: 1.25rem 1rem 4rem;
+      font-family: var(--body-font);
+      font-size: 1.04rem;
+      line-height: 1.62;
+      overflow-x: hidden;
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0.75rem;
-      background: var(--wood-hi);
+      background: var(--brass-hi);
       color: #160c06;
       padding: 0.65rem 1rem;
       border-radius: 8px;
       font-weight: 800;
       text-decoration: none;
+      z-index: 9999;
     }
 
     .skip-link:focus {
       left: 0.75rem;
-      z-index: 100;
     }
 
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
-      outline: 3px solid var(--gold-text);
+      outline: 3px solid var(--brass-hi);
       outline-offset: 3px;
-    }
-
-    .wrap {
-      max-width: 66rem;
-      margin: 0 auto;
-    }
-
-    .sep {
-      color: rgba(246, 231, 199, 0.42);
-      margin: 0 0.35rem;
-      user-select: none;
-    }
-
-    /* Top Hardwood Rail Bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding: 0.85rem 1.25rem;
-      margin-bottom: 1.75rem;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #5a3119 0%, #3d2010 100%);
-      border: 3px solid var(--wood-mid);
-      box-shadow:
-        inset 0 2px 0 rgba(198, 130, 80, 0.45),
-        inset 0 -3px 0 var(--cushion-dark),
-        0 12px 28px rgba(0, 0, 0, 0.48);
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: "HBDLogoFont", system-ui, sans-serif;
-      font-weight: normal;
-      font-size: 1.4rem;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-link img {
-      width: 24px;
-      height: auto;
-      display: block;
-    }
-
-    .brand-link:hover {
-      color: var(--gold-text);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.94rem;
-    }
-
-    .nav-links a {
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-text);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* ========================================================= */
-    /* AUTHENTIC IN-GAME SNOOKER TABLE CARDS (9-SLICE HARDWOOD   */
-    /* + BAIZE CUSHION + 4 CORNER POCKETS FROM palette.gd)       */
-    /* ========================================================= */
-    .table-card {
-      position: relative;
-      padding: clamp(1.35rem, 3vw, 2.25rem);
-      border: 24px solid transparent;
-      border-radius: 15px;
-      border-image-source: url("frames/frame_classic.png");
-      border-image-slice: 45;
-      border-image-width: 24px;
-      border-image-repeat: stretch;
-      background:
-        radial-gradient(ellipse at top center, rgba(20, 138, 78, 0.35) 0%, transparent 65%),
-        linear-gradient(180deg, var(--felt) 0%, var(--felt-deep) 100%);
-      background-clip: border-box;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
-    }
-
-    .table-card+.table-card,
-    section {
-      margin-top: 1.85rem;
-    }
-
-    /* Theme Variant: Greyscale Noir (BallouT: Soundest Accessibility) */
-    .table-card.theme-greyscale {
-      border-image-source: url("frames/frame_greyscale.png");
-      background:
-        radial-gradient(ellipse at top center, rgba(95, 95, 95, 0.28) 0%, transparent 65%),
-        linear-gradient(180deg, #323232 0%, #191919 100%);
-      background-clip: border-box;
-      --cream: #f4f4f4;
-      --muted: #cfcfcf;
-      --gold-text: #ffffff;
-      --wood-mid: #606060;
-      --wood-dark: #282828;
-      --wood-hi: #a8a8a8;
-      --cushion-mid: #5a5a5a;
-      --cushion-dark: #383838;
-    }
-
-    /* Theme Variant: Ivory & Brass (Human Craft Charter — Sunlit Salon) */
-    .table-card.theme-ivory {
-      border-image-source: url("frames/frame_ivory.png");
-      background:
-        radial-gradient(ellipse at top center, rgba(255, 248, 226, 0.65) 0%, transparent 65%),
-        linear-gradient(180deg, #f3e9d2 0%, #e4d4b0 100%);
-      background-clip: border-box;
-      color: #23170e;
-      --cream: #23170e;
-      --muted: #3b2b1e;
-      --gold-text: #754d20;
-      --wood-mid: #b88446;
-      --wood-dark: #754d20;
-      --wood-hi: #e4ba7a;
-      --cushion-mid: #c8b284;
-      --cushion-dark: #9a845a;
-    }
-
-    .table-card.theme-ivory a {
-      color: #6b3b12;
-    }
-
-    /* Theme Variant: Midnight Baize (Partner & Publisher VIP Table) */
-    .table-card.theme-midnight {
-      border-image-source: url("frames/frame_midnight.png");
-      background:
-        radial-gradient(ellipse at top center, rgba(43, 118, 184, 0.25) 0%, transparent 65%),
-        linear-gradient(180deg, #0d2f52 0%, #061628 100%);
-      background-clip: border-box;
-      --cream: #e8f0f8;
-      --muted: #b4c7da;
-      --gold-text: #d4e4f4;
-      --wood-mid: #566678;
-      --wood-dark: #2a3442;
-      --wood-hi: #9ab0c6;
-      --cushion-mid: #164c7e;
-      --cushion-dark: #0c2f52;
-    }
-
-    /* Theme Variant: 16-Bit SNES (Newsletter / Arcade Club Card) */
-    .table-card.theme-bit16 {
-      border-image-source: url("frames/frame_bit16.png");
-      border-radius: 4px;
-      background: linear-gradient(180deg, #241862 0%, #140e3e 100%);
-      background-clip: border-box;
-      --cream: #ffffff;
-      --muted: #ded8f5;
-      --gold-text: #ffffff;
-      --wood-mid: #b8601c;
-      --wood-dark: #642c0c;
-      --wood-hi: #e89440;
-      --cushion-mid: #28b848;
-      --cushion-dark: #0e8028;
-    }
-
-    h1,
-    h2,
-    h3 {
-      margin: 0 0 0.75rem;
-      line-height: 1.2;
-      color: var(--cream);
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
-    }
-
-    h3 {
-      font-size: 1.2rem;
-      color: var(--gold-text);
-    }
-
-    p {
-      margin: 0 0 1rem;
-      color: var(--muted);
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-    }
-
-    .hero-logo {
-      display: block;
-      width: min(100%, 420px);
-      height: auto;
-      margin: 0.25rem auto 1rem;
-    }
-
-    .hero-sub {
-      max-width: 44rem;
-      margin: 0 auto 1.25rem;
-      font-size: clamp(1.1rem, 2.3vw, 1.3rem);
-      color: var(--cream);
-    }
-
-    /* Hardwood & Cushion Chips */
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-      margin: 0 0 1.45rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    .pill {
-      padding: 0.35rem 0.8rem;
-      border-radius: 8px;
-      background: rgba(10, 32, 20, 0.72);
-      border: 2px solid var(--wood-mid);
-      box-shadow: inset 0 0 0 1px var(--cushion-dark);
-      color: var(--gold-text);
-      font-size: 0.87rem;
-      font-weight: 700;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      justify-content: center;
-      margin-top: 1.2rem;
-    }
-
-    /* Sculpted Hardwood Buttons matching Palette.club_button() */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.82rem 1.4rem;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      border: 3px solid var(--wood-mid);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 236, 204, 0.28),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.24),
-        0 3px 0 var(--wood-dark),
-        0 8px 18px rgba(0, 0, 0, 0.36);
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #8b1528 0%, #6e0f1e 100%);
-      color: #f6e7c7;
-    }
-
-    .btn-secondary {
-      background: linear-gradient(180deg, #5c3a21 0%, #3e2818 100%);
-      color: #f6e7c7;
-    }
-
-    .btn-discord {
-      background: linear-gradient(180deg, #6875f5 0%, #4e59d8 100%);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: rgba(0, 0, 0, 0.3);
-      color: var(--cream);
-    }
-
-    .table-card.theme-bit16 .btn {
-      border-radius: 0;
-      background: linear-gradient(180deg, #8858c0 0%, #683898 100%);
-      color: #f8f8d0;
-    }
-
-    .hero-media {
-      margin: 1.75rem auto 0;
-      max-width: 50rem;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 5px solid var(--wood-mid);
-      box-shadow:
-        0 0 0 2px var(--wood-dark),
-        inset 0 0 0 2px var(--cushion-mid),
-        0 14px 30px rgba(0, 0, 0, 0.45);
-      background: #000;
-    }
-
-    .hero-media img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .hero-note {
-      margin-top: 0.9rem;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    /* Grids */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.25rem;
-    }
-
-    @media (max-width: 860px) {
-      .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 580px) {
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Hardwood + Cushion Framed Screenshots */
-    .shot {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 4px solid var(--wood-mid);
-      box-shadow:
-        0 0 0 2px var(--wood-dark),
-        0 10px 22px rgba(0, 0, 0, 0.38);
-      background: rgba(0, 0, 0, 0.36);
-    }
-
-    .shot img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-bottom: 3px solid var(--cushion-dark);
-    }
-
-    .shot figcaption {
-      padding: 0.65rem 0.85rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .shot-dl {
-      display: inline-block;
-      margin-left: 0.35rem;
-      color: var(--gold-text);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Buttondown Email Form */
-    .bd-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
-      align-items: stretch;
-    }
-
-    .bd-form input[type="email"] {
-      flex: 1 1 240px;
-      min-height: 48px;
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      border: 3px solid var(--wood-mid);
-      box-shadow: inset 0 0 0 2px var(--cushion-dark);
-      background: rgba(8, 6, 26, 0.85);
-      color: var(--cream);
-      font-size: 1rem;
-    }
-
-    .bd-form input[type="email"]::placeholder {
-      color: #a89fd0;
     }
 
     .sr-only {
@@ -528,14 +154,839 @@
       border: 0;
     }
 
+    /* ========================================================= */
+    /* APP SHELL: IN-GAME LEFT HUD SIDEBAR + TABLE HALL STAGE    */
+    /* ========================================================= */
+    .club-shell {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left HUD Sidebar — Direct tribute to BallouT's left menu & level HUD */
+    .hud-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.15rem 1.1rem;
+      background: linear-gradient(180deg, #2b070e 0%, #1d0409 100%);
+      border-right: 2px solid var(--brass-divider);
+      box-shadow: 8px 0 28px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      overflow-y: auto;
+    }
+
+    /* Art-deco double-line club corner brackets from Accessibility screen */
+    .deco-frame {
+      position: relative;
+      padding: 0.8rem 0.75rem 0.85rem;
+      border: 1px solid rgba(201, 150, 62, 0.26);
+      border-radius: 6px;
+      background: rgba(18, 3, 7, 0.48);
+    }
+
+    .deco-frame::before,
+    .deco-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(201, 150, 62, 0.68);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .deco-frame::before {
+      top: 3px;
+      left: 3px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .deco-frame::after {
+      bottom: 3px;
+      right: 3px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: "HBDLogoFont", system-ui, sans-serif;
+      font-size: 1.32rem;
+      letter-spacing: 0.02em;
+      padding: 0.15rem 0.2rem;
+    }
+
+    .brand-link img {
+      width: 24px;
+      height: auto;
+      display: block;
+    }
+
+    .brand-link:hover {
+      color: var(--gold-text);
+    }
+
+    .hud-game-title {
+      font-family: var(--display-font);
+      font-size: 1.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-align: center;
+      margin: 0 0 0.35rem;
+      text-shadow: 0 2px 0 #120205;
+    }
+
+    /* Scrolling Increasing Club Score Counter */
+    .score-readout {
+      text-align: center;
+    }
+
+    .score-digits {
+      display: block;
+      font-family: var(--display-font);
+      font-size: 1.95rem;
+      letter-spacing: 0.05em;
+      color: var(--gold-text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: 0.15rem 0 0.3rem;
+      text-shadow: 0 2px 8px rgba(243, 200, 98, 0.22);
+    }
+
+    .score-streak {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--display-font);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: var(--par-blue);
+      text-transform: uppercase;
+    }
+
+    .score-stars {
+      color: var(--gold-text);
+      letter-spacing: 0.06em;
+    }
+
+    /* Authentic Multi-Colored Pixel-Ball Mosaic Progress Track */
+    .mosaic-wrap {
+      margin-top: 0.65rem;
+    }
+
+    .mosaic-bar {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: #140307;
+      border: 2px solid #6b3b24;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .mosaic-fill {
+      height: 100%;
+      width: 8%;
+      /* Multi-ball pixel mosaic pattern matching 04_slide03_accessibility_soundest.png */
+      background-image:
+        radial-gradient(circle at 3px 4px, #f0ca44 2.1px, transparent 2.3px),
+        radial-gradient(circle at 9px 11px, #3772d6 2.1px, transparent 2.3px),
+        radial-gradient(circle at 15px 5px, #cf352e 2.1px, transparent 2.3px),
+        radial-gradient(circle at 21px 11px, #784898 2.1px, transparent 2.3px),
+        radial-gradient(circle at 27px 4px, #d97836 2.1px, transparent 2.3px),
+        radial-gradient(circle at 33px 11px, #28884c 2.1px, transparent 2.3px),
+        radial-gradient(circle at 9px 4px, #28884c 1.9px, transparent 2.2px),
+        radial-gradient(circle at 21px 4px, #3772d6 1.9px, transparent 2.2px),
+        radial-gradient(circle at 3px 11px, #cf352e 1.9px, transparent 2.2px),
+        radial-gradient(circle at 15px 11px, #f0ca44 1.9px, transparent 2.2px),
+        radial-gradient(circle at 27px 11px, #782630 1.9px, transparent 2.2px),
+        linear-gradient(90deg, #281118 0%, #3d1822 100%);
+      background-size: 36px 16px, 36px 16px, 36px 16px, 36px 16px, 36px 16px, 36px 16px,
+        36px 16px, 36px 16px, 36px 16px, 36px 16px, 36px 16px, 100% 100%;
+      transition: width 0.12s linear;
+    }
+
+    .mosaic-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--display-font);
+      font-size: 0.78rem;
+      color: #d6b78a;
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* 7-Ball Rack Navigation (matches bottom-left numbered balls in gameplay HUD) */
+    .ball-rack {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      justify-items: center;
+      padding: 0.15rem 0;
+    }
+
+    .rack-ball {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-family: var(--display-font);
+      font-size: 1.15rem;
+      font-weight: 900;
+      border: 2px solid rgba(0, 0, 0, 0.55);
+      box-shadow:
+        inset -3px -4px 0 rgba(0, 0, 0, 0.28),
+        inset 3px 3px 0 rgba(255, 255, 255, 0.28),
+        0 4px 8px rgba(0, 0, 0, 0.45);
+      opacity: 0.42;
+      filter: saturate(0.65);
+      transform: scale(0.94);
+      transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .rack-ball:hover {
+      opacity: 0.92;
+      filter: saturate(1);
+      transform: scale(1.03);
+    }
+
+    .rack-ball.potted {
+      opacity: 1;
+      filter: saturate(1.08);
+      transform: scale(1);
+      box-shadow:
+        0 0 0 2px var(--brass-hi),
+        0 0 12px rgba(240, 202, 120, 0.4),
+        inset -3px -4px 0 rgba(0, 0, 0, 0.28),
+        inset 3px 3px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .rack-ball.b1 { background: #f0ca44; color: #191204; }
+    .rack-ball.b2 { background: #3772d6; color: #ffffff; }
+    .rack-ball.b3 { background: #cf352e; color: #ffffff; }
+    .rack-ball.b4 { background: #784898; color: #ffffff; }
+    .rack-ball.b5 { background: #d97836; color: #190d04; }
+    .rack-ball.b6 { background: #28884c; color: #ffffff; }
+    .rack-ball.b7 { background: #782630; color: #ffffff; }
+
+    /* Sidebar In-Game Menu Capsule Buttons */
+    .hud-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .hud-social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .club-capsule-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.54rem 0.65rem;
+      border-radius: 11px;
+      background: #3d0914;
+      border: 2px solid var(--brass-border);
+      color: var(--cream);
+      font-family: var(--display-font);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 188, 0.16), 0 3px 8px rgba(0, 0, 0, 0.38);
+      transition: filter 0.14s ease, transform 0.12s ease, background-color 0.14s ease;
+    }
+
+    .club-capsule-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .club-capsule-btn:hover {
+      filter: brightness(1.14);
+      transform: translateY(-1px);
+    }
+
+    .club-capsule-btn.gold-cta {
+      background: linear-gradient(180deg, #987322 0%, #765715 100%);
+      border-color: #e2b857;
+      color: #fff9ea;
+    }
+
+    /* Mobile compact sticky top score bar (hidden on desktop) */
+    .mobile-scorebar {
+      display: none;
+    }
+
+    /* ========================================================= */
+    /* SCROLLING POOL-HALL CANOPY LIGHT + ROOM SPOTLIGHT         */
+    /* ========================================================= */
+    .hall-stage {
+      position: relative;
+      padding: 0 1.25rem 4.5rem;
+      min-width: 0;
+    }
+
+    /* Viewport-aligned overhead lamp cone + moody hall edge vignette */
+    .canopy-light-overlay {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 288px;
+      right: 0;
+      pointer-events: none;
+      z-index: 45;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 34%,
+          rgba(232, 248, 238, 0.11) 0%,
+          rgba(190, 235, 208, 0.04) 45%,
+          rgba(10, 2, 5, 0.44) 82%,
+          rgba(6, 1, 3, 0.7) 100%),
+        linear-gradient(180deg,
+          rgba(7, 1, 3, 0.65) 0%,
+          transparent 13%,
+          transparent 84%,
+          rgba(7, 1, 3, 0.52) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    body.house-lights-on .canopy-light-overlay {
+      opacity: 0;
+    }
+
+    /* Sticky Overhead Pixel-Art Billiard Canopy Fixture that scrolls with the page */
+    .canopy-fixture-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      margin: 0 auto 0.35rem;
+      max-width: 62rem;
+    }
+
+    .canopy-rig {
+      position: relative;
+      width: min(100%, 620px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
+    }
+
+    .canopy-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .canopy-bulb-glow {
+      transition: opacity 0.25s ease;
+    }
+
+    body.house-lights-on .canopy-bulb-glow {
+      opacity: 0.18;
+    }
+
+    /* Sneaky Easter-Egg Black-Grey Pixel Pull-Chain */
+    .pull-chain-btn {
+      pointer-events: auto;
+      position: absolute;
+      right: clamp(22px, 11.5%, 76px);
+      top: 22px;
+      background: transparent;
+      border: 0;
+      padding: 4px 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pull-chain-btn:hover {
+      transform: translateY(3px);
+    }
+
+    .pull-chain-btn:active {
+      transform: translateY(8px);
+    }
+
+    .chain-beads {
+      width: 4px;
+      height: 28px;
+      background: repeating-linear-gradient(180deg,
+        #444a54 0 3px,
+        #0d0f12 3px 6px);
+    }
+
+    .chain-acorn {
+      width: 10px;
+      height: 12px;
+      background: #2f343c;
+      border: 2px solid #0b0d0f;
+      box-shadow: inset 0 2px 0 #525966;
+    }
+
+    .tables-column {
+      max-width: 63rem;
+      margin: 0 auto;
+    }
+
+    /* ========================================================= */
+    /* AUTHENTIC IN-GAME TILED SNOOKER TABLES                    */
+    /* ========================================================= */
+    .table-card {
+      position: relative;
+      scroll-margin-top: 88px;
+      padding: clamp(1rem, 2.2vw, 1.45rem);
+      border: 24px solid transparent;
+      border-radius: 15px;
+      border-image-source: url("frames/frame_classic.png");
+      border-image-slice: 45;
+      border-image-width: 24px;
+      border-image-repeat: stretch;
+
+      /* True In-Game Rounded Tile Grid Floor! */
+      background-color: var(--tile-grout);
+      background-image:
+        linear-gradient(90deg, var(--tile-grout) 3px, transparent 3px),
+        linear-gradient(0deg, var(--tile-grout) 3px, transparent 3px),
+        radial-gradient(circle at 18px 16px, var(--tile-hi) 0 8px, transparent 9px),
+        linear-gradient(180deg, var(--tile-bg) 0%, color-mix(in srgb, var(--tile-bg) 86%, black) 100%);
+      background-size: var(--tile-size) var(--tile-size);
+      background-clip: border-box;
+      box-shadow:
+        0 0 0 3px rgba(15, 3, 6, 0.6),
+        0 24px 52px rgba(0, 0, 0, 0.62);
+    }
+
+    .table-card + .table-card,
+    section.table-card {
+      margin-top: 2.35rem;
+    }
+
+    /* Theme Variant: 16-Bit SNES (Artillery Park) */
+    .table-card.theme-bit16 {
+      border-image-source: url("frames/frame_bit16.png");
+      border-radius: 4px;
+      --tile-bg: #1c9a3e;
+      --tile-grout: #0c5e21;
+      --tile-hi: rgba(130, 255, 150, 0.22);
+      --well-bg: rgba(24, 15, 74, 0.94);
+      --well-border: #d48c3e;
+      --cream: #ffffff;
+      --muted: #e2dcf8;
+      --gold-text: #ffe45e;
+      --par-blue: #70d6ff;
+      --wood-mid: #b8601c;
+      --wood-dark: #642c0c;
+      --cushion-dark: #0e8028;
+    }
+
+    /* Theme Variant: Greyscale Noir (BallouT: Soundest / Jersey Girl) */
+    .table-card.theme-greyscale {
+      border-image-source: url("frames/frame_greyscale.png");
+      --tile-bg: #464646;
+      --tile-grout: #222222;
+      --tile-hi: rgba(255, 255, 255, 0.08);
+      --well-bg: rgba(20, 20, 20, 0.94);
+      --well-border: #9c9c9c;
+      --cream: #f5f5f5;
+      --muted: #dcdcdc;
+      --gold-text: #ffffff;
+      --par-blue: #dadada;
+      --wood-mid: #707070;
+      --wood-dark: #2c2c2c;
+      --cushion-dark: #383838;
+    }
+
+    /* Theme Variant: Ivory & Brass (Trolley Problem) */
+    .table-card.theme-ivory {
+      border-image-source: url("frames/frame_ivory.png");
+      --tile-bg: #dfd4be;
+      --tile-grout: #b4a58a;
+      --tile-hi: rgba(255, 252, 244, 0.45);
+      --well-bg: rgba(249, 243, 229, 0.95);
+      --well-border: #8d6530;
+      --cream: #22160c;
+      --muted: #3c2919;
+      --gold-text: #7a4b13;
+      --par-blue: #1e5f8e;
+      --wood-mid: #b88446;
+      --wood-dark: #754d20;
+      --cushion-dark: #9a845a;
+      color: #22160c;
+    }
+
+    /* Theme Variant: Midnight Baize (Big in Japan) */
+    .table-card.theme-midnight {
+      border-image-source: url("frames/frame_midnight.png");
+      --tile-bg: #0a3459;
+      --tile-grout: #041a2e;
+      --tile-hi: rgba(94, 179, 245, 0.14);
+      --well-bg: rgba(8, 17, 30, 0.94);
+      --well-border: #68829e;
+      --cream: #eef5fc;
+      --muted: #cad9ea;
+      --gold-text: #9fd4ff;
+      --par-blue: #80c9ff;
+      --wood-mid: #566678;
+      --wood-dark: #2a3442;
+      --cushion-dark: #0c2f52;
+    }
+
+    /* ========================================================= */
+    /* IN-GAME CONTENT WELLS & POPULATED OBSTACLE TILE DIORAMAS  */
+    /* ========================================================= */
+    .well-panel {
+      padding: clamp(1.1rem, 2.5vw, 1.65rem);
+      border-radius: 12px;
+      background: var(--well-bg);
+      border: 2px solid var(--well-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    .table-card.theme-bit16 .well-panel {
+      border-radius: 2px;
+      border-width: 3px;
+    }
+
+    /* Board Grid mixing Content Wells + Open Tile Strips with Balls & Obstacles */
+    .board-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 176px;
+      gap: 0.95rem;
+      align-items: stretch;
+    }
+
+    .board-split.obstacles-left {
+      grid-template-columns: 176px minmax(0, 1fr);
+    }
+
+    /* Horizontal Tile Strip (for wide sections like Hero, Gallery, Press Kit) */
+    .tile-diorama-row {
+      margin-top: 0.95rem;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .table-card.theme-ivory .tile-diorama-row {
+      background: rgba(95, 68, 32, 0.1);
+      border-color: rgba(95, 68, 32, 0.28);
+    }
+
+    .tile-diorama-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .table-card.theme-ivory .tile-diorama-side {
+      background: rgba(95, 68, 32, 0.1);
+      border-color: rgba(95, 68, 32, 0.28);
+    }
+
+    .diorama-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Playful interactive ball nudge when user clicks an obstacle/ball diorama */
+    .interactive-ball {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .diorama-svg:hover .interactive-ball {
+      filter: brightness(1.1) drop-shadow(0 0 5px rgba(255, 232, 140, 0.55));
+    }
+
+    .diorama-svg.nudged .interactive-ball {
+      transform: translate(var(--dx, 56px), var(--dy, 0px));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .interactive-ball,
+      .mosaic-fill,
+      .rack-ball {
+        transition: none !important;
+      }
+    }
+
+    /* ========================================================= */
+    /* TYPOGRAPHY & IN-GAME CAPSULE BUTTONS                      */
+    /* ========================================================= */
+    h1,
+    h2,
+    h3 {
+      margin: 0 0 0.7rem;
+      line-height: 1.22;
+      color: var(--cream);
+      font-family: var(--display-font);
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--gold-text);
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+      color: var(--muted);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(100%, 400px);
+      height: auto;
+      margin: 0.15rem auto 0.9rem;
+    }
+
+    .hero-sub {
+      max-width: 42rem;
+      margin: 0 auto 1.1rem;
+      font-size: clamp(1.08rem, 2.2vw, 1.25rem);
+      color: var(--cream);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1.05rem;
+    }
+
+    /* Authentic In-Game Capsule Buttons (matching Accessibility & HUD screens) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 11px;
+      font-family: var(--display-font);
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid #b58350;
+      background: #58381f;
+      color: #fcf4e1;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 204, 0.24),
+        0 3px 0 rgba(16, 6, 3, 0.65),
+        0 8px 16px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Primary Play/Action Gold-Burgundy Club Button */
+    .btn-primary {
+      background: linear-gradient(180deg, #8b1528 0%, #5e0b19 100%);
+      border-color: #e0b262;
+      color: #fff6e2;
+    }
+
+    /* Authentic "Play Daily" Warm Gold Button */
+    .btn-gold {
+      background: linear-gradient(180deg, #a67e24 0%, #7d5d16 100%);
+      border-color: #f3ce78;
+      color: #fffdf5;
+    }
+
+    .btn-discord {
+      background: linear-gradient(180deg, #5865f2 0%, #404cc9 100%);
+      border-color: #b7c0ff;
+      color: #ffffff;
+    }
+
+    /* Theme-specific authentic button overrides */
+    .table-card.theme-bit16 .btn {
+      border-radius: 2px;
+      border: 2px solid #d48c3e;
+      background: #6c3fa4;
+      color: #fff9d6;
+      box-shadow: 0 3px 0 #331659;
+    }
+
+    .table-card.theme-midnight .btn-ghost {
+      background: #232f3e;
+      border-color: #6b819b;
+      color: #eef5fc;
+    }
+
+    .table-card.theme-ivory .btn {
+      background: #c59643;
+      border-color: #6f4d18;
+      color: #1c1105;
+      box-shadow: 0 3px 0 rgba(88, 59, 17, 0.45);
+    }
+
+    .hero-media {
+      margin: 1.35rem auto 0;
+      max-width: 49rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 4px solid var(--wood-mid);
+      box-shadow:
+        0 0 0 2px var(--wood-dark),
+        inset 0 0 0 2px var(--cushion-mid),
+        0 14px 30px rgba(0, 0, 0, 0.45);
+      background: #000;
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Grids & Screenshots */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+
+    .shot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid var(--well-border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      background: rgba(14, 5, 8, 0.88);
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 2px solid var(--well-border);
+    }
+
+    .shot figcaption {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+      color: #ebe3d3;
+    }
+
+    .shot-dl {
+      display: inline-block;
+      margin-left: 0.35rem;
+      color: #f3c862;
+      font-family: var(--display-font);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Buttondown Email Form */
+    .bd-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      align-items: stretch;
+    }
+
+    .bd-form input[type="email"] {
+      flex: 1 1 230px;
+      min-height: 48px;
+      padding: 0.72rem 1rem;
+      border-radius: 2px;
+      border: 2px solid #d48c3e;
+      background: #0d0829;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .bd-form input[type="email"]::placeholder {
+      color: #b4abd8;
+    }
+
     /* Lists & Fact Sheet */
     .clean-list {
-      margin: 0.75rem 0 0;
+      margin: 0.65rem 0 0;
       padding-left: 1.25rem;
       color: var(--muted);
     }
 
-    .clean-list li+li {
+    .clean-list li + li {
       margin-top: 0.55rem;
     }
 
@@ -545,25 +996,24 @@
 
     .facts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.8rem;
       margin: 1rem 0 0;
     }
 
     .fact-item {
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 0.95rem;
       border-radius: 10px;
-      background: rgba(7, 34, 20, 0.65);
-      border: 3px solid var(--wood-mid);
-      box-shadow: inset 0 0 0 1px var(--cushion-dark);
+      background: rgba(20, 5, 9, 0.72);
+      border: 2px solid var(--well-border);
     }
 
     .fact-label {
       display: block;
+      font-family: var(--display-font);
       font-size: 0.76rem;
-      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--gold-text);
       margin-bottom: 0.2rem;
     }
@@ -571,14 +1021,14 @@
     .fact-val {
       color: var(--cream);
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .download-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.95rem;
-      margin-top: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
     }
 
     .dl-card {
@@ -586,16 +1036,19 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.65rem;
-      padding: 1rem;
+      padding: 0.95rem;
       border-radius: 10px;
-      background: rgba(7, 34, 20, 0.72);
-      border: 3px solid var(--wood-mid);
-      box-shadow: inset 0 0 0 1px var(--cushion-dark);
+      background: rgba(20, 5, 9, 0.78);
+      border: 2px solid var(--well-border);
     }
 
     .dl-card strong {
+      display: block;
+      font-family: var(--display-font);
+      letter-spacing: 0.03em;
       color: var(--cream);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
     }
 
     .dl-card span {
@@ -605,7 +1058,10 @@
 
     .dl-card a {
       color: var(--gold-text);
-      font-weight: 700;
+      font-family: var(--display-font);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -613,60 +1069,169 @@
     /* Founder Bio */
     .founder-box {
       display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 112px 1fr;
+      gap: 1.15rem;
       align-items: center;
-      margin-top: 1.35rem;
-      padding-top: 1.35rem;
-      border-top: 3px solid var(--wood-dark);
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid rgba(104, 130, 158, 0.4);
     }
 
     .founder-box img {
-      width: 120px;
-      height: 120px;
+      width: 112px;
+      height: 112px;
       object-fit: cover;
       border-radius: 10px;
-      border: 4px solid var(--wood-mid);
-      box-shadow: 0 0 0 2px var(--wood-dark);
+      border: 3px solid var(--well-border);
     }
 
     footer {
-      margin-top: 2.5rem;
-      padding: 1.25rem 1.5rem;
+      max-width: 63rem;
+      margin: 2.5rem auto 0;
+      padding: 1.2rem 1.4rem;
       border-radius: 12px;
-      background: linear-gradient(180deg, #4b2714 0%, #2c150a 100%);
-      border: 3px solid var(--wood-mid);
-      box-shadow: inset 0 2px 0 rgba(198, 130, 80, 0.35), inset 0 -3px 0 var(--cushion-dark);
+      background: #26060c;
+      border: 2px solid var(--brass-divider);
       text-align: center;
       font-size: 0.92rem;
       color: var(--muted);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
     footer a {
       color: var(--cream);
-      text-underline-offset: 3px;
       text-decoration: none;
-      font-weight: 600;
+      font-family: var(--display-font);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
     }
 
     footer a:hover {
       color: var(--gold-text);
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       justify-content: center;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
-    @media (max-width: 640px) {
+    .sep {
+      color: rgba(240, 202, 120, 0.38);
+      margin: 0 0.25rem;
+      user-select: none;
+    }
+
+    /* ========================================================= */
+    /* RESPONSIVE ADAPTATION (TABLET & MOBILE)                   */
+    /* ========================================================= */
+    @media (max-width: 1060px) {
+      .club-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .hud-sidebar {
+        display: none;
+      }
+
+      .canopy-light-overlay {
+        left: 0;
+      }
+
+      .mobile-scorebar {
+        position: sticky;
+        top: 0;
+        z-index: 70;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.85rem;
+        padding: 0.55rem 0.95rem;
+        background: #24050b;
+        border-bottom: 2px solid var(--brass-divider);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      }
+
+      .mobile-score-cluster {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: var(--display-font);
+      }
+
+      .mobile-score-val {
+        color: var(--gold-text);
+        font-size: 1.15rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mobile-balls {
+        display: flex;
+        align-items: center;
+        gap: 0.28rem;
+      }
+
+      .mobile-ball-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--display-font);
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-decoration: none;
+        opacity: 0.38;
+      }
+
+      .mobile-ball-dot.potted {
+        opacity: 1;
+        box-shadow: 0 0 0 1.5px var(--brass-hi);
+      }
+
+      .canopy-fixture-sticky {
+        top: 44px;
+      }
+
+      .table-card {
+        scroll-margin-top: 132px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .board-split,
+      .board-split.obstacles-left {
+        grid-template-columns: 1fr;
+      }
+
+      .tile-diorama-side {
+        display: none;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hall-stage {
+        padding: 0 0.65rem 3.5rem;
+      }
+
       .table-card {
         border-width: 18px;
         border-image-width: 18px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
       }
 
       .founder-box {
@@ -678,309 +1243,977 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand-link" href="../">
-        <img src="../hbd_mark_negative.png" alt="" />
-        <span>Hot Bottle Dog</span>
-      </a>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#playtest">Playtest</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="#soundest">Soundest</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="#screenshots">Screenshots</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="#charter">Human Craft</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="#press-kit">Press Kit</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="#partners">Partners &amp; Info Deck</a>
-      </nav>
+
+  <!-- Compact Mobile Sticky Score Bar (< 1060px) -->
+  <div class="mobile-scorebar" aria-label="Club Score Progress">
+    <a class="brand-link" href="../" style="font-size:1.1rem;">
+      <img src="../hbd_mark_negative.png" alt="" style="width:20px;" />
+      <span>HBD</span>
+    </a>
+    <div class="mobile-score-cluster">
+      <span class="mobile-score-val" id="mobile-score-digits">0</span>
     </div>
-
-    <main id="main">
-      <!-- 1. HERO (CLASSIC CLUB THEME) -->
-      <header class="table-card hero" id="playtest">
-        <h1 class="sr-only">BallouT — Handcrafted Snooker Puzzle Game</h1>
-        <img class="hero-logo" src="press/capsules/steam_library_logo_1280w.png" alt="BallouT" />
-        <p class="hero-sub">
-          A tactile snooker-themed logic puzzle game with 200+ handcrafted puzzles.
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer"
-            data-umami-event="ballout-signup-playtest">
-            Sign Up for the Playtest
-          </a>
-          <a class="btn btn-discord" href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer"
-            data-umami-event="ballout-join-discord">
-            Join Discord
-          </a>
-        </div>
-
-        <div class="hero-media">
-          <img src="press/capsules/steam_main_capsule_1232x706.png"
-            alt="BallouT key art showing a yellow number-one billiard ball arcing over a water hazard on an emerald snooker table." />
-        </div>
-      </header>
-
-      <!-- 2. BUTTONDOWN EMAIL LIST / CRM (16-BIT THEME) -->
-      <section class="table-card theme-bit16" aria-labelledby="newsletter-heading">
-        <h2 id="newsletter-heading">Get Demo &amp; Steam Launch Alerts</h2>
-        <p>
-          Sign up to receive notification of when the Steam page (est. Jan 15), Public Demo (Feb 15),
-          and 1.0 launch (est. Mar 29, 2027) go live.
-        </p>
-        <form action="https://buttondown.com/api/emails/embed-subscribe/hotbottledog" method="post" target="popupwindow"
-          onsubmit="window.open('https://buttondown.com/hotbottledog', 'popupwindow')" class="bd-form">
-          <label class="sr-only" for="bd-email">Email address</label>
-          <input type="email" name="email" id="bd-email" required autocomplete="email"
-            placeholder="Enter your email address" />
-          <input type="hidden" value="1" name="embed" />
-          <button type="submit" class="btn" data-umami-event="ballout-newsletter-subscribe">Subscribe</button>
-        </form>
-        <p style="margin: 0.75rem 0 0; font-size: 0.86rem; color: var(--muted);">
-          Demo and launch updates only. Unsubscribe in one click anytime &mdash; see our
-          <a href="../privacy/" style="color: var(--cream);">Privacy Policy</a>.
-        </p>
-      </section>
-
-      <!-- 3. BALLOUT: SOUNDEST SPOTLIGHT (GREYSCALE NOIR THEME) -->
-      <section class="table-card theme-greyscale" id="soundest" aria-labelledby="soundest-heading">
-        <h2 id="soundest-heading">Accessible by Design</h2>
-        <div class="two-col">
-          <div>
-            <p>
-              Built by a founder with severe low vision, <strong>BallouT: Soundest </strong>mode is an integrated
-              accessibility mode that allows you to play the full game, no matter what you can see.
-            </p>
-            <ul class="clean-list">
-              <li>
-                <strong>Spatial-Audio Navigation:</strong> Stereo audio cues, directional clacks,
-                and tactile feedback map the board cleanly without requiring sight.
-              </li>
-              <li>
-                <strong>High-Contrast &amp; Greyscale Modes:</strong> Low-glare club palettes and
-                clean typography designed for low-vision comfort.
-              </li>
-              <li>
-                <strong>Standard Experience Throughout:</strong> Sighted, low-vision, and blind
-                players solve the exact same puzzles.
-              </li>
-            </ul>
-          </div>
-          <figure class="shot">
-            <img src="press/screenshots/04_slide03_accessibility_soundest.png"
-              alt="BallouT accessibility settings screen featuring BallouT: Soundest spatial-audio options and high-contrast visual toggles." />
-            <figcaption>Visual accessibility menu inside the main game.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 4. SCREENSHOTS (CLASSIC CLUB THEME) -->
-      <section class="table-card" id="screenshots" aria-labelledby="shots-heading">
-        <h2 id="shots-heading">Gameplay Gallery</h2>
-        <p>
-          Roll numbered balls in ascending order across increasingly unorthodox tables. Then do it again in reverse
-          order. Then do it again under par. Multiple ways to solve almost every level.
-        </p>
-        <div class="gallery">
-          <figure class="shot">
-            <img src="press/screenshots/02_classic_L102_10-Gun_Salute.png"
-              alt="BallouT puzzle table featuring directional cannons, collapsible bridges, and numbered billiard balls." />
-            <figcaption>Chain cannons, collapsible bridges, and solid blocks across tight layouts.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/screenshots/04_midnight_L099_Big_in_Japan.png"
-              alt="BallouT puzzle table featuring security cameras, turntables, locked blocks, and numbered balls." />
-            <figcaption>Weave past security cameras, turntables, and locked barriers.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/screenshots/08_ivory_L089_Trolley_Problem.png"
-              alt="BallouT puzzle table featuring roaming spiders, water tiles, cannons, and curved corner rails." />
-            <figcaption>Outsmart roaming spiders, water hazards, and curved corner rails.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/gifs/gameplay_curves_water.gif"
-              alt="Animated gameplay of a numbered ball banking around curved rails across the table into the pocket." />
-            <figcaption>Bank around curved rails and thread tight angles in one fluid run.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/gifs/gameplay_triggers_slides.gif"
-              alt="Animated gameplay of a ball crossing bridges, banking off curves, and skimming into the pocket." />
-            <figcaption>Cross collapsible bridges, ricochet off corners, and pot clean under par.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/gifs/gameplay_multiball_rails.gif"
-              alt="Animated gameplay of two numbered balls rebounding off curved rails and potting in sequence." />
-            <figcaption>Line up multi-ball rebounds and pot every shot in sequence.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 5. HUMAN CRAFT CHARTER (IVORY & BRASS THEME) -->
-      <section class="table-card theme-ivory" id="charter" aria-labelledby="charter-heading">
-        <h2 id="charter-heading">Hot Bottle Dog Philosophy</h2>
-        <ul class="clean-list">
-          <li>
-            <strong>Put the Player first at all times.</strong>
-          </li>
-          <li>
-            <strong>Only design things that make you think.</strong>
-          </li>
-          <li>
-            <strong>Nothing is true, everything is permitted.</strong>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 6. PRESS KIT & FACT SHEET (CLASSIC CLUB THEME) -->
-      <section class="table-card" id="press-kit" aria-labelledby="press-heading">
-        <h2 id="press-heading">Fact Sheet &amp; Press Kit</h2>
-
-        <div class="facts">
-          <div class="fact-item">
-            <span class="fact-label">Developer / Publisher</span>
-            <span class="fact-val">Hot Bottle Dog Ltd. (Dublin, Ireland)</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label">Platforms &amp; Engine</span>
-            <span class="fact-val">PC &amp; Steam Deck (Godot)</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label">Scope</span>
-            <span class="fact-val">200+ Handcrafted Puzzles | Level Editor </span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label">Key Dates (2027)</span>
-            <span class="fact-val">Steam Page Jan 15 | Demo Feb 15 | 1.0 Mar 29</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label">Accessibility</span>
-            <span class="fact-val">Built in from day 1</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label">Press &amp; Creator Contact</span>
-            <span class="fact-val">
-              <a href="mailto:woof@hotbottledog.com" style="color: var(--gold-text);">woof@hotbottledog.com</a>
-            </span>
-          </div>
-        </div>
-
-        <div class="gallery" aria-label="Press pack screenshots">
-          <figure class="shot">
-            <img src="press/screenshots/01_classic_L104_Shinji.png"
-              alt="High-resolution BallouT press screenshot of a seven-ball puzzle table with cannons, water, and spiders." />
-            <figcaption>
-              Multi-ball endgame table (1920&times;1080)
-              <a class="shot-dl" href="press/screenshots/01_classic_L104_Shinji.png" download>Download PNG</a>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/screenshots/07_ivory_L085_Two-Way.png"
-              alt="High-resolution BallouT press screenshot featuring turntables, curved corner rails, and two-ball positioning." />
-            <figcaption>
-              Turntables &amp; curved rails (1920&times;1080)
-              <a class="shot-dl" href="press/screenshots/07_ivory_L085_Two-Way.png" download>Download PNG</a>
-            </figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="press/screenshots/10_bit16_L060_Artillery_Park.png"
-              alt="High-resolution BallouT press screenshot showing cannon volleys, water tiles, and one-way barriers." />
-            <figcaption>
-              Cannon volleys &amp; one-way gates (1920&times;1080)
-              <a class="shot-dl" href="press/screenshots/10_bit16_L060_Artillery_Park.png" download>Download PNG</a>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="download-grid">
-          <div class="dl-card">
-            <div>
-              <strong>Complete Press Kit (.ZIP)</strong>
-              <span>All 7 Steam capsules, transparent logo, 6 hi-res 1920&times;1080 screenshots, and founder
-                photo.</span>
-            </div>
-            <a href="press/BallouT_Press_Kit_2027.zip" download data-umami-event="ballout-download-press-kit">Download Press Kit (~11 MB)</a>
-          </div>
-          <div class="dl-card">
-            <div>
-              <strong>Transparent Logo (PNG)</strong>
-              <span>1280px wide transparent BallouT logo for thumbnails and articles.</span>
-            </div>
-            <a href="press/capsules/steam_library_logo_1280w.png" download data-umami-event="ballout-download-logo">Download Logo PNG</a>
-          </div>
-          <div class="dl-card">
-            <div>
-              <strong>Key Art Hero (1232&times;706)</strong>
-              <span>Main Steam capsule artwork.</span>
-            </div>
-            <a href="press/capsules/steam_main_capsule_1232x706.png" download data-umami-event="ballout-download-key-art">Download Key Art</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. PARTNERS & PUBLISHERS (MIDNIGHT BAIZE THEME) -->
-      <section class="table-card theme-midnight" id="partners" aria-labelledby="partners-heading">
-        <h2 id="partners-heading">Partner &amp; Publisher Hub</h2>
-        <p>
-          Hot Bottle Dog Ltd. is <strong>self-publishing BallouT 1.0 on Steam (PC &amp; Steam Deck)</strong>
-          and is <strong>not</strong> seeking a PC cash advance. We retain 100% IP ownership and are
-          actively open to partner conversations on:
-        </p>
-        <ul class="clean-list">
-          <li><strong>Console &amp; Mobile Porting:</strong> Nintendo Switch, iOS, and Android publishing partners.</li>
-          <li><strong>CJK &amp; Regional Localization:</strong> High-craft Japanese, Korean, and Chinese
-            publishing/marketing.</li>
-          <li><strong>Platform Holders &amp; Accessibility Showcases:</strong> Nintendo, ID@Xbox Developer Acceleration
-            Program, Google, and accessibility awards.</li>
-        </ul>
-
-        <div class="cta-row" style="justify-content: flex-start; margin-top: 1.35rem;">
-          <a class="btn btn-primary" href="press/BallouT_Pitch_Deck_PGC_London_2027.pdf" target="_blank"
-            rel="noopener noreferrer" data-umami-event="ballout-view-info-deck">
-            View Info Deck (PDF)
-          </a>
-          <a class="btn btn-ghost"
-            href="mailto:woof@hotbottledog.com?subject=BallouT%20Partner%20%2F%20PGC%20London%20Inquiry"
-            data-umami-event="ballout-book-meeting">
-            Book a Meeting: woof@hotbottledog.com
-          </a>
-        </div>
-
-        <div class="founder-box">
-          <img src="press/ru_founder.jpg" alt="Portrait of Ru Hickson, Founder of Hot Bottle Dog Ltd." />
-          <div>
-            <h3>Ru Hickson &mdash; Founder, Hot Bottle Dog Ltd.</h3>
-            <p>
-              Dublin-based solo developer, Ard&aacute;n Irish Games Talent Incubator alumnus, and creator of
-              <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer"
-                style="color: var(--gold-text);">Game Discovery Tool</a>.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="../">Hot Bottle Dog</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer">Playtest Signup</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="https://hotbottledog.itch.io/ballout-playtest" target="_blank" rel="noopener noreferrer">itch.io
-          Playtest</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer">Discord</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="../privacy/">Privacy Policy</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
-      </nav>
-      <p>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</p>
-    </footer>
+    <div class="mobile-balls" aria-label="Section balls">
+      <a href="#playtest" class="mobile-ball-dot rack-ball b1 potted" data-ball="1">1</a>
+      <a href="#alerts" class="mobile-ball-dot rack-ball b2" data-ball="2">2</a>
+      <a href="#soundest" class="mobile-ball-dot rack-ball b3" data-ball="3">3</a>
+      <a href="#screenshots" class="mobile-ball-dot rack-ball b4" data-ball="4">4</a>
+      <a href="#charter" class="mobile-ball-dot rack-ball b5" data-ball="5">5</a>
+      <a href="#press-kit" class="mobile-ball-dot rack-ball b6" data-ball="6">6</a>
+      <a href="#partners" class="mobile-ball-dot rack-ball b7" data-ball="7">7</a>
+    </div>
   </div>
+
+  <div class="club-shell">
+    <!-- ======================================================= -->
+    <!-- LEFT IN-GAME HUD SIDEBAR (SCORE, MOSAIC BAR, 7 BALLS)   -->
+    <!-- ======================================================= -->
+    <aside class="hud-sidebar" aria-label="BallouT Club HUD">
+      <div>
+        <a class="brand-link" href="../">
+          <img src="../hbd_mark_negative.png" alt="" />
+          <span>Hot Bottle Dog</span>
+        </a>
+
+        <!-- Score & Mosaic Progress Panel -->
+        <div class="deco-frame" style="margin-top:0.75rem;">
+          <div class="hud-game-title">BallouT</div>
+          <div class="score-readout" aria-live="polite">
+            <span class="score-digits" id="club-score-digits">0</span>
+            <div class="score-streak">
+              <span id="hud-moves-text">0 / 22 Moves</span>
+              <span>&middot;</span>
+              <span class="score-stars" id="hud-stars-text">&#9733;&#9734;&#9734;</span>
+            </div>
+          </div>
+
+          <div class="mosaic-wrap">
+            <div class="mosaic-bar" aria-hidden="true">
+              <div class="mosaic-fill" id="mosaic-fill"></div>
+            </div>
+            <div class="mosaic-meta">
+              <span id="hud-puzzles-count">1 / 208 &#9733;</span>
+              <span id="hud-pct-text">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Numbered Billiard Balls Navigation Rack -->
+        <div class="deco-frame" style="margin-top:0.75rem;">
+          <nav class="ball-rack" aria-label="Table sections">
+            <a class="rack-ball b1 potted" href="#playtest" data-ball="1" aria-label="Section 1: Playtest">1</a>
+            <a class="rack-ball b2" href="#alerts" data-ball="2" aria-label="Section 2: Launch Alerts">2</a>
+            <a class="rack-ball b3" href="#soundest" data-ball="3" aria-label="Section 3: Soundest Accessibility">3</a>
+            <a class="rack-ball b4" href="#screenshots" data-ball="4" aria-label="Section 4: Gameplay Gallery">4</a>
+            <a class="rack-ball b5" href="#charter" data-ball="5" aria-label="Section 5: Philosophy">5</a>
+            <a class="rack-ball b6" href="#press-kit" data-ball="6" aria-label="Section 6: Press Kit">6</a>
+            <a class="rack-ball b7" href="#partners" data-ball="7" aria-label="Section 7: Partner Hub">7</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom In-Game Style Capsule Controls -->
+      <div class="hud-controls">
+        <a class="club-capsule-btn gold-cta" href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer"
+          data-umami-event="ballout-signup-playtest">
+          Join Playtest
+        </a>
+        <a class="club-capsule-btn" href="press/BallouT_Pitch_Deck_PGC_London_2027.pdf" target="_blank"
+          rel="noopener noreferrer" data-umami-event="ballout-view-info-deck">
+          View Info Deck
+        </a>
+        <div class="hud-social-row">
+          <a class="club-capsule-btn" href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer"
+            data-umami-event="ballout-join-discord" aria-label="Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+            </svg>
+            <span>Discord</span>
+          </a>
+          <a class="club-capsule-btn" href="https://bsky.app/profile/hotbottledog.com" target="_blank"
+            rel="noopener noreferrer" data-umami-event="ballout-bluesky" aria-label="BlueSky">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z" />
+            </svg>
+            <span>BlueSky</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================= -->
+    <!-- RIGHT HALL STAGE + PIXEL-ART POOL-HALL CANOPY LAMP      -->
+    <!-- ======================================================= -->
+    <div class="hall-stage">
+      <!-- Viewport Spotlight Cone cast by the Canopy Light -->
+      <div class="canopy-light-overlay" aria-hidden="true"></div>
+
+      <!-- Sticky Black-Green Pixel-Art Canopy Shade on Black-Grey Fixture -->
+      <div class="canopy-fixture-sticky">
+        <div class="canopy-rig">
+          <svg class="canopy-svg" viewBox="0 0 160 22" shape-rendering="crispEdges" role="img"
+            aria-label="Overhead billiard table canopy lamp">
+            <!-- Black-grey ceiling rods -->
+            <rect x="44" y="0" width="4" height="5" fill="#0d0f12" />
+            <rect x="45" y="0" width="2" height="5" fill="#363b44" />
+            <rect x="112" y="0" width="4" height="5" fill="#0d0f12" />
+            <rect x="113" y="0" width="2" height="5" fill="#363b44" />
+
+            <!-- Black-grey horizontal crossbar + center mount -->
+            <rect x="33" y="4" width="94" height="3" fill="#0d0f12" />
+            <rect x="34" y="5" width="92" height="1" fill="#3a404a" />
+            <rect x="32" y="3" width="2" height="5" fill="#1b1e24" />
+            <rect x="126" y="3" width="2" height="5" fill="#1b1e24" />
+            <rect x="75" y="3" width="10" height="5" fill="#0d0f12" />
+            <rect x="76" y="4" width="8" height="3" fill="#2b3038" />
+            <rect x="76" y="4" width="8" height="1" fill="#49505c" />
+
+            <!-- Black-grey shade sockets -->
+            <rect x="42" y="7" width="8" height="2" fill="#0d0f12" />
+            <rect x="43" y="7" width="6" height="2" fill="#282c33" />
+            <rect x="110" y="7" width="8" height="2" fill="#0d0f12" />
+            <rect x="111" y="7" width="6" height="2" fill="#282c33" />
+
+            <!-- Left Shade: Black-green stepped pixel art (no gold trim) -->
+            <rect x="34" y="9" width="24" height="2" fill="#090b0a" />
+            <rect x="30" y="11" width="32" height="2" fill="#090b0a" />
+            <rect x="26" y="13" width="40" height="2" fill="#090b0a" />
+            <rect x="22" y="15" width="48" height="2" fill="#090b0a" />
+            <rect x="19" y="17" width="54" height="3" fill="#090b0a" />
+
+            <rect x="35" y="10" width="22" height="1" fill="#0d6338" />
+            <rect x="31" y="11" width="30" height="2" fill="#0d6338" />
+            <rect x="27" y="13" width="38" height="2" fill="#0d6338" />
+            <rect x="23" y="15" width="46" height="2" fill="#0d6338" />
+            <rect x="20" y="17" width="52" height="2" fill="#073d22" />
+
+            <rect x="36" y="10" width="3" height="1" fill="#17834d" />
+            <rect x="32" y="11" width="3" height="2" fill="#17834d" />
+            <rect x="28" y="13" width="3" height="2" fill="#17834d" />
+            <rect x="24" y="15" width="3" height="2" fill="#17834d" />
+
+            <g class="canopy-bulb-glow">
+              <rect x="25" y="19" width="42" height="1" fill="#d9f7e4" opacity="0.85" />
+              <rect x="31" y="20" width="30" height="1" fill="#a7ecc2" opacity="0.32" />
+            </g>
+
+            <!-- Right Shade: Black-green stepped pixel art (no gold trim) -->
+            <rect x="102" y="9" width="24" height="2" fill="#090b0a" />
+            <rect x="98" y="11" width="32" height="2" fill="#090b0a" />
+            <rect x="94" y="13" width="40" height="2" fill="#090b0a" />
+            <rect x="90" y="15" width="48" height="2" fill="#090b0a" />
+            <rect x="87" y="17" width="54" height="3" fill="#090b0a" />
+
+            <rect x="103" y="10" width="22" height="1" fill="#0d6338" />
+            <rect x="99" y="11" width="30" height="2" fill="#0d6338" />
+            <rect x="95" y="13" width="38" height="2" fill="#0d6338" />
+            <rect x="91" y="15" width="46" height="2" fill="#0d6338" />
+            <rect x="88" y="17" width="52" height="2" fill="#073d22" />
+
+            <rect x="104" y="10" width="3" height="1" fill="#17834d" />
+            <rect x="100" y="11" width="3" height="2" fill="#17834d" />
+            <rect x="96" y="13" width="3" height="2" fill="#17834d" />
+            <rect x="92" y="15" width="3" height="2" fill="#17834d" />
+
+            <g class="canopy-bulb-glow">
+              <rect x="93" y="19" width="42" height="1" fill="#d9f7e4" opacity="0.85" />
+              <rect x="99" y="20" width="30" height="1" fill="#a7ecc2" opacity="0.32" />
+            </g>
+          </svg>
+
+          <!-- Sneaky Easter-Egg Pull-Chain (no visible instructions) -->
+          <button type="button" class="pull-chain-btn" id="pull-chain-btn" aria-label="Toggle house lights">
+            <span class="chain-beads" aria-hidden="true"></span>
+            <span class="chain-acorn" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <main id="main" class="tables-column">
+        <!-- ===================================================== -->
+        <!-- TABLE 1: HERO / PLAYTEST (CLASSIC CLUB TILED BAIZE)   -->
+        <!-- ===================================================== -->
+        <header class="table-card hero" id="playtest" data-table-num="1">
+          <div class="well-panel">
+            <h1 class="sr-only">BallouT — Handcrafted Snooker Puzzle Game</h1>
+            <img class="hero-logo" src="press/capsules/steam_library_logo_1280w.png" alt="BallouT" />
+            <p class="hero-sub">
+              A tactile snooker-themed logic puzzle game with 200+ handcrafted puzzles.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer"
+                data-umami-event="ballout-signup-playtest">
+                Sign Up for the Playtest
+              </a>
+              <a class="btn btn-discord" href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer"
+                data-umami-event="ballout-join-discord">
+                Join Discord
+              </a>
+            </div>
+
+            <div class="hero-media">
+              <img src="press/capsules/steam_main_capsule_1232x706.png"
+                alt="BallouT key art showing a yellow number-one billiard ball arcing over a water hazard on an emerald snooker table." />
+            </div>
+          </div>
+
+          <!-- Open Baize Tile Row populated with actual in-game objects (click to nudge Ball 1!) -->
+          <div class="tile-diorama-row" data-diorama="classic-hero" title="Click tiles to test shot"></div>
+        </header>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 2: BUTTONDOWN ALERTS (16-BIT SNES TABLE)        -->
+        <!-- ===================================================== -->
+        <section class="table-card theme-bit16" id="alerts" aria-labelledby="newsletter-heading" data-table-num="2">
+          <div class="board-split">
+            <div class="well-panel">
+              <h2 id="newsletter-heading">Get Demo &amp; Steam Launch Alerts</h2>
+              <p>
+                Sign up to receive notification of when the Steam page (est. Jan 15), Public Demo (Feb 15),
+                and 1.0 launch (est. Mar 29, 2027) go live.
+              </p>
+              <form action="https://buttondown.com/api/emails/embed-subscribe/hotbottledog" method="post"
+                target="popupwindow" onsubmit="window.open('https://buttondown.com/hotbottledog', 'popupwindow')"
+                class="bd-form">
+                <label class="sr-only" for="bd-email">Email address</label>
+                <input type="email" name="email" id="bd-email" required autocomplete="email"
+                  placeholder="Enter your email address" />
+                <input type="hidden" value="1" name="embed" />
+                <button type="submit" class="btn" data-umami-event="ballout-newsletter-subscribe">Subscribe</button>
+              </form>
+              <p style="margin: 0.75rem 0 0; font-size: 0.86rem; color: var(--muted);">
+                Demo and launch updates only. Unsubscribe in one click anytime &mdash; see our
+                <a href="../privacy/" style="color: var(--cream);">Privacy Policy</a>.
+              </p>
+            </div>
+
+            <!-- Flanking 16-Bit SNES Tile Patch with Cannons, Water, Turnstile & Ball 2 -->
+            <div class="tile-diorama-side" data-diorama="bit16-side" title="Click tiles to test shot"></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 3: SOUNDEST ACCESSIBILITY (GREYSCALE NOIR)      -->
+        <!-- ===================================================== -->
+        <section class="table-card theme-greyscale" id="soundest" aria-labelledby="soundest-heading" data-table-num="3">
+          <div class="well-panel">
+            <h2 id="soundest-heading">Accessible by Design</h2>
+            <div class="two-col">
+              <div>
+                <p>
+                  Built by a founder with severe low vision, <strong>BallouT: Soundest</strong> mode is an integrated
+                  accessibility mode that allows you to play the full game, no matter what you can see.
+                </p>
+                <ul class="clean-list">
+                  <li>
+                    <strong>Spatial-Audio Navigation:</strong> Stereo audio cues, directional clacks,
+                    and tactile feedback map the board cleanly without requiring sight.
+                  </li>
+                  <li>
+                    <strong>High-Contrast &amp; Greyscale Modes:</strong> Low-glare club palettes and
+                    clean typography designed for low-vision comfort.
+                  </li>
+                  <li>
+                    <strong>Standard Experience Throughout:</strong> Sighted, low-vision, and blind
+                    players solve the exact same puzzles.
+                  </li>
+                </ul>
+              </div>
+              <figure class="shot">
+                <img src="press/screenshots/04_slide03_accessibility_soundest.png"
+                  alt="BallouT accessibility settings screen featuring BallouT: Soundest spatial-audio options and high-contrast visual toggles." />
+                <figcaption>Visual accessibility menu inside the main game.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Open Monochrome Soundest Tile Row with Double-Line Curved Cushions & Ball 3 -->
+          <div class="tile-diorama-row" data-diorama="greyscale-row" title="Click tiles to test shot"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 4: GAMEPLAY GALLERY (CLASSIC SHINJI TABLE)      -->
+        <!-- ===================================================== -->
+        <section class="table-card" id="screenshots" aria-labelledby="shots-heading" data-table-num="4">
+          <div class="well-panel">
+            <h2 id="shots-heading">Gameplay Gallery</h2>
+            <p>
+              Roll numbered balls in ascending order across increasingly unorthodox tables. Then do it again in reverse
+              order. Then do it again under par. Multiple ways to solve almost every level.
+            </p>
+            <div class="gallery">
+              <figure class="shot">
+                <img src="press/screenshots/02_classic_L102_10-Gun_Salute.png"
+                  alt="BallouT puzzle table featuring directional cannons, collapsible bridges, and numbered billiard balls." />
+                <figcaption>Chain cannons, collapsible bridges, and solid blocks across tight layouts.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/screenshots/04_midnight_L099_Big_in_Japan.png"
+                  alt="BallouT puzzle table featuring security cameras, turntables, locked blocks, and numbered balls." />
+                <figcaption>Weave past security cameras, turntables, and locked barriers.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/screenshots/08_ivory_L089_Trolley_Problem.png"
+                  alt="BallouT puzzle table featuring roaming spiders, water tiles, cannons, and curved corner rails." />
+                <figcaption>Outsmart roaming spiders, water hazards, and curved corner rails.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/gifs/gameplay_curves_water.gif"
+                  alt="Animated gameplay of a numbered ball banking around curved rails across the table into the pocket." />
+                <figcaption>Bank around curved rails and thread tight angles in one fluid run.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/gifs/gameplay_triggers_slides.gif"
+                  alt="Animated gameplay of a ball crossing bridges, banking off curves, and skimming into the pocket." />
+                <figcaption>Cross collapsible bridges, ricochet off corners, and pot clean under par.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/gifs/gameplay_multiball_rails.gif"
+                  alt="Animated gameplay of two numbered balls rebounding off curved rails and potting in sequence." />
+                <figcaption>Line up multi-ball rebounds and pot every shot in sequence.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Open Tile Strip with Turntable, Slide Blocks, Trigger Switch, Rainbow Pad & Ball 4 -->
+          <div class="tile-diorama-row" data-diorama="classic-shinji" title="Click tiles to test shot"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 5: PHILOSOPHY (IVORY & BRASS — TROLLEY PROBLEM) -->
+        <!-- ===================================================== -->
+        <section class="table-card theme-ivory" id="charter" aria-labelledby="charter-heading" data-table-num="5">
+          <div class="board-split obstacles-left">
+            <!-- Flanking Ivory Tile Patch with Cracked Sandstone, Spiders, Water & Ball 5 -->
+            <div class="tile-diorama-side" data-diorama="ivory-side" title="Click tiles to test shot"></div>
+
+            <div class="well-panel">
+              <h2 id="charter-heading">Hot Bottle Dog Philosophy</h2>
+              <ul class="clean-list">
+                <li>
+                  <strong>Put the Player first at all times.</strong>
+                </li>
+                <li>
+                  <strong>Only design things that make you think.</strong>
+                </li>
+                <li>
+                  <strong>Nothing is true, everything is permitted.</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 6: PRESS KIT & FACT SHEET (CLASSIC CLUB)        -->
+        <!-- ===================================================== -->
+        <section class="table-card" id="press-kit" aria-labelledby="press-heading" data-table-num="6">
+          <div class="well-panel">
+            <h2 id="press-heading">Fact Sheet &amp; Press Kit</h2>
+
+            <div class="facts">
+              <div class="fact-item">
+                <span class="fact-label">Developer / Publisher</span>
+                <span class="fact-val">Hot Bottle Dog Ltd. (Dublin, Ireland)</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Platforms &amp; Engine</span>
+                <span class="fact-val">PC &amp; Steam Deck (Godot)</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Scope</span>
+                <span class="fact-val">200+ Handcrafted Puzzles | Level Editor</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Key Dates (2027)</span>
+                <span class="fact-val">Steam Page Jan 15 | Demo Feb 15 | 1.0 Mar 29</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Accessibility</span>
+                <span class="fact-val">Built in from day 1</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Press &amp; Creator Contact</span>
+                <span class="fact-val">
+                  <a href="mailto:woof@hotbottledog.com" style="color: var(--gold-text);">woof@hotbottledog.com</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="gallery" aria-label="Press pack screenshots">
+              <figure class="shot">
+                <img src="press/screenshots/01_classic_L104_Shinji.png"
+                  alt="High-resolution BallouT press screenshot of a seven-ball puzzle table with cannons, water, and spiders." />
+                <figcaption>
+                  Multi-ball endgame table (1920&times;1080)
+                  <a class="shot-dl" href="press/screenshots/01_classic_L104_Shinji.png" download>Download PNG</a>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/screenshots/07_ivory_L085_Two-Way.png"
+                  alt="High-resolution BallouT press screenshot featuring turntables, curved corner rails, and two-ball positioning." />
+                <figcaption>
+                  Turntables &amp; curved rails (1920&times;1080)
+                  <a class="shot-dl" href="press/screenshots/07_ivory_L085_Two-Way.png" download>Download PNG</a>
+                </figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="press/screenshots/10_bit16_L060_Artillery_Park.png"
+                  alt="High-resolution BallouT press screenshot showing cannon volleys, water tiles, and one-way barriers." />
+                <figcaption>
+                  Cannon volleys &amp; one-way gates (1920&times;1080)
+                  <a class="shot-dl" href="press/screenshots/10_bit16_L060_Artillery_Park.png" download>Download PNG</a>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="download-grid">
+              <div class="dl-card">
+                <div>
+                  <strong>Complete Press Kit (.ZIP)</strong>
+                  <span>All 7 Steam capsules, transparent logo, 6 hi-res 1920&times;1080 screenshots, and founder
+                    photo.</span>
+                </div>
+                <a href="press/BallouT_Press_Kit_2027.zip" download
+                  data-umami-event="ballout-download-press-kit">Download Press Kit (~11 MB)</a>
+              </div>
+              <div class="dl-card">
+                <div>
+                  <strong>Transparent Logo (PNG)</strong>
+                  <span>1280px wide transparent BallouT logo for thumbnails and articles.</span>
+                </div>
+                <a href="press/capsules/steam_library_logo_1280w.png" download
+                  data-umami-event="ballout-download-logo">Download Logo PNG</a>
+              </div>
+              <div class="dl-card">
+                <div>
+                  <strong>Key Art Hero (1232&times;706)</strong>
+                  <span>Main Steam capsule artwork.</span>
+                </div>
+                <a href="press/capsules/steam_main_capsule_1232x706.png" download
+                  data-umami-event="ballout-download-key-art">Download Key Art</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Tile Row with Crate, Key, Padlock, Cannon & Green Ball 6 -->
+          <div class="tile-diorama-row" data-diorama="classic-press" title="Click tiles to test shot"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TABLE 7: PARTNERS & PUBLISHERS (MIDNIGHT — BIG IN JP) -->
+        <!-- ===================================================== -->
+        <section class="table-card theme-midnight" id="partners" aria-labelledby="partners-heading" data-table-num="7">
+          <div class="board-split">
+            <div class="well-panel">
+              <h2 id="partners-heading">Partner &amp; Publisher Hub</h2>
+              <p>
+                Hot Bottle Dog Ltd. is <strong>self-publishing BallouT 1.0 on Steam (PC &amp; Steam Deck)</strong>
+                and is <strong>not</strong> seeking a PC cash advance. We retain 100% IP ownership and are
+                actively open to partner conversations on:
+              </p>
+              <ul class="clean-list">
+                <li><strong>Console &amp; Mobile Porting:</strong> Nintendo Switch, iOS, and Android publishing
+                  partners.</li>
+                <li><strong>CJK &amp; Regional Localization:</strong> High-craft Japanese, Korean, and Chinese
+                  publishing/marketing.</li>
+                <li><strong>Platform Holders &amp; Accessibility Showcases:</strong> Nintendo, ID@Xbox Developer
+                  Acceleration Program, Google, and accessibility awards.</li>
+              </ul>
+
+              <div class="cta-row" style="justify-content: flex-start; margin-top: 1.35rem;">
+                <a class="btn btn-gold" href="press/BallouT_Pitch_Deck_PGC_London_2027.pdf" target="_blank"
+                  rel="noopener noreferrer" data-umami-event="ballout-view-info-deck">
+                  View Info Deck (PDF)
+                </a>
+                <a class="btn btn-ghost"
+                  href="mailto:woof@hotbottledog.com?subject=BallouT%20Partner%20%2F%20PGC%20London%20Inquiry"
+                  data-umami-event="ballout-book-meeting">
+                  Book a Meeting: woof@hotbottledog.com
+                </a>
+              </div>
+
+              <div class="founder-box">
+                <img src="press/ru_founder.jpg" alt="Portrait of Ru Hickson, Founder of Hot Bottle Dog Ltd." />
+                <div>
+                  <h3>Ru Hickson &mdash; Founder, Hot Bottle Dog Ltd.</h3>
+                  <p>
+                    Dublin-based solo developer, Ard&aacute;n Irish Games Talent Incubator alumnus, and creator of
+                    <a href="https://www.gamediscoverytool.com" target="_blank" rel="noopener noreferrer"
+                      style="color: var(--gold-text);">Game Discovery Tool</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flanking Midnight Tile Patch with Security Camera + Red Laser, Padlocks, Turntable & Final Ball 7 -->
+            <div class="tile-diorama-side" data-diorama="midnight-side" title="Click tiles to pot final 7 ball"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="../">Hot Bottle Dog</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://tally.so/r/gbAb5J" target="_blank" rel="noopener noreferrer">Playtest Signup</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://hotbottledog.itch.io/ballout-playtest" target="_blank" rel="noopener noreferrer">itch.io
+            Playtest</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://discord.gg/JuJwKJStKJ" target="_blank" rel="noopener noreferrer">Discord</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="../privacy/">Privacy Policy</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="mailto:woof@hotbottledog.com">woof@hotbottledog.com</a>
+        </nav>
+        <p>&copy; 2026&ndash;2027 Hot Bottle Dog Ltd. | Dublin, Ireland</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- IN-GAME TILE SPRITES, OBSTACLES & SCROLLING SCORE ENGINE  -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      var S = 56; // 1 tile unit = 56x56
+
+      function tileBase(x, y, fill, stroke) {
+        return '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" rx="7" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+      }
+
+      function spriteBall(cx, cy, num, bg, fg, extraClass) {
+        return (
+          '<g class="' + (extraClass || "") + '">' +
+          '<circle cx="' + cx + '" cy="' + (cy + 2) + '" r="19" fill="rgba(0,0,0,0.34)"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="18.5" fill="' + bg + '" stroke="rgba(0,0,0,0.55)" stroke-width="1.8"/>' +
+          '<path d="M ' + (cx - 10) + ' ' + (cy - 8) + ' A 13 13 0 0 1 ' + (cx + 9) + ' ' + (cy - 9) + '" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<text x="' + cx + '" y="' + (cy + 5.5) + '" text-anchor="middle" fill="' + fg + '" font-family="PostModernCaveman, monospace" font-weight="900" font-size="16">' + num + '</text>' +
+          '</g>'
+        );
+      }
+
+      function spritePocket(cx, cy, ringColor) {
+        var rc = ringColor || "#d4ae5c";
+        return (
+          '<g>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="19" fill="none" stroke="' + rc + '" stroke-width="2.5"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="#18221d" stroke="' + rc + '" stroke-width="1.5" opacity="0.85"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#050706"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteWater(x, y, c1, c2) {
+        var cx = x + 28, cy = y + 28;
+        return (
+          '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" rx="7" fill="' + (c1 || "#1d74ad") + '" stroke="' + (c2 || "#0e4d78") + '" stroke-width="2"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>'
+        );
+      }
+
+      function spriteTargetFloater(cx, cy) {
+        return (
+          '<g>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="#f5f5f5" stroke="#cf352e" stroke-width="4"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#2b73b8"/>' +
+          '<line x1="' + (cx - 16) + '" y1="' + cy + '" x2="' + (cx + 16) + '" y2="' + cy + '" stroke="#cf352e" stroke-width="2"/>' +
+          '<line x1="' + cx + '" y1="' + (cy - 16) + '" x2="' + cx + '" y2="' + (cy + 16) + '" stroke="#cf352e" stroke-width="2"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteBridgeTracks(x, y) {
+        return (
+          '<rect x="' + (x + 7) + '" y="' + (y + 1) + '" width="7" height="54" fill="#8b552c" stroke="#4a2612" stroke-width="1.5"/>' +
+          '<rect x="' + (x + 42) + '" y="' + (y + 1) + '" width="7" height="54" fill="#8b552c" stroke="#4a2612" stroke-width="1.5"/>'
+        );
+      }
+
+      function spriteCannon(cx, cy, deg) {
+        return (
+          '<g transform="translate(' + cx + ',' + cy + ') rotate(' + deg + ')">' +
+          '<circle cx="-9" cy="-9" r="7" fill="#5b493c" stroke="#2d221b" stroke-width="2"/>' +
+          '<circle cx="9" cy="-9" r="7" fill="#5b493c" stroke="#2d221b" stroke-width="2"/>' +
+          '<circle cx="0" cy="-6" r="10" fill="#735d4d" stroke="#2d221b" stroke-width="2"/>' +
+          '<rect x="-6" y="-6" width="12" height="23" rx="4" fill="#7d6655" stroke="#2d221b" stroke-width="2"/>' +
+          '<line x1="-5" y1="3" x2="5" y2="3" stroke="#3c2e25" stroke-width="2"/>' +
+          '<line x1="-5" y1="10" x2="5" y2="10" stroke="#3c2e25" stroke-width="2"/>' +
+          '<circle cx="0" cy="17" r="4" fill="#17120e"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteCornerDeflector(x, y, corner, wedgeColor, railColor) {
+        var wc = wedgeColor || "#1f6fa8";
+        var rc = railColor || "#b37c46";
+        var path = "";
+        if (corner === "br") path = "M " + (x + 54) + " " + (y + 14) + " A 40 40 0 0 0 " + (x + 14) + " " + (y + 54) + " L " + (x + 54) + " " + (y + 54) + " Z";
+        if (corner === "bl") path = "M " + (x + 2) + " " + (y + 14) + " A 40 40 0 0 1 " + (x + 42) + " " + (y + 54) + " L " + (x + 2) + " " + (y + 54) + " Z";
+        if (corner === "tr") path = "M " + (x + 14) + " " + (y + 2) + " A 40 40 0 0 0 " + (x + 54) + " " + (y + 42) + " L " + (x + 54) + " " + (y + 2) + " Z";
+        if (corner === "tl") path = "M " + (x + 42) + " " + (y + 2) + " A 40 40 0 0 1 " + (x + 2) + " " + (y + 42) + " L " + (x + 2) + " " + (y + 2) + " Z";
+        return '<path d="' + path + '" fill="' + wc + '" stroke="' + rc + '" stroke-width="3"/>';
+      }
+
+      function spriteSpider(cx, cy) {
+        return (
+          '<g transform="translate(' + cx + ',' + cy + ')">' +
+          '<path d="M -6 -4 L -17 -12 M -7 0 L -19 -2 M -7 4 L -18 9 M -5 7 L -14 16" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M 6 -4 L 17 -12 M 7 0 L 19 -2 M 7 4 L 18 9 M 5 7 L 14 16" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<ellipse cx="0" cy="1" rx="9" ry="8" fill="#141414"/>' +
+          '<circle cx="-3" cy="-1" r="1.9" fill="#ff2e38"/>' +
+          '<circle cx="3" cy="-1" r="1.9" fill="#ff2e38"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteTurntable(cx, cy, r) {
+        return (
+          '<g>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#cbb082" stroke="#6f4e27" stroke-width="3.5"/>' +
+          '<line x1="' + (cx - r + 6) + '" y1="' + cy + '" x2="' + (cx + r - 6) + '" y2="' + cy + '" stroke="#7d5a30" stroke-width="1.8"/>' +
+          '<line x1="' + cx + '" y1="' + (cy - r + 6) + '" x2="' + cx + '" y2="' + (cy + r - 6) + '" stroke="#7d5a30" stroke-width="1.8"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#cbb082" stroke="#6f4e27" stroke-width="3"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteSlideBlock(x, y) {
+        return (
+          '<rect x="' + (x + 5) + '" y="' + (y + 5) + '" width="46" height="46" rx="5" fill="#b4bec8" stroke="#6c7885" stroke-width="2.5"/>' +
+          '<line x1="' + (x + 17) + '" y1="' + (y + 22) + '" x2="' + (x + 39) + '" y2="' + (y + 22) + '" stroke="#65707d" stroke-width="2"/>' +
+          '<line x1="' + (x + 17) + '" y1="' + (y + 28) + '" x2="' + (x + 39) + '" y2="' + (y + 28) + '" stroke="#65707d" stroke-width="2"/>' +
+          '<line x1="' + (x + 17) + '" y1="' + (y + 34) + '" x2="' + (x + 39) + '" y2="' + (y + 34) + '" stroke="#65707d" stroke-width="2"/>'
+        );
+      }
+
+      function spriteSwitchPad(x, y) {
+        return (
+          '<rect x="' + (x + 7) + '" y="' + (y + 7) + '" width="42" height="42" rx="5" fill="#5da6ff" stroke="#2563eb" stroke-width="3"/>' +
+          '<line x1="' + (x + 28) + '" y1="' + (y + 20) + '" x2="' + (x + 28) + '" y2="' + (y + 36) + '" stroke="#e0f2fe" stroke-width="2"/>' +
+          '<line x1="' + (x + 20) + '" y1="' + (y + 28) + '" x2="' + (x + 36) + '" y2="' + (y + 28) + '" stroke="#e0f2fe" stroke-width="2"/>'
+        );
+      }
+
+      function spriteCrate(x, y) {
+        return (
+          '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="44" height="44" rx="5" fill="#4f2c14" stroke="#2c1507" stroke-width="2.5"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + 11) + '" width="36" height="8" rx="2" fill="#8b552c"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + 24) + '" width="36" height="8" rx="2" fill="#8b552c"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + 37) + '" width="36" height="8" rx="2" fill="#8b552c"/>'
+        );
+      }
+
+      function spritePadlock(x, y) {
+        var cx = x + 28, cy = y + 28;
+        return (
+          '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="48" height="48" rx="8" fill="#6f7c8a" stroke="#424d59" stroke-width="2.5"/>' +
+          '<path d="M ' + (cx - 6) + ' ' + (cy - 1) + ' V ' + (cy - 6) + ' A 6 6 0 0 1 ' + (cx + 6) + ' ' + (cy - 6) + ' V ' + (cy - 1) + '" fill="none" stroke="#d8e0e8" stroke-width="2.5"/>' +
+          '<rect x="' + (cx - 9) + '" y="' + (cy - 1) + '" width="18" height="13" rx="3" fill="#424d59" stroke="#d8e0e8" stroke-width="2"/>'
+        );
+      }
+
+      function spriteKey(cx, cy) {
+        return (
+          '<g transform="translate(' + cx + ',' + cy + ')">' +
+          '<circle cx="-8" cy="0" r="6" fill="none" stroke="#eab308" stroke-width="3"/>' +
+          '<line x1="-2" y1="0" x2="13" y2="0" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="7" y1="0" x2="7" y2="6" stroke="#eab308" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="12" y1="0" x2="12" y2="6" stroke="#eab308" stroke-width="2.8" stroke-linecap="round"/>' +
+          '</g>'
+        );
+      }
+
+      function spriteDiscoPad(x, y) {
+        var cols = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#ff924c"];
+        var out = '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="44" height="44" rx="4" fill="#1b1b1b"/>';
+        for (var r = 0; r < 4; r++) {
+          for (var c = 0; c < 4; c++) {
+            out += '<rect x="' + (x + 8 + c * 10) + '" y="' + (y + 8 + r * 10) + '" width="9" height="9" fill="' + cols[(r * 4 + c) % cols.length] + '"/>';
+          }
+        }
+        return out;
+      }
+
+      function spriteCrackedSand(x, y) {
+        return (
+          '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="50" height="50" rx="8" fill="#cbb07c" stroke="#967846" stroke-width="2.5"/>' +
+          '<path d="M ' + (x + 16) + ' ' + (y + 15) + ' L ' + (x + 29) + ' ' + (y + 29) + ' L ' + (x + 42) + ' ' + (y + 41) + ' M ' + (x + 29) + ' ' + (y + 29) + ' L ' + (x + 35) + ' ' + (y + 14) + ' M ' + (x + 25) + ' ' + (y + 25) + ' L ' + (x + 15) + ' ' + (y + 34) + '" stroke="#7d6030" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+        );
+      }
+
+      function spriteCamera(x, y) {
+        return (
+          '<rect x="' + (x + 11) + '" y="' + (y + 16) + '" width="34" height="24" rx="5" fill="#4f86c6" stroke="#a6cdf8" stroke-width="2"/>' +
+          '<circle cx="' + (x + 33) + '" cy="' + (y + 28) + '" r="7" fill="#eef6ff" stroke="#1e3a5f" stroke-width="2"/>' +
+          '<circle cx="' + (x + 20) + '" cy="' + (y + 28) + '" r="3" fill="#0f233d"/>'
+        );
+      }
+
+      // Build each table's authentic open-tile diorama
+      var builders = {
+        "classic-hero": function () {
+          var cols = 11, w = cols * S, h = S;
+          var svg = '<svg class="diorama-svg" style="--dx:112px;--dy:0px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Decorative Classic Club puzzle tile strip featuring Ball 1, cannon, water hazards, bridge rails, and exit pocket">';
+          for (var i = 0; i < cols; i++) {
+            if (i === 4 || i === 6) svg += spriteWater(i * S, 0);
+            else svg += tileBase(i * S, 0, "#157c46", "#084a27");
+          }
+          svg += spriteCornerDeflector(0, 0, "bl");
+          svg += spriteCannon(1 * S + 28, 28, -90);
+          svg += spriteBall(2 * S + 28, 28, "1", "#f0ca44", "#191204", "interactive-ball");
+          svg += spriteTargetFloater(4 * S + 28, 28);
+          svg += spriteBridgeTracks(5 * S, 0);
+          svg += spriteCrate(7 * S, 0);
+          svg += spriteSpider(8 * S + 28, 28);
+          svg += spriteCornerDeflector(9 * S, 0, "tr");
+          svg += spritePocket(10 * S + 28, 28, "#e0b960");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "bit16-side": function () {
+          var cols = 3, rows = 4, w = cols * S, h = rows * S;
+          var svg = '<svg class="diorama-svg" style="--dx:0px;--dy:56px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="16-Bit Artillery Park puzzle tiles">';
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              var x = c * S, y = r * S;
+              if ((r === 1 && c === 1) || (r === 2 && c === 2)) {
+                svg += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" rx="2" fill="#0e98ff" stroke="#085ca8" stroke-width="2.5"/>';
+              } else if (r === 3 && c === 1) {
+                svg += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" rx="2" fill="#63c732" stroke="#378514" stroke-width="2.5"/>';
+              } else {
+                svg += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="52" height="52" rx="2" fill="#1ea342" stroke="#0d6323" stroke-width="2.5"/>';
+              }
+            }
+          }
+          svg += spriteCannon(28, 28, -90);
+          svg += spriteBall(2 * S + 28, 28, "2", "#3772d6", "#ffffff", "interactive-ball");
+          svg += spriteCannon(28, 2 * S + 28, -90);
+          // Yellow 16-bit one-way gate bars
+          svg += '<line x1="58" y1="112" x2="110" y2="112" stroke="#ffe135" stroke-width="4"/>';
+          svg += '<line x1="112" y1="170" x2="112" y2="220" stroke="#ffe135" stroke-width="4"/>';
+          svg += spritePocket(2 * S + 28, 3 * S + 28, "#ffe135");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "greyscale-row": function () {
+          var cols = 11, w = cols * S, h = S;
+          var svg = '<svg class="diorama-svg" style="--dx:112px;--dy:0px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Greyscale Soundest puzzle tiles">';
+          for (var i = 0; i < cols; i++) {
+            svg += tileBase(i * S, 0, "#4c4c4c", "#262626");
+          }
+          svg += spriteBall(1 * S + 28, 28, "3", "#e6e6e6", "#141414", "interactive-ball");
+          svg += spriteCornerDeflector(4 * S, 0, "tr", "#3a3a3a", "#b5b5b5");
+          svg += spriteCornerDeflector(6 * S, 0, "bl", "#3a3a3a", "#b5b5b5");
+          svg += spriteSlideBlock(8 * S, 0);
+          svg += spritePocket(9 * S + 28, 28, "#d4d4d4");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "classic-shinji": function () {
+          var cols = 11, w = cols * S, h = S;
+          var svg = '<svg class="diorama-svg" style="--dx:112px;--dy:0px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Shinji multi-ball contraption tile strip">';
+          for (var i = 0; i < cols; i++) {
+            if (i === 5 || i === 7) svg += spriteWater(i * S, 0);
+            else svg += tileBase(i * S, 0, "#157c46", "#084a27");
+          }
+          svg += spriteTurntable(1 * S + 28, 28, 23);
+          svg += spriteBall(2 * S + 28, 28, "4", "#784898", "#ffffff", "interactive-ball");
+          svg += spriteSwitchPad(4 * S, 0);
+          svg += spriteDiscoPad(6 * S, 0);
+          svg += spriteSlideBlock(8 * S, 0);
+          svg += spriteKey(9 * S + 28, 28);
+          svg += spritePocket(10 * S + 28, 28, "#e0b960");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "ivory-side": function () {
+          var cols = 3, rows = 3, w = cols * S, h = rows * S;
+          var svg = '<svg class="diorama-svg" style="--dx:56px;--dy:0px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Ivory Trolley Problem tiles with spiders and cracked blocks">';
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              if (c === 1 && r === 1) svg += spriteWater(c * S, r * S);
+              else svg += tileBase(c * S, r * S, "#e6dcc8", "#b9aa8e");
+            }
+          }
+          svg += spriteCrackedSand(0, 0);
+          svg += spriteBall(1 * S + 28, 28, "5", "#d97836", "#190d04", "interactive-ball");
+          svg += spriteSpider(2 * S + 28, 28);
+          svg += spriteSpider(2 * S + 28, 1 * S + 28);
+          svg += spriteCannon(28, 2 * S + 28, 0);
+          svg += spriteCornerDeflector(1 * S, 2 * S, "bl", "#1f6fa8", "#a8793e");
+          svg += spritePocket(2 * S + 28, 2 * S + 28, "#9c7336");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "classic-press": function () {
+          var cols = 11, w = cols * S, h = S;
+          var svg = '<svg class="diorama-svg" style="--dx:112px;--dy:0px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Press table tiles with Ball 6, key, padlock, crate, and cannon">';
+          for (var i = 0; i < cols; i++) {
+            svg += tileBase(i * S, 0, "#157c46", "#084a27");
+          }
+          svg += spriteCrate(0, 0);
+          svg += spriteBall(1 * S + 28, 28, "6", "#28884c", "#ffffff", "interactive-ball");
+          svg += spriteKey(4 * S + 28, 28);
+          svg += spritePadlock(6 * S, 0);
+          svg += spriteCannon(8 * S + 28, 28, -90);
+          svg += spritePocket(10 * S + 28, 28, "#e0b960");
+          svg += "</svg>";
+          return svg;
+        },
+
+        "midnight-side": function () {
+          var cols = 3, rows = 6, w = cols * S, h = rows * S;
+          var svg = '<svg class="diorama-svg" style="--dx:0px;--dy:-112px" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Midnight Big in Japan puzzle tiles with security camera laser, padlocks, turntable, and Ball 7">';
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              if (r === 4 && (c === 0 || c === 1)) svg += spriteWater(c * S, r * S, "#145987", "#08314f");
+              else svg += tileBase(c * S, r * S, "#0a385f", "#041b30");
+            }
+          }
+          svg += spritePadlock(0, 0);
+          svg += spritePocket(2 * S + 28, 28, "#9fd4ff");
+          svg += spriteCamera(0, 1 * S);
+          // Translucent red security camera laser sightline across row 2!
+          svg += '<rect x="58" y="' + (2 * S + 4) + '" width="108" height="48" rx="4" fill="rgba(220,38,38,0.48)" stroke="rgba(248,113,113,0.7)" stroke-width="1.5"/>';
+          svg += spriteTurntable(1 * S + 28, 2 * S + 28, 23);
+          svg += spriteKey(28, 3 * S + 28);
+          svg += spritePadlock(1 * S, 3 * S);
+          svg += spritePadlock(2 * S, 3 * S);
+          svg += spriteSpider(2 * S + 28, 4 * S + 28);
+          svg += spriteBall(2 * S + 28, 5 * S + 28, "7", "#782630", "#ffffff", "interactive-ball");
+          svg += "</svg>";
+          return svg;
+        }
+      };
+
+      document.querySelectorAll("[data-diorama]").forEach(function (el) {
+        var key = el.getAttribute("data-diorama");
+        if (builders[key]) {
+          el.innerHTML = builders[key]();
+          var svg = el.querySelector(".diorama-svg");
+          if (svg) {
+            el.addEventListener("click", function () {
+              svg.classList.toggle("nudged");
+            });
+          }
+        }
+      });
+
+      /* ======================================================= */
+      /* SCROLLING VERTICAL SCORE & ASCENDING BALL RACK TRACKER  */
+      /* ======================================================= */
+      var MAX_SCORE = 223050; // Exact Club Score from BallouT screenshot!
+      var MAX_PUZZLES = 208;
+      var targetScore = 0;
+      var displayedScore = 0;
+      var rafId = null;
+
+      var scoreEl = document.getElementById("club-score-digits");
+      var mobileScoreEl = document.getElementById("mobile-score-digits");
+      var mosaicFill = document.getElementById("mosaic-fill");
+      var puzzlesEl = document.getElementById("hud-puzzles-count");
+      var pctEl = document.getElementById("hud-pct-text");
+      var movesEl = document.getElementById("hud-moves-text");
+      var starsEl = document.getElementById("hud-stars-text");
+
+      var tableSections = Array.prototype.slice.call(document.querySelectorAll("[data-table-num]"));
+      var rackBalls = Array.prototype.slice.call(document.querySelectorAll("[data-ball]"));
+
+      function formatScore(n) {
+        return Math.round(n).toLocaleString("en-US");
+      }
+
+      function animateScore() {
+        var diff = targetScore - displayedScore;
+        if (Math.abs(diff) < 12) {
+          displayedScore = targetScore;
+          rafId = null;
+        } else {
+          displayedScore += diff * 0.22;
+          rafId = requestAnimationFrame(animateScore);
+        }
+        var formatted = formatScore(displayedScore);
+        if (scoreEl) scoreEl.textContent = formatted;
+        if (mobileScoreEl) mobileScoreEl.textContent = formatted;
+      }
+
+      function onScrollUpdate() {
+        var doc = document.documentElement;
+        var scrollTop = window.scrollY || doc.scrollTop || 0;
+        var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+        // Find highest reached table (1..7)
+        var triggerY = scrollTop + window.innerHeight * 0.48;
+        var currentNum = 1;
+
+        for (var i = 0; i < tableSections.length; i++) {
+          var sec = tableSections[i];
+          var top = sec.getBoundingClientRect().top + scrollTop;
+          if (triggerY >= top) {
+            currentNum = parseInt(sec.getAttribute("data-table-num"), 10) || 1;
+          }
+        }
+
+        if (progress > 0.96) {
+          currentNum = 7;
+        }
+
+        // Smooth scroll score
+        var rawScore = Math.round(progress * MAX_SCORE);
+        targetScore = rawScore;
+        if (!rafId) {
+          rafId = requestAnimationFrame(animateScore);
+        }
+
+        // Update Mosaic Bar & Puzzle Counter
+        var pct = Math.round(progress * 100);
+        var puzzles = Math.max(1, Math.round(1 + progress * (MAX_PUZZLES - 1)));
+        if (mosaicFill) mosaicFill.style.width = Math.max(6, pct) + "%";
+        if (puzzlesEl) puzzlesEl.innerHTML = puzzles + " / " + MAX_PUZZLES + " &#9733;";
+        if (pctEl) pctEl.textContent = pct + "%";
+
+        // Update Moves & Par* Stars
+        var moves = Math.round(progress * 22);
+        if (movesEl) movesEl.textContent = moves + " / 22 Moves";
+        if (starsEl) {
+          if (progress >= 0.85) starsEl.innerHTML = "&#9733;&#9733;&#9733;";
+          else if (progress >= 0.4) starsEl.innerHTML = "&#9733;&#9733;&#9734;";
+          else starsEl.innerHTML = "&#9733;&#9734;&#9734;";
+        }
+
+        // Light up potted balls 1..currentNum in ascending order
+        rackBalls.forEach(function (b) {
+          var n = parseInt(b.getAttribute("data-ball"), 10);
+          if (n <= currentNum) b.classList.add("potted");
+          else b.classList.remove("potted");
+        });
+      }
+
+      window.addEventListener("scroll", onScrollUpdate, { passive: true });
+      window.addEventListener("resize", onScrollUpdate, { passive: true });
+      onScrollUpdate();
+
+      /* ======================================================= */
+      /* SNEAKY EASTER-EGG CANOPY PULL-CHAIN                     */
+      /* ======================================================= */
+      var pullChainBtn = document.getElementById("pull-chain-btn");
+      if (pullChainBtn) {
+        pullChainBtn.addEventListener("click", function () {
+          document.body.classList.toggle("house-lights-on");
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
